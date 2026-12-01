@@ -19,6 +19,18 @@ func requireGit(t *testing.T) {
 	}
 }
 
+// requireNix skips when `nix hash path` can't run (no nix on PATH, e.g. the CI Go job or
+// the Nix build sandbox).
+func requireNix(t *testing.T) {
+	t.Helper()
+	if _, err := exec.LookPath("nix"); err != nil {
+		t.Skip("nix not available in test environment")
+	}
+	if err := exec.Command("nix", "--extra-experimental-features", "nix-command", "hash", "path", t.TempDir()).Run(); err != nil {
+		t.Skipf("nix hash path doesn't work in test environment: %v", err)
+	}
+}
+
 func git(t *testing.T, repo string, args ...string) string {
 	t.Helper()
 	cmd := exec.Command("git", append([]string{"-C", repo}, args...)...)
@@ -54,6 +66,7 @@ func TestHashLocalFlakePathGitModeReturnsGitIdentity(t *testing.T) {
 
 func TestHashLocalFlakePathContentModeReturnsContentHash(t *testing.T) {
 	requireGit(t)
+	requireNix(t)
 	repo := t.TempDir()
 	if err := os.WriteFile(filepath.Join(repo, "flake.nix"), []byte("{ }"), 0o644); err != nil {
 		t.Fatal(err)
