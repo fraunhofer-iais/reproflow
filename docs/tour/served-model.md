@@ -105,11 +105,11 @@ The profile levels apply to the service too. For llama.cpp they set llama-server
 
 With several slots, concurrent requests are batched together, so an answer depends on other
 traffic; with the prompt cache, a repeated prompt reuses a prefix computed in another batch shape.
-Both change floating-point results. Measured with Qwen2.5-0.5B-Instruct: at `serial`, every answer
-was identical, sequential, concurrent and with other traffic, on the CPU and on a V100 GPU; at
-`none` they weren't ([services in rf-py](../guide/services.md#the-llamacpp-engine-profile)). One of
-four answers differed between CPU and GPU, as expected for different kernels: a service's device is
-part of what a client has to hold fixed, and the identity records the options it was started with.
+Both change floating-point results. At `serial`, the example's answers are identical whether the
+requests come one at a time, all at once or alongside other traffic, on the CPU and on a GPU
+([services](../guide/services.md#llamacpp)). CPU and GPU can answer differently, so a service's
+device is part of what a client has to hold fixed; the identity records the options it was started
+with.
 
 On a GPU: add `cuda = true` to `[tool.reproflow.tools]` and your GPUs' architecture (for example
 `cuda_archs = "7.0"`) to `[tool.reproflow]`; llama.cpp is then built with CUDA, and
@@ -138,7 +138,7 @@ On a GPU: add `cuda = true` to `[tool.reproflow.tools]` and your GPUs' architect
   whether A still answers the same.
 - **Trust** comes in steps: today an identity is a claim A makes, which B can check by rebuilding
   A's published project. Signed identity documents and hardware attestation would let B check it
-  without rebuilding ([service nodes](../service_nodes.md)).
+  without rebuilding ([service nodes](../guide/services.md)).
 
 **Every mechanism can be switched off**, and the opt-out is recorded: `--no-identity` (serve),
 `--no-service-identity` or `identity = "off"` in `uses` (no identity fetched or checked),
@@ -157,4 +157,4 @@ this part has neither a container step nor an export. Services as a factor in ex
 - Client runs that record which service answered and what it said, replay without it, and can ask
   it again.
 
-Further reading: [services in rf-py](../guide/services.md), [service nodes (design)](../service_nodes.md).
+Further reading: [services](../guide/services.md).

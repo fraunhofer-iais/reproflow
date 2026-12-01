@@ -63,8 +63,8 @@ reproflow run .#train --seed 1 --env CUDA_VISIBLE_DEVICES=0 -- --out-dir out/g1
 Bit-identical weights for the same seed, on the GPU. That is the `deterministic` level: torch's
 deterministic algorithms, deterministic cuDNN, TF32 and oneDNN off. Without it, kernels with atomic
 operations (convolution gradients, `scatter_add`, `index_add`) sum in a different order on every
-run. The measurements in [verified results](../profile-results.md) show GPU runs repeating at
-`deterministic` for torch, TensorFlow, JAX and xgboost, without a fixed thread count.
+run. GPU runs of torch, TensorFlow, JAX and xgboost repeat at `deterministic`, without a fixed
+thread count ([profiles](../guide/profiles.md)).
 
 ## What the runlog says about a GPU run
 
@@ -140,5 +140,5 @@ log says which).
   and in its image.
 - A runlog per run that names the driver, the GPU options and what the profile applied.
 
-Further reading: [profiles and verified results](../profile-results.md), the
-[supported range](../overview.md#supported-tested-in-001).
+Further reading: [profiles](../guide/profiles.md), the
+[supported range](../overview.md#supported).

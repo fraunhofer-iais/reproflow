@@ -1,4 +1,4 @@
-"""Service nodes and the services a node uses (rf-py side of docs/service_nodes.md).
+"""Service nodes and the services a node uses (rf-py side of docs/guide/services.md).
 
 pyproject.toml:
 

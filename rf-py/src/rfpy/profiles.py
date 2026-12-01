@@ -37,7 +37,7 @@ nothing to seed; its adapter checks where the tracking store goes and tags runs 
 
 Served engines (nixpkgs tools in [tool.reproflow.tools], e.g. llama-cpp's llama-server) are
 frameworks too; their env part is the engine's own settings variables (LLAMA_ARG_*). What each
-level gives was measured with `reproflow resend` (docs/guide/services.md).
+level gives was measured with `reproflow resend` (rf-py/examples/servedllm/README.md).
 
 Composition: the env parts of all frameworks are merged. Thread counts take the smallest
 value; any other key set to two different values is a conflict (`rfpy check` reports it).

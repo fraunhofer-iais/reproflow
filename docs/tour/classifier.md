@@ -199,9 +199,7 @@ rfpy node update evaluate --threads 8
 #   +threads = 8    # "host" or N: a fixed thread count (identical on hosts with >= N CPUs)
 ```
 
-Measured over 17 CPU and 5 GPU framework stacks ([verified results](../profile-results.md)): 8 fixed
-threads give identical results on hosts with 8, 16 and 32 CPUs at about 2.4 times the time of a
-32-thread matrix product, one thread (`serial`) costs about 15 times. Start weak, let
+A fixed thread count costs far less than `serial` ([profiles](../guide/profiles.md)). Start weak, let
 [reprobench](does-it-hold.md) show whether a result already holds, and strengthen only where it
 doesn't.
 
@@ -328,4 +326,4 @@ value came from ([rf-py-sdk](../reference/rf-py-sdk.md)).
 - A PARMA-light node declaration for the evaluation step.
 
 Further reading: [node interface](../node_interface.md),
-[profiles and verified results](../profile-results.md), [rf-py-sdk](../reference/rf-py-sdk.md).
+[profiles](../guide/profiles.md), [rf-py-sdk](../reference/rf-py-sdk.md).

@@ -5,18 +5,16 @@
 #   bash docs/gen-cli-reference.sh
 #
 # It uses `reproflow` and `rfpy` from PATH if both are there, otherwise the builds in $RF_TOOLS
-# (default .tools/, see docs/tour-env.sh): nix build ./reproflow -o .tools/reproflow, and
-# nix build ./rf-py -o .tools/rfpy.
+# (default .tools/): nix build ./reproflow -o .tools/reproflow, and nix build ./rf-py -o .tools/rfpy.
 set -euo pipefail
 
 out="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/reference"
 mkdir -p "$out"
 export COLUMNS=100          # argparse wraps its help at the terminal width: keep the output stable
 
-docs="$(dirname "$out")"
 if ! command -v reproflow >/dev/null 2>&1 || ! command -v rfpy >/dev/null 2>&1; then
-  # shellcheck source=tour-env.sh
-  source "$docs/tour-env.sh"
+  tools="${RF_TOOLS:-$(dirname "$(dirname "$out")")/.tools}"
+  export PATH="$tools/reproflow/bin:$tools/rfpy/bin:$PATH"
 fi
 for tool in reproflow rfpy; do
   type "$tool" >/dev/null 2>&1 || { echo "error: '$tool' not found (put it on PATH, or build it into \$RF_TOOLS, default .tools/)" >&2; exit 1; }

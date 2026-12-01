@@ -3,19 +3,16 @@
   <img src="assets/reproflow-logo-dark.svg#only-dark" alt="reproflow" width="460">
 </p>
 
-Reproducible runs for machine-learning projects. reproflow pins a project's whole environment
-with Nix, records what every run used, and replays a run from its record, on the same machine, on
-another one, or in a container. What still varies is measured, not guessed.
-
-reproflow was built for **technical assessments of AI systems**, as part of the assessment tooling
-developed at Fraunhofer IAIS in the project [ZERTIFIZIERTE KI](#acknowledgement): an assessment has
-to show later exactly what ran, on which model and data, and that the result holds. It also packages
-assessment steps as reproducible containers for
-[PARMA-light](https://github.com/fraunhofer-iais/parma_light) workflows
-([reproflow and PARMA-light](overview.md#reproflow-and-parma-light)).
+Reproducible runs for machine-learning projects. The same code gives different results for three
+kinds of reasons: the **environment** (other package versions, another CUDA, a model downloaded
+today instead of last month), the **execution** (unseeded random generators, thread counts, GPU
+kernels with atomics) and the **outside world** (an API that answers differently tomorrow, a
+redeployed model). reproflow pins what can be pinned with Nix, controls what varies inside the
+process with profiles, and records what can't be pinned, so every run can be replayed and
+compared, on the same machine, on another one, or in a container.
 
 ```bash
-rfpy init                                          # a plain Python project becomes a reproflow project
+rfpy init                                          # a Python project becomes a reproflow project
 rfpy node add train --seed-arg seed --reads config=--config --writes model=--out-dir/model.npy
 reproflow compile --commit                         # reproflow.spec.json + a Nix flake, locked
 reproflow run .#train --seed 3 -- --config configs/train.json --out-dir out/t3
@@ -27,42 +24,29 @@ reproflow run "$(reproflow runs --node train --last)" --outputs-to out/replay   
 
 ## Use in AI assessments
 
+reproflow was built for **technical assessments of AI systems**, alongside
+[PARMA-light](https://github.com/fraunhofer-iais/parma_light), in the project
+[ZERTIFIZIERTE KI](#acknowledgement). An assessment has to show later exactly what ran, on which
+model and data, and that the result holds.
+
 | scenario | what reproflow contributes |
 |---|---|
-| **Third-party assessment**: a testing body assesses a model it didn't build | the customer's training or evaluation runs again under the recorded conditions; models and data are pinned by digest, so "the model we assessed" is unambiguous; runlogs document every test run |
+| **Third-party assessment**: a testing body assesses a model it didn't build | the training or evaluation runs again under the recorded conditions; models and data are pinned by digest, so "the model we assessed" is unambiguous; runlogs document every test run |
 | **Model selection**: candidates compared on the same data and metrics | one evaluation node with a pinned environment for every candidate; reprobench checks whether a ranking survives other seeds, thread counts or library versions |
 | **Release gate**: every model version passes the same checks before it ships | the checks are nodes with fixed environments and declared interfaces; each gate run leaves a runlog that can be replayed and audited |
-| **Compute-to-data**: the data may not leave its site | the step travels as a container with its complete, pinned environment, runs next to the data, and its runlog records what ran there |
-
-Across all of them: profiles control what varies inside a run (seeds, threads, GPU kernels),
-recorded API calls and service identities cover what can't be pinned (an LLM API, a served model),
-and reprobench measures which interventions a result actually needs.
-
-## Why
-
-The same code gives different results for three kinds of reasons:
-
-- **the environment**: other package versions, another CUDA, a variable left in the shell, a
-  model downloaded today instead of last month;
-- **the execution**: unseeded random generators, thread counts that split floating-point sums
-  differently, GPU kernels with atomics;
-- **the outside world**: an API that answers differently tomorrow, a served model someone
-  redeployed.
-
-reproflow pins what can be pinned (Nix closure, lock files, remote artifacts by digest), controls
-what runs inside the process with **profiles** you choose per node, and **records** what can't be
-pinned (API traffic, services, state), so every run can be replayed and compared.
+| **Compute-to-data**: the data may not leave its site | the step travels as a container with its pinned environment, runs next to the data, and its runlog records what ran there |
+| **Assessment workflows**: steps composed in PARMA-light | `reproflow onboard && reproflow export parma` packages a step as a reproducible PARMA-light node ([details](overview.md#reproflow-and-parma-light)) |
 
 ## Where to go next
 
 - [Getting started](getting-started.md): install reproflow and run a first node.
-- [Overview](overview.md): the architecture, the features, the
-  [supported range](overview.md#supported-tested-in-001), PARMA-light, and the
-  [project's status](overview.md#status-and-maintenance).
-- [A tour of reproflow](tour/index.md): every feature in eleven self-contained parts, with the
-  example projects in [rf-py/examples](../rf-py/examples).
-- [Reference](reference/cli-reproflow.md): the command-line tools, the plugin contract, rf-py
-  and rf-py-sdk.
+- [A tour of reproflow](tour/index.md): every feature in eleven self-contained parts.
+- [Guide](node_interface.md): node interfaces, profiles, services, reprobench.
+- [Reference](reference/cli-reproflow.md): the command-line tools, the plugin contract, rf-py and
+  rf-py-sdk.
+
+reproflow is a research prototype, maintained on a best-effort basis
+([status](overview.md#status-and-maintenance)).
 
 ## Acknowledgement
 

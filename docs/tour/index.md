@@ -20,19 +20,19 @@ their time on their topic.
 
 ## The parts
 
-| part | situation | project | | what it covers |
-|---|---|---|---|---|
-| [1. Hello world](hello.md) | You want to see the whole process once, on something that can't go wrong | a greeting, written in the part | new | `init`, `node add`, closed interfaces, `check`, `compile`, `explain`, `run`, runlogs, `show`, replay, `--outputs-to`, hermetic runs and overrides, untracked sources and `--allow-stale`, `onboard`, `sail` |
-| [2. A classifier and its evaluation](classifier.md) | An assessor receives a model's training and evaluation code and has to run both again | [toyclf](../../rf-py/examples/toyclf) (numpy) | existing | interfaces with files, implied artifacts, fingerprints, artifacts that connect nodes, undeclared writes, profiles and threads, `rf.apply_profile()`, container mounts and replay, `export parma` |
-| [3. Training a PyTorch model](pytorch.md) | A training run on the CPU gives a different model every time | a small MLP, written in the part | new | `none` vs. `deterministic`, DataLoader seeding with `rf.dataloader_kwargs()`, the cost of each level, a fixed thread count |
-| [4. On the GPU](gpu.md) | The same training on an NVIDIA GPU, in a container on another machine | [cudademo](../../rf-py/examples/cudademo) (torch + CUDA) | existing | the driver check, GPU options, deterministic kernels, `sail --gpus`, packages built from source |
-| [5. Models and datasets from the Hugging Face Hub](huggingface.md) | "The model we assessed" has to mean one exact set of weights | [hftoy](../../rf-py/examples/hftoy) | existing | remote artifacts pinned by digest, `reproflow.lock.json`, Nix store or verified cache, offline runs, files from a URL, node caches and `--cold` |
-| [6. A scikit-learn pipeline](sklearn-pipeline.md) | A text classifier's metrics change from run to run, and nobody knows why | [imdb](../../rf-py/examples/imdb) (pandas, scikit-learn) | existing | a two-node pipeline on a pinned dataset, a config file as input, unseeded vs. seeded code, the `probe` fingerprint for a pickled model |
-| [7. Data that grows](state.md) | A node extends its own database with every run | [statetoy](../../rf-py/examples/statetoy) (SQLite) | existing | state, snapshots, `--restore-state`, the `sqlite` and `probe` fingerprints, a state in a container |
-| [8. Calling an LLM API](llm-api.md) | An assessment asks a hosted LLM, whose answers change from day to day | [nettoy](../../rf-py/examples/nettoy) (openai, httpx, requests) | existing | network observation, recording and replay, credentials (masked, fingerprinted, placeholders), `record-missing`, env files |
-| [9. A served model](served-model.md) | A provider serves a model; a client's results depend on it | [servedllm](../../rf-py/examples/servedllm) (llama.cpp) | existing | service nodes, `serve`, the identity document, `uses`, `resend`, the llama.cpp profile |
-| [10. pip and Poetry projects](pip-poetry.md) | The project isn't managed with uv | [piptoy](../../rf-py/examples/piptoy), [poetrytoy](../../rf-py/examples/poetrytoy) | existing | `pylock.toml` and `poetry.lock` through lock adapters, stale-lock checks, `--keep-requirements` |
-| [11. Does the result hold?](does-it-hold.md) | Two models are ranked: does the ranking survive another seed, thread count or library version? | [reprobench](../../reprobench) experiments | existing | experiment specs, factors, dependency variants, services as a factor, `reprobench run` and `compare` |
+| part | situation | project | what it covers |
+|---|---|---|---|
+| [1. Hello world](hello.md) | You want to see the whole process once, on something that can't go wrong | a greeting, written in the part | `init`, `node add`, closed interfaces, `check`, `compile`, `explain`, `run`, runlogs, `show`, replay, `--outputs-to`, hermetic runs and overrides, untracked sources and `--allow-stale`, `onboard`, `sail` |
+| [2. A classifier and its evaluation](classifier.md) | An assessor receives a model's training and evaluation code and has to run both again | [toyclf](../../rf-py/examples/toyclf) (numpy) | interfaces with files, implied artifacts, fingerprints, artifacts that connect nodes, undeclared writes, profiles and threads, `rf.apply_profile()`, container mounts and replay, `export parma` |
+| [3. Training a PyTorch model](pytorch.md) | A training run on the CPU gives a different model every time | a small MLP, written in the part | `none` vs. `deterministic`, DataLoader seeding with `rf.dataloader_kwargs()`, the cost of each level, a fixed thread count |
+| [4. On the GPU](gpu.md) | The same training on an NVIDIA GPU, in a container on another machine | [cudademo](../../rf-py/examples/cudademo) (torch + CUDA) | the driver check, GPU options, deterministic kernels, `sail --gpus`, packages built from source |
+| [5. Models and datasets from the Hugging Face Hub](huggingface.md) | "The model we assessed" has to mean one exact set of weights | [hftoy](../../rf-py/examples/hftoy) | remote artifacts pinned by digest, `reproflow.lock.json`, Nix store or verified cache, offline runs, files from a URL, node caches and `--cold` |
+| [6. A scikit-learn pipeline](sklearn-pipeline.md) | A text classifier's metrics change from run to run, and nobody knows why | [imdb](../../rf-py/examples/imdb) (pandas, scikit-learn) | a two-node pipeline on a pinned dataset, a config file as input, unseeded vs. seeded code, the `probe` fingerprint for a pickled model |
+| [7. Data that grows](state.md) | A node extends its own database with every run | [statetoy](../../rf-py/examples/statetoy) (SQLite) | state, snapshots, `--restore-state`, the `sqlite` and `probe` fingerprints, a state in a container |
+| [8. Calling an LLM API](llm-api.md) | An assessment asks a hosted LLM, whose answers change from day to day | [nettoy](../../rf-py/examples/nettoy) (openai, httpx, requests) | network observation, recording and replay, credentials (masked, fingerprinted, placeholders), `record-missing`, env files |
+| [9. A served model](served-model.md) | A provider serves a model; a client's results depend on it | [servedllm](../../rf-py/examples/servedllm) (llama.cpp) | service nodes, `serve`, the identity document, `uses`, `resend`, the llama.cpp profile |
+| [10. pip and Poetry projects](pip-poetry.md) | The project isn't managed with uv | [piptoy](../../rf-py/examples/piptoy), [poetrytoy](../../rf-py/examples/poetrytoy) | `pylock.toml` and `poetry.lock` through lock adapters, stale-lock checks, `--keep-requirements` |
+| [11. Does the result hold?](does-it-hold.md) | Two models are ranked: does the ranking survive another seed, thread count or library version? | [reprobench](../../reprobench) experiments | experiment specs, factors, dependency variants, services as a factor, `reprobench run` and `compare` |
 
 The PARMA-light export is shown in part 2, for an evaluation step; part 5 shows the declaration
 for a classification on pinned data. The other parts say briefly why they leave it out (a training
@@ -71,29 +71,9 @@ images); later runs hit the caches.
 
 ## What reproflow adds to a project
 
-| kind | files | written by |
-|---|---|---|
-| **authored** | `pyproject.toml` (`[project]` and `[tool.reproflow.*]`), your code | you, helped by `rfpy init`, `rfpy node …`, `rfpy artifact …` |
-| **resolved** | `uv.lock` (or `poetry.lock`, `pylock.toml`), `flake.lock`, `reproflow.lock.json` (remote artifacts) | uv (or Poetry, pip), Nix, `rfpy lock`; committed |
-| **derived** | `reproflow.spec.json`, `flake.nix` | `reproflow compile`; committed, never edited |
-
-reproflow writes nothing else into the project. Runlogs go to
-`~/.local/state/reproflow/runs/<project>-<hash>/` (`RF_RUNLOG_DIR` moves them), caches to
-`~/.cache/reproflow/`.
-
-Two tools do the work. `reproflow` is the core: it knows no programming language, and compiles,
-runs, records, replays, packages and serves nodes. `rfpy` is the Python plugin: it reads
-`pyproject.toml`, the lock and the code, and writes the language-neutral spec and the Nix flake
-([overview](../overview.md)). The code of a node never imports rfpy; when it needs anything from
-reproflow at run time, it imports rf-py-sdk (`import reproflow as rf`).
-
-## Presenting the tour
-
-Two scripts in the repository prepare a live presentation, so it only hits caches:
-`docs/tour-prepare.sh` builds the tools, copies the examples of parts 2, 7, 8 and 9 and of the
-PARMA-light conventions (parmatoy) to `$TOUR` (`.tmp/rf-tour` in the repository) and runs them
-once; `source docs/tour-env.sh` sets up the shell to present from (the tools as functions, `$TOUR`,
-and `RF_RUNLOG_DIR` under `$TOUR`).
+Only a few files, all committed: your `pyproject.toml` gains `[tool.reproflow.*]` sections, and
+`reproflow compile` writes `reproflow.spec.json` and `flake.nix` next to the locks. Runlogs and
+caches stay outside the project ([architecture](../architecture.md#what-a-project-contains)).
 
 ## Cleaning up
 

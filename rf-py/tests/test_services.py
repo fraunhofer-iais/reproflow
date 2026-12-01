@@ -1,4 +1,4 @@
-"""Service nodes and the services a node uses (rfpy.services, docs/service_nodes.md)."""
+"""Service nodes and the services a node uses (rfpy.services, docs/guide/services.md)."""
 
 from argparse import Namespace
 from pathlib import Path

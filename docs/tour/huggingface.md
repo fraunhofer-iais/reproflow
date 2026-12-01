@@ -172,5 +172,5 @@ in the code), and notes both pinned inputs as "built into the image; no channel"
   offline, recorded in every runlog.
 - Proof that the pin matters: the same name gave another accuracy at another commit.
 
-Further reading: the [supported range](../overview.md#supported-tested-in-001) (gated repositories
+Further reading: the [supported range](../overview.md#supported) (gated repositories
 are not tested), [part 6](sklearn-pipeline.md) for a pipeline on a pinned dataset.

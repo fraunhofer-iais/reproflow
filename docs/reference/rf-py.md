@@ -14,37 +14,17 @@ The reproflow core (Go) knows no language: it reads
 ([plugin contract](plugin-contract.md)). `rfpy` is that plugin for Python projects. The SDK is
 described in [rf-py-sdk](rf-py-sdk.md).
 
-## Install
+## Install and use
 
-```bash
-nix build ./rf-py -o .tools/rfpy    # from the repository root: bin/rfpy, and bin/reproflow-plugin-python
-```
+[Getting started](../getting-started.md) builds rfpy. The core finds the plugin as
+`reproflow-plugin-python` on `PATH`, or through `RF_PLUGINS` (a `;`-separated list of plugin
+commands), e.g. `RF_PLUGINS=$PWD/.tools/rfpy/bin/rfpy`.
 
-The core finds the plugin as `reproflow-plugin-python` on `PATH`, or through
-`RF_PLUGINS` (a `;`-separated list of plugin commands), e.g.
-`RF_PLUGINS=$PWD/.tools/rfpy/bin/rfpy`.
-
-## Use
-
-```bash
-rfpy init                                   # [tool.reproflow] in pyproject.toml, inferred
-rfpy node add train --profile seeded --seed-arg seed --writes model=--out-dir/model.npy
-rfpy node arg train epochs --type int --default 200   # the interface, one element at a time
-reproflow check && reproflow compile        # the core calls `rfpy check` / `rfpy compile`
-reproflow run .#train --seed 3 -- --out-dir out
-```
-
-`rfpy --help` lists the commands (the [rfpy CLI reference](cli-rfpy.md)); the plugin contract the
-core calls (`info`, `detect`, `check`, `compile`, and `vary` for `reproflow variant`) is described
-in [src/rfpy/cli.py](../../rf-py/src/rfpy/cli.py). Profiles: levels
-`none < seeded < deterministic < serial` and a thread setting (`threads = "host"` or N), see
-[src/rfpy/profiles.py](../../rf-py/src/rfpy/profiles.py) and
-[profiles and verified results](../profile-results.md); node interfaces:
-[node interface](../node_interface.md); service nodes: [services in rf-py](../guide/services.md).
-
-- [A tour of reproflow](../tour/index.md): every feature on real projects, part by part.
-- [rf-py/examples/](../../rf-py/examples): the canonical examples; each README's *Set up* block is
-  the exact setup, and the example tests run it.
+`rfpy --help` lists the commands ([rfpy CLI reference](cli-rfpy.md)). The plugin contract the core
+calls (`info`, `detect`, `check`, `compile`, and `vary` for `reproflow variant`) is implemented in
+[src/rfpy/cli.py](../../rf-py/src/rfpy/cli.py). How to use it: the [tour](../tour/index.md), and the
+guides on [node interfaces](../node_interface.md), [profiles](../guide/profiles.md) and
+[services](../guide/services.md).
 
 ## `pyproject.toml` keys
 
@@ -117,11 +97,4 @@ scripts/rf-render.sh   mustache renderer the plugin calls
 sdk/               rf-py-sdk
 ```
 
-## Tests
-
-```bash
-(cd rf-py && uv run --frozen --with pytest python -m pytest -q tests)   # unit tests
-python3 rf-py/tests/examples/run_examples.py --rfpy .tools/rfpy/bin/rfpy
-                   # sets every example up from its README, compiles it and compares
-                   # spec and flake with tests/examples/expected/ (--update rewrites them)
-```
+Tests: [contributing](../project/contributing.md).

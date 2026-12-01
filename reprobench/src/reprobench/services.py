@@ -1,4 +1,4 @@
-"""Services for benchmark cases (reference.invocation.services, see docs/service_nodes.md).
+"""Services for benchmark cases (reference.invocation.services, see docs/guide/services.md).
 
 reprobench is the experiment orchestrator: it starts the services a case needs with
 `reproflow serve FLAKE#APP`, waits until the gateway reports them ready, passes each case

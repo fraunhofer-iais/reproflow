@@ -88,19 +88,16 @@ nav:
       - 11. Does the result hold?: tour/does-it-hold.md
   - Guide:
       - Node interface: node_interface.md
-      - Profiles and verified results: profile-results.md
-      - Services in rf-py: guide/services.md
+      - Profiles: guide/profiles.md
+      - Services: guide/services.md
       - reprobench: guide/reprobench.md
-      - Service nodes (design): service_nodes.md
   - Reference:
       - reproflow CLI: reference/cli-reproflow.md
       - rfpy CLI: reference/cli-rfpy.md
       - Core and plugin contract: reference/plugin-contract.md
       - rf-py: reference/rf-py.md
       - rf-py-sdk: reference/rf-py-sdk.md
-  - Architecture:
-      - reproflow and reprobench: reproflow_reprobench_architecture.md
-      - Runtime adapter model: runtime_adapter_model.md
+  - Architecture: architecture.md
   - Project:
       - Contributing: project/contributing.md
       - Changelog: project/changelog.md

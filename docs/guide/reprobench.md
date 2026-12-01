@@ -3,7 +3,7 @@
 `reprobench` (directory [reprobench/](../../reprobench)) is the controlled-variation layer that
 sits on top of packaged `reproflow` subjects. It answers "does this result still hold if X
 changes?" by running a project under varied conditions through reproflow and comparing the
-results. Status in 0.0.1: experimental (the spec format may change).
+results. reprobench is experimental: its spec format may change.
 
 Its job is to:
 
@@ -22,7 +22,7 @@ Its job is to:
 4. `reprobench` aggregates provenance and results
 
 The shared architecture is described in
-[reproflow and reprobench](../reproflow_reprobench_architecture.md).
+[architecture](../architecture.md).
 
 ## Commands
 
@@ -57,7 +57,7 @@ waits as long as needed.
 | `examples/*_gpu.json`, [examples/profile_probes_ray.json](../../reprobench/examples/profile_probes_ray.json) | the same on a GPU (set the device in the spec's env) |
 
 Their subjects are in [subjects/](../../reprobench/subjects): `profile-probes` (one small probe
-per framework, results in [profiles and verified results](../profile-results.md)), `rag-served`,
+per framework, results in [profiles](../guide/profiles.md)), `rag-served`,
 and `repos` (overlays that make public ML repositories reproflow projects; `repos.json` lists
 their upstream commits, `scripts/prepare_repo_subject.py` clones and overlays one).
 
@@ -110,7 +110,7 @@ each distinct service once, waits until its gateway reports ready, passes every 
 `--service NAME=URL` and stops the services at the end; the factor kind `service` varies them
 (`llm.app`, `llm.env.CUDA_VISIBLE_DEVICES`, `llm.url`). Example: `examples/rag_served_cpu.json`
 with the subject `subjects/rag-served`. Service nodes themselves are described in
-[service nodes (design)](../service_nodes.md).
+[services](../guide/services.md).
 
 ## Prepare and compare
 

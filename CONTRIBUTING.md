@@ -75,7 +75,7 @@ python3 ci/shapes.py                                                         # p
   in a fresh copy and compares the compiled `reproflow.spec.json` and `flake.nix` with
   `rf-py/tests/examples/expected/`. If your change alters them on purpose, regenerate with
   `--update` and explain the difference in the PR.
-- **End to end.** [ci/e2e.py](ci/e2e.py) runs the supported scenarios ([Supported](docs/overview.md#supported-tested-in-001)) through
+- **End to end.** [ci/e2e.py](ci/e2e.py) runs the supported scenarios ([Supported](docs/overview.md#supported)) through
   check, compile, run, replay, ship and sail. CI runs it nightly; run it locally before changes to
   the core or the flake templates.
 - **Project shapes.** [ci/shapes.py](ci/shapes.py) onboards minimal projects the way users

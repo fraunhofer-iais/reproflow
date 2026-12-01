@@ -170,15 +170,9 @@ For torch, the levels do this (the table for every framework is in
 
 ## What each level costs
 
-The levels are cumulative, and each one only pays for what it controls. Measured with reprobench
-over version stacks ([verified results](../profile-results.md)):
-
-| | holds | cost |
-|---|---|---|
-| `seeded` | same seed, same host: identical, for every CPU stack | little |
-| `deterministic` | GPU runs repeat as well ([part 4](gpu.md)) | little on the CPU; on the GPU what the framework's deterministic algorithms cost |
-| `threads = 8` (with any level) | identical on hosts with 8, 16 and 32 CPUs | about 2.4× on a 32-thread matrix product |
-| `serial` | identical on 1 and 32 CPUs | about 15× on the same product |
+The levels are cumulative, and each one only pays for what it controls: `seeded` and
+`deterministic` cost little on the CPU, `serial` runs one thread
+([profiles](../guide/profiles.md) lists what each level gives and costs).
 
 On the CPU the open question after `seeded` is the host: threaded reductions are split differently
 on machines with different CPU counts. A fixed thread count answers it at a fraction of `serial`'s
@@ -214,9 +208,9 @@ model would be one, as in [part 2](classifier.md#export-to-parma-light).
 ## What you have now
 
 - A training node whose model is identical for the same seed, on the host and in its image.
-- A measured idea of the price: `seeded` and `deterministic` cost little on the CPU, a fixed thread
+- An idea of the price: `seeded` and `deterministic` cost little on the CPU, a fixed thread
   count makes the result hold across hosts for a moderate cost, `serial` for a high one.
 
-Further reading: [profiles and verified results](../profile-results.md),
+Further reading: [profiles](../guide/profiles.md),
 [rf-py-sdk](../reference/rf-py-sdk.md), [part 11](does-it-hold.md) for measuring whether a result
 needs a stronger level.

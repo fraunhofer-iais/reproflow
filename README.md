@@ -43,9 +43,9 @@ reproflow run "$(reproflow runs --node train --last)" --outputs-to out/replay   
 
 Next: [a tour of reproflow](docs/tour/index.md) (every feature in eleven self-contained parts,
 with the example projects in [rf-py/examples](rf-py/examples)) and the
-[supported range](docs/overview.md#supported-tested-in-001).
+[supported range](docs/overview.md#supported).
 
-Status: version 0.0.1, maintained on a best-effort basis; see
+reproflow is a research prototype (version 0.0.1), maintained on a best-effort basis; see
 [status and maintenance](docs/overview.md#status-and-maintenance).
 
 ## Acknowledgement

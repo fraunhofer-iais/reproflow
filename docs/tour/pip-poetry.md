@@ -138,4 +138,4 @@ These are training-style toys, so there is nothing to export to PARMA-light.
   conversion.
 - Checks that catch a lock that no longer matches its requirements before anything is built.
 
-Further reading: the [supported range](../overview.md#supported-tested-in-001).
+Further reading: the [supported range](../overview.md#supported).

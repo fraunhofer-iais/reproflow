@@ -27,7 +27,8 @@ reproflow finds the plugin on `PATH` (rf-py's build provides `reproflow-plugin-p
 ### The SDK index
 
 rf-py-sdk, the small library node code imports (`import reproflow as rf`), is **not on PyPI yet**.
-The repository serves it from a local package index:
+Until it is, the repository serves it from a local package index. This is a workaround: once
+rf-py-sdk and rfpy are published on PyPI, projects lock them from there and this step goes away.
 
 ```bash
 ./dev.sh --update-local-pypi                         # build rf-py-sdk's wheel into local/pypi

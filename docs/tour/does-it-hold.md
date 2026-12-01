@@ -10,7 +10,7 @@ and which would only cost runtime?
 varied conditions and compares the results. Its subjects are ordinary reproflow projects (here
 [profile-probes](../../reprobench/subjects/profile-probes), small probes of what typically varies
 per framework, and [rag-served](../../reprobench/subjects/rag-served), a client of a served LLM as
-in [part 9](served-model.md)). reprobench is experimental in 0.0.1: the spec format may change.
+in [part 9](served-model.md)). reprobench is experimental: its spec format may change.
 
 ## An experiment is a spec
 
@@ -79,7 +79,7 @@ later (`run FILE`).
 
 What the shipped experiments found:
 
-- **Profiles** ([verified results](../profile-results.md)): at `none`, 61 probe components vary; from
+- **Profiles** ([profiles](../guide/profiles.md)): at `none`, 61 probe components vary; from
   `seeded` on, repeats are identical on every CPU stack; `threads = 8` holds across hosts with 8, 16
   and 32 CPUs; GPU runs repeat at `deterministic`.
 - **A served LLM** (`rag_served_cpu.json`): with the service at `none`, repeats 2 and 3 drift because
@@ -110,9 +110,8 @@ reproflow variant <subject> --out DIR --set JSON --force
 ```
 
 The core copies the subject, the subject's language plugin applies the change set and relocks
-(`rfpy vary` for Python), and the core compiles the copy; reprobench then runs the case on it. The
-measured outcome for the probes: results change with framework versions (which is what the lock is
-for), and the same versions under Python 3.12 and 3.13 gave bitwise identical results.
+(`rfpy vary` for Python), and the core compiles the copy; reprobench then runs the case on it. For the
+profile probes, results change with framework versions, which is what the lock is for.
 
 ## Services as a factor
 
@@ -135,5 +134,5 @@ reprobench show whether a result already holds, and strengthen only where it doe
 - Evidence of which interventions a result needs, instead of a guess.
 
 Further reading: [reprobench](../guide/reprobench.md),
-[reproflow and reprobench](../reproflow_reprobench_architecture.md),
-[profiles and verified results](../profile-results.md).
+[architecture](../architecture.md),
+[profiles](../guide/profiles.md).

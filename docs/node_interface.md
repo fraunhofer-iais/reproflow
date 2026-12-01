@@ -1,8 +1,5 @@
 # Node interface: channels, parameters, data
 
-Status: design agreed 2026-11-10; phase 1 (args, env, files, call checking, parameters in the
-runlog) is implemented in 0.0.1; artifacts on streams and positional arguments are planned.
-
 A node's spec describes what the code does and is expected to do: how it is called and what it
 reads and writes. A node interacts with its caller through **channels**, and the spec declares
 every element of every channel once.
@@ -13,7 +10,7 @@ every element of every channel once.
 | env | environment variables it reads | `[nodes.N.env]` |
 | files | paths it reads or writes; the location comes from an arg, an env var or a fixed path | `reads` / `writes` / `updates` on an arg or env entry, or `[nodes.N.files]` |
 | streams | stdin, stdout, stderr | `[nodes.N.streams]` |
-| network | APIs and services it calls | `network`, `[nodes.N.uses]` (unchanged) |
+| network | APIs and services it calls | `network`, `[nodes.N.uses]` |
 | exit | its exit code | recorded (not declared) |
 
 ## Parameters and data
@@ -27,16 +24,16 @@ A **data item** (an artifact) always sits at a place:
 - the value of a parameter: `config = { flag = "--config", type = "file", reads = "train_config" }`;
 - a file inside a directory parameter: `out_dir = { flag = "--out-dir", type = "dir", writes = { model = "model.npy" } }`;
 - a fixed path in the code: `[nodes.N.files] reads = { vocab = "assets/vocab.txt" }`;
-- a stream (planned, not in 0.0.1): `[nodes.N.streams] stdout = { writes = "predictions" }`; 0.0.1
-  captures stdout and stderr in the runlog, and `rfpy` refuses data on streams.
+- a stream: not supported yet. stdout and stderr are captured in the runlog, and `rfpy` refuses
+  data on streams.
 
 The direction is per data item: `reads` (fingerprinted before the run), `writes` (after it) or
 `updates` (both: state, snapshotted). An artifact several nodes use is how nodes connect:
 `model` is what `train` writes and `evaluate` reads.
 
-## The interface is complete
+## Closed and open interfaces
 
-`interface = "closed"` (the default for nodes declared this way): every call is checked against
+`interface = "closed"` (the default for nodes declared this way): the declaration is complete, and every call is checked against
 the declaration before the run starts. An undeclared flag, a missing required one, or a value of
 the wrong type stops the run with the reason. `interface = "open"`: extra arguments are allowed
 and recorded (as the parameter `(extra)`). Nodes written in the older form (`inputs`, `outputs`,
@@ -66,7 +63,7 @@ out_dir = { flag = "--out-dir", type = "dir",   required = true, writes = { mode
 # reads = { vocab = "assets/vocab.txt" }
 
 [tool.reproflow.nodes.train.streams]
-# stdout = "log"                          # default: captured in the runlog; data on streams is planned
+# stdout and stderr are captured in the runlog
 ```
 
 ## Authoring
@@ -102,22 +99,19 @@ rfpy node stream train stdin --none
 rfpy node arg train lr --remove
 ```
 
-The older flags (`--input`, `--output`, `--option-env`) are aliases of `--reads`, `--writes`,
+`--input`, `--output` and `--option-env` are accepted as aliases of `--reads`, `--writes` and
 `--var`.
 
 ## What the core does with it
 
-The spec has an `interface` per node (mode, args, env, files, streams). From it the plugin also
-writes the fields the core already used (bindings, inputs, outputs, seed, options), so artifact
-fingerprinting, replay, `--outputs-to`, state and container mounts work unchanged. On top:
+The spec has an `interface` per node (mode, args, env, files, streams). From it the plugin derives
+the fields artifact fingerprinting, replay, `--outputs-to`, state and container mounts use
+(bindings, inputs, outputs, seed, options). On top:
 
 - calls are checked before the run (`run`, `sail`, `serve`);
-- `invocation.parameters` in every runlog, shown by `reproflow show`.
+- every runlog records `invocation.parameters`, shown by `reproflow show`;
+- `export parma` writes PARMA-light 2.1 node declarations from the interface
+  ([reproflow and PARMA-light](overview.md#reproflow-and-parma-light)).
 
-- `export parma` writes PARMA-light 2.1 node declarations from the interface: environment
-  variables become value channels (those that only locate files don't), flags that carry values
-  become command-line parameters, files become mounts at their paths in the container (a file
-  flag needs a default path for that). Switches without a value and data on streams are reported.
-
-Phase 2: streams as artifacts (stdin from a file, stdout/stderr written to a file and
-fingerprinted), positional arguments.
+Not supported yet: positional arguments and subcommands (use `--interface open`), and data on
+streams (stdin from a file, stdout written to a file and fingerprinted).

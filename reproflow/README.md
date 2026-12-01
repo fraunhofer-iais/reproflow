@@ -18,4 +18,4 @@ python3 ci/e2e.py --set core                   # the tested range, end to end
 - [Core and plugin contract](https://fraunhofer-iais.github.io/reproflow/reference/plugin-contract/): the derived files, the language
   plugin contract, the commands, the source layout.
 - [reproflow CLI reference](https://fraunhofer-iais.github.io/reproflow/reference/cli-reproflow/), [tour](https://fraunhofer-iais.github.io/reproflow/tour/),
-  [service nodes](https://fraunhofer-iais.github.io/reproflow/service_nodes/), [architecture](https://fraunhofer-iais.github.io/reproflow/reproflow_reprobench_architecture/).
+  [services](https://fraunhofer-iais.github.io/reproflow/guide/services/), [architecture](https://fraunhofer-iais.github.io/reproflow/architecture/).

@@ -14,16 +14,8 @@ A **language plugin** writes them from the project's own files (for Python:
 code). The core validates what the plugin wrote, locks the flake inputs, runs
 nodes hermetically, and records each run in a runlog that can replay it.
 
-## Install
-
-Requires Nix with flakes (`sh <(curl -L https://nixos.org/nix/install) --no-daemon`).
-
-```bash
-nix profile install ./reproflow     # or: nix run ./reproflow -- <command>
-```
-
-[Getting started](../getting-started.md) builds the core and the Python plugin into `.tools/`
-instead.
+[Getting started](../getting-started.md) builds the core (`nix build ./reproflow`; or
+`nix run ./reproflow -- <command>`).
 
 ## Language plugins
 
@@ -62,7 +54,7 @@ reproflow run .#answer --service llm=URL   # a client of services: traffic recor
 reproflow resend <runlog.json>       # send recorded service requests again, compare answers
 ```
 
-Service nodes: [service nodes (design)](../service_nodes.md).
+Service nodes: [services](../guide/services.md).
 
 `reproflow help` lists everything (`push`, `export parma`, `onboard`, the nix
 wrappers `build`, `develop`, `relock`, `hash`, `check-build`); its output is the
@@ -115,12 +107,4 @@ internal/service/    service identity document and answer comparison
 internal/nix/        nix invocation
 ```
 
-## Tests
-
-```bash
-nix shell nixpkgs#go -c go test ./...
-```
-
-The end-to-end scenarios (rf-py's examples through check, compile, run, replay, containers and
-services) are in [ci/e2e.py](../../ci/e2e.py); see also
-[reproflow and reprobench](../reproflow_reprobench_architecture.md).
+Tests: [contributing](../project/contributing.md); see also [architecture](../architecture.md).
