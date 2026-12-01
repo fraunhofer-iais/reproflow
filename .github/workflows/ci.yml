@@ -69,6 +69,12 @@ jobs:
     runs-on: ${{ (github.event.inputs.e2e_set == 'gpu' || github.event.inputs.e2e_set == 'services' || github.event.inputs.e2e_set == 'all') && fromJSON('["self-hosted", "gpu"]') || 'ubuntu-latest' }}
     timeout-minutes: 300
     steps:
+      - name: free disk space (hosted runners; torch environments and images need it)
+        if: runner.environment == 'github-hosted'
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          docker image prune --all --force >/dev/null || true
+          df -h /
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086  # v31.11.5
         with:
