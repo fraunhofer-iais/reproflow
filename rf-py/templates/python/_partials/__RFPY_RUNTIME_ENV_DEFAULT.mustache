@@ -11,6 +11,6 @@ SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
 LD_LIBRARY_PATH = runtimeLibraryPath;
 CUDA_HOME = reproflowCudaHome;
 {{/__RFPY_NVIDIA_WHEELS}}
-{{#__RFPY_TOOLS}}
-PATH = pkgs.lib.makeBinPath reproflowTools;
-{{/__RFPY_TOOLS}}
+# a shell and coreutils for code that starts processes (subprocess with shell=True, Ray's workers);
+# without PATH, programs fall back to /bin:/usr/bin, which is the host's (or empty in an image)
+PATH = pkgs.lib.makeBinPath ([ pkgs.bash pkgs.coreutils ]{{#__RFPY_TOOLS}} ++ reproflowTools{{/__RFPY_TOOLS}});

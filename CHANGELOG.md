@@ -42,6 +42,9 @@ First public release.
 - Profiles `none < seeded < deterministic < serial` and a thread setting, over the frameworks
   detected in the lock (adjustable per node).
 - Remote artifacts (Hugging Face, URLs) pinned by digest; tools from nixpkgs (e.g. llama.cpp).
+- Every node runs with a PATH of bash and coreutils (plus its tools), and images contain `/bin/sh`:
+  code that starts processes (`subprocess(shell=True)`, Ray's workers) works in containers, and a
+  node no longer falls back to the host's `/bin`.
 
 **rf-py-sdk**
 - `rf.apply_profile()` with adapters per framework, the in-process runtime report, node decorators.

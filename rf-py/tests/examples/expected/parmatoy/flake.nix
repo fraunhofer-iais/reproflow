@@ -216,6 +216,9 @@
           XDG_CONFIG_HOME = "/nix/var/empty";
           XDG_CACHE_HOME = "/nix/var/empty";
           SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+          # a shell and coreutils for code that starts processes (subprocess with shell=True, Ray's workers);
+          # without PATH, programs fall back to /bin:/usr/bin, which is the host's (or empty in an image)
+          PATH = pkgs.lib.makeBinPath ([ pkgs.bash pkgs.coreutils ]);
         };
 
         
@@ -437,7 +440,7 @@ EOF
         name = nodeName;
         tag  = "0.1.0-195babea5c21";
 
-        contents = [ node ];
+        contents = [ node pkgs.dockerTools.binSh ];   # /bin/sh: subprocess(shell=True) hard-codes it
         extraCommands = ''
           mkdir -p -m 1777 tmp
           mkdir -p etc
