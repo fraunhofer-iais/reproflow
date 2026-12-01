@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use reproflow in your research, please cite it as below."
+title: "reproflow: reproducible runs for machine-learning projects"
+abstract: "A research prototype from the project ZERTIFIZIERTE KI: pins a project's environment with Nix, records every run and replays it."
+type: software
+license: Apache-2.0
+authors:
+  - name: "Maximilian Pintz"
+repository-code: "https://github.com/fraunhofer-iais/reproflow"
+version: 0.0.1
+date-released: "2026-12-01"

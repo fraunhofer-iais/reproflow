@@ -1,0 +1,192 @@
+{
+  "schema_version": "reproflow.spec/0.1",
+  "generated": "DERIVED FILE - do not edit. Regenerate with `reproflow compile`.",
+  "plugin": {
+    "name": "rf-py",
+    "language": "python",
+    "version": "0.0.5"
+  },
+  "inputs": {
+    "pyproject.toml": "097df2d7969d9e7b3e5a1f7c25a53d3eda78bf4bbf5535526132f4864c261ef2",
+    "uv.lock": "007850867a56ea70d96cdafc1ab40c7a5989d92eb87d788d09a412174867f61b"
+  },
+  "project": {
+    "name": "scattertoy",
+    "version": "0.1.0",
+    "description": ""
+  },
+  "environment": {
+    "python": "python312",
+    "nixpkgs": "nixos-25.11",
+    "scaffold": "uv-torch-cuda-wheel",
+    "wrapper_cwd": "caller",
+    "dependencies": [
+      "torch==2.5.1",
+      "torch-scatter==2.1.2"
+    ],
+    "lock": {
+      "manager": "uv",
+      "file": "uv.lock",
+      "sha256": "007850867a56ea70d96cdafc1ab40c7a5989d92eb87d788d09a412174867f61b",
+      "packages": {
+        "filelock": "4.2.4",
+        "fsspec": "2026.9.0",
+        "jinja2": "3.1.6",
+        "markupsafe": "3.0.4",
+        "mpmath": "1.3.0",
+        "networkx": "3.7",
+        "nvidia-cublas-cu12": "12.1.3.1",
+        "nvidia-cuda-cupti-cu12": "12.1.105",
+        "nvidia-cuda-nvrtc-cu12": "12.1.105",
+        "nvidia-cuda-runtime-cu12": "12.1.105",
+        "nvidia-cudnn-cu12": "9.1.0.70",
+        "nvidia-cufft-cu12": "11.0.2.54",
+        "nvidia-curand-cu12": "10.3.2.106",
+        "nvidia-cusolver-cu12": "11.4.5.107",
+        "nvidia-cusparse-cu12": "12.1.0.106",
+        "nvidia-nccl-cu12": "2.21.5",
+        "nvidia-nvjitlink-cu12": "12.9.86",
+        "nvidia-nvtx-cu12": "12.1.105",
+        "setuptools": "84.2.1",
+        "sympy": "1.13.1",
+        "torch": "2.5.1+cu121",
+        "torch-scatter": "2.1.2",
+        "triton": "3.1.0",
+        "typing-extensions": "4.16.0"
+      }
+    },
+    "torch_extensions": [
+      "apex",
+      "auto-gptq",
+      "causal-conv1d",
+      "ctcdecode",
+      "deepspeed",
+      "detectron2",
+      "fairscale",
+      "fairseq",
+      "flash-attn",
+      "gptqmodel",
+      "mamba-ssm",
+      "minkowskiengine",
+      "mmcv",
+      "natten",
+      "pytorch3d",
+      "torch-cluster",
+      "torch-scatter",
+      "torch-sparse",
+      "torch-spline-conv",
+      "xformers"
+    ],
+    "cuda_archs": "7.0;8.0;8.6;8.9;9.0"
+  },
+  "source": {
+    "layout": "roots",
+    "roots": [
+      "src"
+    ],
+    "boundary_files": [
+      "src/scattertoy/__init__.py",
+      "src/scattertoy/main.py",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "digest": "62bec03a19dc50829a6c514a2a2d78e344844bfa1ea8e92715f9a9a7f718845f"
+  },
+  "artifacts": {},
+  "nodes": {
+    "main": {
+      "run": "scattertoy.main:main",
+      "summary": "",
+      "template": null,
+      "profile": null,
+      "seed": null,
+      "options": null,
+      "inputs": [],
+      "outputs": [],
+      "bindings": {},
+      "interface": {
+        "mode": "closed",
+        "args": [],
+        "env": [],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {},
+      "host_requirements": [
+        {
+          "name": "nvidia-driver",
+          "library": "libcuda.so.1",
+          "device": "gpu",
+          "version_sources": [
+            {
+              "file": "/proc/driver/nvidia/version",
+              "pattern": "NVRM version:.*?\\s([0-9]{3,}\\.[0-9]+(?:\\.[0-9]+)?)\\s"
+            },
+            {
+              "command": [
+                "nvidia-smi",
+                "--query-gpu=driver_version",
+                "--format=csv,noheader"
+              ],
+              "pattern": "^\\s*([0-9]+(?:\\.[0-9]+)+)"
+            }
+          ],
+          "needed_by": "CUDA 12.1",
+          "min_version": "525.60.13",
+          "recommended_version": "530.30.02",
+          "hints": {
+            "missing": "nothing to check here; check on the GPU host",
+            "too_old": "CUDA calls fail here (frameworks fall back to the CPU). Update the driver or lock a build for an older CUDA",
+            "below_recommended": "runs through CUDA minor version compatibility; JIT-compiling PTX for GPUs the binaries weren't built for needs the recommended version"
+          }
+        }
+      ]
+    }
+  },
+  "default_node": "main",
+  "addons": {},
+  "origins": {
+    "/container/image": "derived: name:version-<digest of the rest of the spec>",
+    "/container/shm_size": "derived: frameworks that hand data over shared memory (rfpy profiles.CONTAINER_SHM)",
+    "/default_node": "default (first node)",
+    "/environment/cuda_archs": "default (V100 (7.0) to H100 (9.0))",
+    "/environment/dependencies": "pyproject.toml [project].dependencies",
+    "/environment/lock/manager": "inferred: uv.lock exists",
+    "/environment/lock/packages": "uv.lock (resolved by uv)",
+    "/environment/lock/sha256": "uv.lock (resolved by uv)",
+    "/environment/nixpkgs": "pyproject.toml [tool.reproflow].nixpkgs",
+    "/environment/python": "pyproject.toml [tool.reproflow].python",
+    "/environment/scaffold": "pyproject.toml [tool.reproflow].scaffold",
+    "/environment/torch_extensions": "rf-py's known torch extensions",
+    "/environment/wrapper_cwd": "default (relative paths resolve against the caller's cwd)",
+    "/nodes/main/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/main/host_requirements": "derived from scaffold 'uv-torch-cuda-wheel' and CUDA 12.1 in the lock (torch 2.5.1+cu121 in uv.lock); driver versions: rf-py's CUDA driver table",
+    "/nodes/main/interface": "pyproject.toml [tool.reproflow.nodes.main].args / env / files / streams",
+    "/nodes/main/options": "default (none)",
+    "/nodes/main/run": "pyproject.toml [tool.reproflow.nodes.main].run",
+    "/nodes/main/seed": "none (no seeding profile; declare `seed = \u2026` to add one)",
+    "/nodes/main/summary": "default",
+    "/nodes/main/template": "default (generic)",
+    "/project/description": "pyproject.toml [project].description",
+    "/project/name": "pyproject.toml [project].name",
+    "/project/version": "pyproject.toml [project].version",
+    "/source/boundary_files": "source roots + pyproject.toml + uv.lock",
+    "/source/digest": "sha256 over (path, sha256) of boundary files",
+    "/source/roots": "inferred from [tool.hatch.build.targets.wheel].packages"
+  },
+  "container": {
+    "image": "scattertoy:0.1.0-f27f50e4c63f",
+    "workdir": "/work",
+    "entrypoints": {
+      "main": "/bin/main"
+    },
+    "shm_size": {
+      "main": "1g"
+    }
+  },
+  "spec_digest": "bff82466001b5506f0e9ddd5f4d799f5ea526dbc2c5ae85b3fffc9adde0c0bfe"
+}

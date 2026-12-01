@@ -1,0 +1,82 @@
+# reproflow dependency adapter: pylock.toml (PEP 751), e.g. from `pip lock -r requirements.txt`.
+#
+# Translates pylock.toml into the uv.lock data that uv2nix builds from. Nothing
+# is resolved: every package, version, file, URL and hash comes from
+# pylock.toml. A pylock has no dependency graph; it means "install every
+# package whose marker applies", so the project (not built itself) depends on
+# all of them, each under its marker.
+#
+# Inlined into generated flakes by the __RFPY_DEPENDENCIES partial
+# ([tool.reproflow] dependencies = "pylock"); plain Nix, so it can also be
+# imported directly:
+#
+#   uvLock = import ./__RFPY_PYLOCK_ADAPTER.mustache { inherit lib pyproject-nix; } {
+#     projectName = "piptoy";
+#     pylockText = builtins.readFile ./pylock.toml;
+#   };
+{ lib, pyproject-nix }:
+{ projectName, pylockText }:
+let
+  inherit (builtins) filter length elem attrNames isList elemAt;
+  inherit (lib) concatStringsSep concatMapStrings optionalAttrs groupBy hasInfix;
+  norm = pyproject-nix.lib.pypa.normalizePackageName;
+  fail = msg: throw "reproflow pylock adapter: ${msg}";
+
+  # Nix's TOML parser rejects datetimes (without an experimental feature); in a
+  # pylock they are informational (upload-time), so they are read as strings.
+  quoteDatetimes = text: concatMapStrings (x: if isList x then "${elemAt x 0}\"${elemAt x 1}\"" else x)
+    (builtins.split "(= )([0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9:.]+(Z|[+-][0-9]{2}:[0-9]{2})?)" text);
+  pylock = builtins.fromTOML (quoteDatetimes pylockText);
+
+  packages = pylock.packages or [ ];
+  byName = groupBy (p: norm p.name) packages;
+  multi = filter (n: length byName.${n} > 1) (attrNames byName);
+  # PEP 751 markers may select by extras/dependency groups chosen at install time.
+  selecting = filter (p: hasInfix "extras" (p.marker or "") || hasInfix "dependency_groups" (p.marker or "")) packages;
+
+  file = p: f:
+    if f ? path then fail "${p.name}: local file ${f.path} (only URLs are supported yet)"
+    else if !(f ? url) then fail "${p.name}: a file without url"
+    else if !(f.hashes ? sha256) then fail "${p.name}: ${f.url} has no sha256 hash"
+    else { inherit (f) url; hash = "sha256:${f.hashes.sha256}"; };
+
+  source = p:
+    if p ? vcs then
+      (if p.vcs.type != "git" then fail "${p.name}: '${p.vcs.type}' repositories are not supported"
+       else if !(p.vcs ? url) then fail "${p.name}: a git source without url"
+       else {
+         git = "${p.vcs.url}?${lib.optionalString (p.vcs ? subdirectory) "subdirectory=${p.vcs.subdirectory}&"}rev=${p.vcs.requested-revision or p.vcs.commit-id}#${p.vcs.commit-id}";
+       })
+    else if p ? directory then (if p.directory.editable or false then { editable = p.directory.path; } else { directory = p.directory.path; })
+    else if p ? archive then fail "${p.name}: archive sources are not supported yet"
+    else { registry = p.index or "https://pypi.org/simple"; };
+
+  mkPackage = p:
+    {
+      name = norm p.name;
+      version = p.version or "0.0.0";
+      source = source p;
+    }
+    // optionalAttrs (p ? wheels) { wheels = map (file p) p.wheels; }
+    // optionalAttrs (p ? sdist) { sdist = file p p.sdist; };
+
+  root = {
+    name = norm projectName;
+    version = "0.0.0";
+    # Not built or installed: nodes run from the source tree.
+    source = { virtual = "."; };
+    dependencies = map (p: { name = norm p.name; } // optionalAttrs (p ? marker) { inherit (p) marker; }) packages;
+  };
+
+in
+if (pylock.lock-version or null) != "1.0" then fail "lock-version ${toString (pylock.lock-version or "missing")}, expected 1.0"
+else if packages == [ ] then fail "pylock.toml has no packages"
+else if multi != [ ] then fail "pylock.toml locks ${concatStringsSep ", " multi} in more than one version; not supported yet"
+else if selecting != [ ] then fail "packages selected by extras or dependency groups (${concatStringsSep ", " (map (p: p.name) selecting)}) are not supported yet"
+else if elem (norm projectName) (attrNames byName) then fail "pylock.toml contains the project itself (${projectName}); lock its dependencies only"
+else {
+  version = 1;
+  revision = 1;
+  requires-python = pylock.requires-python or ">=3";
+  package = [ root ] ++ map mkPackage packages;
+}

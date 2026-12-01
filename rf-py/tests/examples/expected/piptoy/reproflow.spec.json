@@ -1,0 +1,174 @@
+{
+  "schema_version": "reproflow.spec/0.1",
+  "generated": "DERIVED FILE - do not edit. Regenerate with `reproflow compile`.",
+  "plugin": {
+    "name": "rf-py",
+    "language": "python",
+    "version": "0.0.5"
+  },
+  "inputs": {
+    "pyproject.toml": "46a682feba679d4f4048f335377a8c99b0609c3a549af90ee61ed9a6bc1f6e8e",
+    "pylock.toml": "f9d80b558676461a1bd017ba473ccd89705b07c6de42a7194c651ab287ffc9cf",
+    "requirements.txt": "a80a11fcc3f3d44b3d9db29c58d9e6216ae586404eb8fa95c467a0e9d29a4633"
+  },
+  "project": {
+    "name": "piptoy",
+    "version": "0.1.0",
+    "description": ""
+  },
+  "environment": {
+    "python": "python313",
+    "nixpkgs": "nixos-25.11",
+    "scaffold": "uv",
+    "wrapper_cwd": "caller",
+    "dependencies": [
+      "pyyaml==6.0.3",
+      "tabulate>=0.9,<0.10"
+    ],
+    "lock": {
+      "manager": "pylock",
+      "file": "pylock.toml",
+      "sha256": "f9d80b558676461a1bd017ba473ccd89705b07c6de42a7194c651ab287ffc9cf",
+      "packages": {
+        "pyyaml": "6.0.3",
+        "tabulate": "0.9.0"
+      }
+    }
+  },
+  "source": {
+    "layout": "include",
+    "roots": [
+      "piptoy"
+    ],
+    "boundary_files": [
+      "piptoy/__init__.py",
+      "piptoy/train.py",
+      "pyproject.toml",
+      "pylock.toml"
+    ],
+    "digest": "ce261bfd62e718ea378a1697997f85045a167fdd6105b849bed2b36c3fd84be1"
+  },
+  "artifacts": {
+    "model": {
+      "kind": "file",
+      "format": null,
+      "fingerprint": "sha256"
+    }
+  },
+  "nodes": {
+    "train": {
+      "run": "piptoy.train:main",
+      "summary": "",
+      "template": null,
+      "profile": {
+        "level": "serial",
+        "threads": 1,
+        "name": "reproflow/serial",
+        "frameworks": [],
+        "env": {
+          "PYTHONHASHSEED": "0",
+          "RF_RUNTIME_FRAMEWORKS": "none",
+          "RF_RUNTIME_LEVEL": "serial",
+          "RF_RUNTIME_PROFILE": "reproflow/serial",
+          "RF_RUNTIME_THREADS": "1"
+        },
+        "in_process_report": false
+      },
+      "seed": {
+        "env": "RF_SEED"
+      },
+      "options": null,
+      "inputs": [],
+      "outputs": [
+        "model"
+      ],
+      "bindings": {
+        "model": {
+          "arg": "--out-dir",
+          "file": "model.yaml",
+          "default": "out"
+        }
+      },
+      "interface": {
+        "mode": "closed",
+        "args": [
+          {
+            "name": "out_dir",
+            "flag": "--out-dir",
+            "type": "dir",
+            "writes": [
+              {
+                "artifact": "model",
+                "file": "model.yaml"
+              }
+            ]
+          }
+        ],
+        "env": [
+          {
+            "name": "RF_SEED",
+            "type": "int",
+            "role": "seed"
+          }
+        ],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {
+        "PYTHONHASHSEED": "0",
+        "RF_RUNTIME_FRAMEWORKS": "none",
+        "RF_RUNTIME_LEVEL": "serial",
+        "RF_RUNTIME_PROFILE": "reproflow/serial",
+        "RF_RUNTIME_THREADS": "1",
+        "RF_SEED_SOURCE": "env:RF_SEED"
+      },
+      "host_requirements": []
+    }
+  },
+  "default_node": "train",
+  "addons": {},
+  "origins": {
+    "/artifacts/model": "pyproject.toml [tool.reproflow.artifacts.model]",
+    "/container/image": "derived: name:version-<digest of the rest of the spec>",
+    "/default_node": "default (first node)",
+    "/environment/dependencies": "requirements.txt",
+    "/environment/lock/manager": "pyproject.toml [tool.reproflow].dependencies",
+    "/environment/lock/packages": "pylock.toml (resolved by its creator, e.g. pip lock; the flake reads it through the adapter)",
+    "/environment/lock/sha256": "pylock.toml (resolved by its creator, e.g. pip lock; the flake reads it through the adapter)",
+    "/environment/nixpkgs": "pyproject.toml [tool.reproflow].nixpkgs",
+    "/environment/python": "pyproject.toml [tool.reproflow].python",
+    "/environment/scaffold": "default (pylock.toml present)",
+    "/environment/wrapper_cwd": "default (relative paths resolve against the caller's cwd)",
+    "/nodes/train/bindings/model": "pyproject.toml [tool.reproflow.nodes.train].args (model); default from add_argument('--out-dir') in piptoy/train.py:13",
+    "/nodes/train/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/train/host_requirements": "derived from scaffold 'uv'",
+    "/nodes/train/interface": "pyproject.toml [tool.reproflow.nodes.train].args / env / files / streams",
+    "/nodes/train/options": "default (none)",
+    "/nodes/train/profile/env": "rf-py profiles: level 'serial' over no framework; python: PYTHONHASHSEED",
+    "/nodes/train/profile/frameworks": "detected in pylock.toml",
+    "/nodes/train/profile/in_process_report": "derived: level 'serial' has in-process actions; runtime addon not registered",
+    "/nodes/train/profile/level": "pyproject.toml [tool.reproflow.nodes.train].profile",
+    "/nodes/train/run": "pyproject.toml [tool.reproflow.nodes.train].run",
+    "/nodes/train/seed": "pyproject.toml [tool.reproflow.nodes.train].args (role = \"seed\")",
+    "/nodes/train/summary": "default",
+    "/nodes/train/template": "default (generic)",
+    "/project/description": "pyproject.toml [project].description",
+    "/project/name": "pyproject.toml [project].name",
+    "/project/version": "pyproject.toml [project].version",
+    "/source/boundary_files": "source roots + pyproject.toml + pylock.toml",
+    "/source/digest": "sha256 over (path, sha256) of boundary files",
+    "/source/roots": "pyproject.toml [tool.reproflow.source].include"
+  },
+  "container": {
+    "image": "piptoy:0.1.0-d63b9f19f239",
+    "workdir": "/work",
+    "entrypoints": {
+      "train": "/bin/train"
+    }
+  },
+  "spec_digest": "959d248614cf7877fe162878cdeb17268ddab62990da98f8c85fabf325c20c06"
+}

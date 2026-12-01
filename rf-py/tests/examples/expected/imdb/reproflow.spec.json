@@ -1,0 +1,344 @@
+{
+  "schema_version": "reproflow.spec/0.1",
+  "generated": "DERIVED FILE - do not edit. Regenerate with `reproflow compile`.",
+  "plugin": {
+    "name": "rf-py",
+    "language": "python",
+    "version": "0.0.5"
+  },
+  "inputs": {
+    "pyproject.toml": "e614ab686805c9cbdc54f13ddaa320e6878ce11f061e88808e90671ee0221744",
+    "uv.lock": "c3a6ebd2fb9fdb492de505cfb00bd3d7de902b53b49dfc765f7e69b0d2b510fd",
+    "reproflow.lock.json": "3c051bc600f6fb48b00b18be9613d6f836e0fbae357994c666f0440696ad24fe"
+  },
+  "project": {
+    "name": "imdb",
+    "version": "0.1.0",
+    "description": "IMDB sentiment: convert the raw archive to Parquet, train a TF-IDF + logistic regression classifier"
+  },
+  "environment": {
+    "python": "python312",
+    "nixpkgs": "nixos-25.11",
+    "scaffold": "uv",
+    "wrapper_cwd": "caller",
+    "dependencies": [
+      "numpy",
+      "pandas",
+      "pyarrow",
+      "scikit-learn"
+    ],
+    "lock": {
+      "manager": "uv",
+      "file": "uv.lock",
+      "sha256": "c3a6ebd2fb9fdb492de505cfb00bd3d7de902b53b49dfc765f7e69b0d2b510fd",
+      "packages": {
+        "cloudpickle": "3.1.2",
+        "joblib": "1.6.0",
+        "narwhals": "2.28.0",
+        "numpy": "2.5.4",
+        "pandas": "3.1.0",
+        "pyarrow": "26.0.0",
+        "python-dateutil": "4.0.0",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.7.0",
+        "tzdata": "2026.6"
+      }
+    }
+  },
+  "source": {
+    "layout": "roots",
+    "roots": [
+      "src"
+    ],
+    "boundary_files": [
+      "src/imdb/__init__.py",
+      "src/imdb/convert.py",
+      "src/imdb/probes.py",
+      "src/imdb/train.py",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "digest": "934ecaddc7b3f3dbce06b55b756961ee19a4aece6028c3917e287e1c8ff28360"
+  },
+  "artifacts": {
+    "imdb": {
+      "kind": "dir",
+      "format": null,
+      "fingerprint": "source",
+      "source": {
+        "type": "hf",
+        "repo_type": "dataset",
+        "repo": "stanfordnlp/imdb",
+        "revision": "main",
+        "store": true,
+        "env": "IMDB_DIR",
+        "commit": "e6281661ce1c48d982bc483cf8a173c1bbeb5d31",
+        "ref": "hf:stanfordnlp/imdb@e628166",
+        "digest": "sha256:9de25db03b2ea240a3ee950ae3d1ff358414842335a4e35e7ddd337383ba08b6",
+        "files": [
+          {
+            "path": "plain_text/test-00000-of-00001.parquet",
+            "size": 20470363,
+            "sha256": "b52e26e2f872d282ffac460bf9770b25ac6f102cda0e6ca7158df98c94e8b3da"
+          },
+          {
+            "path": "plain_text/train-00000-of-00001.parquet",
+            "size": 20979968,
+            "sha256": "db47d16b5c297cc0dd625e519c81319c24c9149e70e8496de5475f6fa928342c"
+          }
+        ]
+      }
+    },
+    "reviews": {
+      "kind": "file",
+      "format": "parquet",
+      "fingerprint": "sha256"
+    },
+    "config": {
+      "kind": "file",
+      "format": null,
+      "fingerprint": "sha256"
+    },
+    "model": {
+      "kind": "file",
+      "format": "pkl",
+      "fingerprint": "probe",
+      "probe": {
+        "run": "imdb.probes:model",
+        "app": "probe-model"
+      }
+    },
+    "metrics": {
+      "kind": "file",
+      "format": "json",
+      "fingerprint": "canonical_json"
+    }
+  },
+  "nodes": {
+    "convert": {
+      "run": "imdb.convert:main",
+      "summary": "",
+      "template": "dataset_preparation",
+      "profile": null,
+      "seed": null,
+      "options": null,
+      "inputs": [
+        "imdb"
+      ],
+      "outputs": [
+        "reviews"
+      ],
+      "bindings": {
+        "reviews": {
+          "arg": "--out"
+        }
+      },
+      "interface": {
+        "mode": "closed",
+        "args": [
+          {
+            "name": "out",
+            "flag": "--out",
+            "type": "file",
+            "writes": [
+              {
+                "artifact": "reviews"
+              }
+            ]
+          }
+        ],
+        "env": [],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {
+        "HF_DATASETS_OFFLINE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1"
+      },
+      "host_requirements": []
+    },
+    "train": {
+      "run": "imdb.train:main",
+      "summary": "",
+      "template": "sklearn_training",
+      "profile": {
+        "level": "seeded",
+        "threads": "host",
+        "name": "reproflow/seeded",
+        "frameworks": [
+          "numpy",
+          "sklearn"
+        ],
+        "env": {
+          "PYTHONHASHSEED": "0",
+          "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn",
+          "RF_RUNTIME_LEVEL": "seeded",
+          "RF_RUNTIME_PROFILE": "reproflow/seeded",
+          "RF_RUNTIME_THREADS": "host"
+        },
+        "in_process_report": false
+      },
+      "seed": {
+        "arg": "--seed"
+      },
+      "options": null,
+      "inputs": [
+        "reviews",
+        "config"
+      ],
+      "outputs": [
+        "model",
+        "metrics"
+      ],
+      "bindings": {
+        "config": {
+          "arg": "--config"
+        },
+        "metrics": {
+          "arg": "--out-metrics",
+          "default": "out/metrics.json"
+        },
+        "model": {
+          "arg": "--out-model",
+          "default": "out/model.pkl"
+        },
+        "reviews": {
+          "arg": "--data"
+        }
+      },
+      "interface": {
+        "mode": "closed",
+        "args": [
+          {
+            "name": "seed",
+            "flag": "--seed",
+            "type": "int",
+            "role": "seed"
+          },
+          {
+            "name": "data",
+            "flag": "--data",
+            "type": "file",
+            "reads": [
+              {
+                "artifact": "reviews"
+              }
+            ]
+          },
+          {
+            "name": "config",
+            "flag": "--config",
+            "type": "file",
+            "reads": [
+              {
+                "artifact": "config"
+              }
+            ]
+          },
+          {
+            "name": "out_model",
+            "flag": "--out-model",
+            "type": "file",
+            "writes": [
+              {
+                "artifact": "model"
+              }
+            ]
+          },
+          {
+            "name": "out_metrics",
+            "flag": "--out-metrics",
+            "type": "file",
+            "writes": [
+              {
+                "artifact": "metrics"
+              }
+            ]
+          }
+        ],
+        "env": [],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {
+        "PYTHONHASHSEED": "0",
+        "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn",
+        "RF_RUNTIME_LEVEL": "seeded",
+        "RF_RUNTIME_PROFILE": "reproflow/seeded",
+        "RF_RUNTIME_THREADS": "host",
+        "RF_SEED_SOURCE": "arg:--seed"
+      },
+      "host_requirements": []
+    }
+  },
+  "default_node": "convert",
+  "addons": {},
+  "origins": {
+    "/artifacts/config": "pyproject.toml [tool.reproflow.artifacts.config]",
+    "/artifacts/imdb": "pyproject.toml [tool.reproflow.artifacts.imdb]",
+    "/artifacts/imdb/source": "reproflow.lock.json (rfpy lock)",
+    "/artifacts/metrics": "pyproject.toml [tool.reproflow.artifacts.metrics]",
+    "/artifacts/model": "pyproject.toml [tool.reproflow.artifacts.model]",
+    "/artifacts/reviews": "pyproject.toml [tool.reproflow.artifacts.reviews]",
+    "/container/image": "derived: name:version-<digest of the rest of the spec>",
+    "/default_node": "default (first node)",
+    "/environment/dependencies": "pyproject.toml [project].dependencies",
+    "/environment/lock/manager": "inferred: uv.lock exists",
+    "/environment/lock/packages": "uv.lock (resolved by uv)",
+    "/environment/lock/sha256": "uv.lock (resolved by uv)",
+    "/environment/nixpkgs": "pyproject.toml [tool.reproflow].nixpkgs",
+    "/environment/python": "pyproject.toml [tool.reproflow].python",
+    "/environment/scaffold": "default (uv.lock present)",
+    "/environment/wrapper_cwd": "default (relative paths resolve against the caller's cwd)",
+    "/nodes/convert/bindings/reviews": "pyproject.toml [tool.reproflow.nodes.convert].args (reviews)",
+    "/nodes/convert/env": "derived: profile env + seed binding (baked into the node's wrapper) + Hugging Face offline (the node reads pinned remote artifacts)",
+    "/nodes/convert/host_requirements": "derived from scaffold 'uv'",
+    "/nodes/convert/interface": "pyproject.toml [tool.reproflow.nodes.convert].args / env / files / streams",
+    "/nodes/convert/options": "default (none)",
+    "/nodes/convert/run": "pyproject.toml [tool.reproflow.nodes.convert].run",
+    "/nodes/convert/seed": "none (no seeding profile; declare `seed = \u2026` to add one)",
+    "/nodes/convert/summary": "default",
+    "/nodes/convert/template": "pyproject.toml [tool.reproflow.nodes.convert].template",
+    "/nodes/train/bindings/config": "pyproject.toml [tool.reproflow.nodes.train].args (config)",
+    "/nodes/train/bindings/metrics": "pyproject.toml [tool.reproflow.nodes.train].args (metrics); default from add_argument('--out-metrics') in src/imdb/train.py:35",
+    "/nodes/train/bindings/model": "pyproject.toml [tool.reproflow.nodes.train].args (model); default from add_argument('--out-model') in src/imdb/train.py:34",
+    "/nodes/train/bindings/reviews": "pyproject.toml [tool.reproflow.nodes.train].args (reviews)",
+    "/nodes/train/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/train/host_requirements": "derived from scaffold 'uv'",
+    "/nodes/train/interface": "pyproject.toml [tool.reproflow.nodes.train].args / env / files / streams",
+    "/nodes/train/options": "default (none)",
+    "/nodes/train/profile/env": "rf-py profiles: level 'seeded' over numpy, sklearn; python: PYTHONHASHSEED",
+    "/nodes/train/profile/frameworks": "detected in uv.lock",
+    "/nodes/train/profile/in_process_report": "derived: level 'seeded' has in-process actions; runtime addon not registered",
+    "/nodes/train/profile/level": "pyproject.toml [tool.reproflow.nodes.train].profile",
+    "/nodes/train/run": "pyproject.toml [tool.reproflow.nodes.train].run",
+    "/nodes/train/seed": "pyproject.toml [tool.reproflow.nodes.train].args (role = \"seed\")",
+    "/nodes/train/summary": "default",
+    "/nodes/train/template": "pyproject.toml [tool.reproflow.nodes.train].template",
+    "/project/description": "pyproject.toml [project].description",
+    "/project/name": "pyproject.toml [project].name",
+    "/project/version": "pyproject.toml [project].version",
+    "/source/boundary_files": "source roots + pyproject.toml + uv.lock",
+    "/source/digest": "sha256 over (path, sha256) of boundary files",
+    "/source/roots": "inferred: ./src exists"
+  },
+  "container": {
+    "image": "imdb:0.1.0-3a41befafb68",
+    "workdir": "/work",
+    "entrypoints": {
+      "convert": "/bin/convert",
+      "train": "/bin/train"
+    }
+  },
+  "spec_digest": "58b5b96c1309147065d355399d398cb20e5d520740ed83a5cab56a354c06daf6"
+}

@@ -1,0 +1,217 @@
+# reproflow dependency adapter: Poetry.
+#
+# Translates poetry.lock, plus the dependency declarations in pyproject.toml,
+# into the uv.lock data that uv2nix builds from. Nothing is resolved: every
+# package, version, file and hash comes from poetry.lock, so there is no second
+# lock and nothing that could disagree with it. Files are fetched from the
+# source poetry.lock names and checked against its hashes.
+#
+# Inlined into generated flakes by the __RFPY_DEPENDENCIES partial
+# ([tool.reproflow] dependencies = "poetry"); plain Nix, so it can also be
+# imported directly:
+#
+#   uvLock = import ./__RFPY_POETRY_ADAPTER.mustache { inherit lib pyproject-nix; } {
+#     pyproject = lib.importTOML ./pyproject.toml;
+#     poetryLock = lib.importTOML ./poetry.lock;
+#   };
+#   workspace = uv2nix.lib.workspace.loadWorkspace { workspaceRoot = ./.; inherit uvLock; };
+#
+# Which groups and extras end up in the environment is chosen later, by the
+# dependency spec passed to mkVirtualEnv (as for any uv project).
+{ lib, pyproject-nix }:
+{ pyproject, poetryLock }:
+let
+  inherit (builtins) match head elemAt length filter concatLists elem listToAttrs isList isString split;
+  inherit (lib)
+    mapAttrs mapAttrsToList splitString concatStringsSep hasSuffix removeSuffix optionalAttrs
+    nameValuePair unique take toInt substring replaceStrings attrNames groupBy
+    ;
+  inherit (pyproject-nix.lib) pypa pep508;
+  norm = pypa.normalizePackageName;
+  fail = msg: throw "reproflow poetry adapter: ${msg}";
+  strip = s: let m = match "[[:space:]]*(.*[^[:space:]])[[:space:]]*" s; in if m == null then "" else head m;
+
+  # --- Poetry version constraints -------------------------------------------
+  # "^1.2,<1.5 || ~2.0" -> [ [ [">=" "1.2"] ["<" "2"] ["<" "1.5"] ] [ [">=" "2.0"] ["<" "2.1"] ] ]
+  numeric = v: map toInt (filter (p: match "[0-9]+" p != null) (splitString "." (head (match "([0-9.]*[0-9]).*" v))));
+  bump = nums: i: concatStringsSep "." (map toString (take i nums ++ [ (elemAt nums i + 1) ]));
+  bound = c:
+    let
+      m = match "(\\^|~=|~|>=|<=|!=|==|>|<|=)?[[:space:]]*([0-9][^[:space:]]*)" c;
+      op = elemAt m 0;
+      v = elemAt m 1;
+      nums = numeric v;
+      firstNonZero = let i = lib.lists.findFirstIndex (x: x != 0) null nums; in if i == null then length nums - 1 else i;
+    in
+    if c == "*" || c == "" then [ ]
+    else if m == null then fail "unsupported version constraint '${c}'"
+    else if op == "^" then [ [ ">=" v ] [ "<" (bump nums firstNonZero) ] ]
+    else if op == "~" then [ [ ">=" v ] [ "<" (bump nums (if length nums > 1 then 1 else 0)) ] ]
+    else if op == null || op == "=" then [ [ "==" v ] ]
+    else [ [ op v ] ];
+  constraint = c: map (alt: concatLists (map (part: bound (strip part)) (splitString "," alt))) (map strip (splitString "||" c));
+
+  specifier = c:
+    let alts = constraint c; in
+    if length alts != 1 then fail "'${c}' is a union of ranges, which requires-python can't express"
+    else concatStringsSep ", " (map (b: "${elemAt b 0}${elemAt b 1}") (head alts));
+
+  # python = "^3.8" on a dependency -> a PEP 508 marker
+  pythonMarker = c:
+    let
+      cmp = b:
+        let v = elemAt b 1; in
+        "${if length (splitString "." v) > 2 || hasSuffix "*" v then "python_full_version" else "python_version"} ${elemAt b 0} '${v}'";
+      alts = map (bs: concatStringsSep " and " (map cmp bs)) (filter (bs: bs != [ ]) (constraint c));
+    in
+    if alts == [ ] then null else orMarkers alts;
+
+  andMarkers = ms:
+    let ms' = filter (m: m != null) ms; in
+    if ms' == [ ] then null else if length ms' == 1 then head ms' else concatStringsSep " and " (map (m: "(${m})") ms');
+  # A dependency without a marker applies everywhere: it absorbs the others.
+  orMarkers = ms:
+    if elem null ms then null else if length ms == 1 then head ms else concatStringsSep " or " (map (m: "(${m})") ms);
+
+  # --- dependency entries ---------------------------------------------------
+  # One entry per dependency name: { name, marker, extras, optional }.
+  poetryDep = name: spec:
+    let
+      specs = if isList spec then spec else [ spec ];
+      one = s:
+        if isString s then { marker = null; extras = [ ]; optional = false; }
+        else {
+          marker = andMarkers [ (s.markers or null) (if s ? python then pythonMarker s.python else null) ];
+          extras = s.extras or [ ];
+          optional = s.optional or false;
+        };
+      all = map one specs;
+    in
+    {
+      name = norm name;
+      marker = orMarkers (map (s: s.marker) all);
+      extras = unique (concatLists (map (s: s.extras) all));
+      optional = lib.all (s: s.optional) all;
+    };
+  poetryDeps = deps: mapAttrsToList poetryDep deps;
+
+  pep508Dep = s:
+    let
+      req = pep508.parseString s;
+      parts = split ";" s;
+    in
+    {
+      name = norm req.name;
+      marker = if length parts > 1 then strip (concatStringsSep ";" (filter isString (lib.drop 2 parts))) else null;
+      extras = req.extras or [ ];
+      optional = false;
+    };
+
+  uvDep = d:
+    { inherit (d) name; }
+    // optionalAttrs (d.marker != null) { inherit (d) marker; }
+    // optionalAttrs (d.extras != [ ]) { extra = d.extras; };
+
+  # --- packages from poetry.lock ---------------------------------------------
+  lockPackages = poetryLock.package or [ ];
+  byName = groupBy (p: norm p.name) lockPackages;
+  inLock = n: byName ? ${n};
+  multi = filter (n: length byName.${n} > 1) (attrNames byName);
+
+  pypi = "https://pypi.org/simple";
+  sourceOf = p: p.source or { type = "pypi"; };
+  # PyPI serves every file at /packages/<python tag | source>/<first letter>/<name>/<file>.
+  fileUrl = p: file:
+    let
+      src = sourceOf p;
+      parts = splitString "-" (removeSuffix ".whl" file);
+      tag = if hasSuffix ".whl" file then elemAt parts (length parts - 3) else "source";
+    in
+    if src.type == "pypi" then "https://files.pythonhosted.org/packages/${tag}/${substring 0 1 p.name}/${p.name}/${file}"
+    else if src.type == "legacy" then "${removeSuffix "/" src.url}/${replaceStrings [ "+" ] [ "%2B" ] file}"
+    else fail "${p.name}: files from a '${src.type}' source";
+
+  uvSource = p:
+    let src = sourceOf p; in
+    if src.type == "pypi" then { registry = pypi; }
+    else if src.type == "legacy" then { registry = src.url; }
+    else if src.type == "git" then {
+      git = "${src.url}?${optionalString' (src ? subdirectory) "subdirectory=${src.subdirectory}&"}rev=${src.reference}#${src.resolved_reference}";
+    }
+    else if src.type == "directory" then (if p.develop or false then { editable = src.url; } else { directory = src.url; })
+    else fail "${p.name}: '${src.type}' sources are not supported yet";
+  optionalString' = c: s: if c then s else "";
+
+  mkPackage = p:
+    let
+      deps = poetryDeps (p.dependencies or { });
+      dep = listToAttrs (map (d: nameValuePair d.name d) deps);
+      files = p.files or [ ];
+      wheels = filter (f: hasSuffix ".whl" f.file) files;
+      sdists = filter (f: !hasSuffix ".whl" f.file) files;
+      # [package.extras] lists requirement strings: "PySocks (>=1.5.6,!=1.5.7)"
+      extraName = r: norm (head (match "[[:space:]]*([A-Za-z0-9._-]+).*" r));
+      extraDep = r: let n = extraName r; in dep.${n} or { name = n; marker = null; extras = [ ]; };
+    in
+    {
+      name = norm p.name;
+      inherit (p) version;
+      source = uvSource p;
+      dependencies = map uvDep (filter (d: !d.optional && inLock d.name) deps);
+      # Like uv: only the extras some dependency asks for.
+      optional-dependencies = mapAttrs (_: reqs: map (r: uvDep (extraDep r)) (filter (r: inLock (extraName r)) reqs))
+        (lib.filterAttrs (extra: _: elem extra (requested.${norm p.name} or [ ])) (p.extras or { }));
+    }
+    // optionalAttrs ((sourceOf p).type == "pypi" || (sourceOf p).type == "legacy") {
+      wheels = map (f: { url = fileUrl p f.file; inherit (f) hash; }) wheels;
+    }
+    // optionalAttrs (sdists != [ ] && ((sourceOf p).type == "pypi" || (sourceOf p).type == "legacy")) {
+      sdist = let f = head sdists; in { url = fileUrl p f.file; inherit (f) hash; };
+    };
+
+  # --- the project itself -----------------------------------------------------
+  poetry = pyproject.tool.poetry or { };
+  project = pyproject.project or { };
+  rootName = norm (project.name or poetry.name or (fail "pyproject.toml has neither [project].name nor [tool.poetry].name"));
+  poetryRoot = removeAttrs (poetry.dependencies or { }) [ "python" ];
+
+  # Poetry 2 declares dependencies in [project]; Poetry 1 in [tool.poetry.dependencies].
+  main =
+    if project ? dependencies then map pep508Dep project.dependencies
+    else filter (d: !d.optional) (poetryDeps poetryRoot);
+  extras =
+    if project ? optional-dependencies then mapAttrs (_: map pep508Dep) project.optional-dependencies
+    else mapAttrs (_: names: map (n: poetryDep n poetryRoot.${n}) names) (poetry.extras or { });
+  groups =
+    mapAttrs (_: g: poetryDeps (g.dependencies or { })) (poetry.group or { })
+    // optionalAttrs (poetry ? dev-dependencies) { dev = poetryDeps poetry.dev-dependencies ++ map (d: d) (poetryDeps (poetry.group.dev.dependencies or { })); }
+    // mapAttrs (g: reqs: map (r: if isString r then pep508Dep r else fail "[dependency-groups].${g}: include-group is not supported yet") reqs) (pyproject.dependency-groups or { });
+
+  declared = main ++ concatLists (lib.attrValues extras) ++ concatLists (lib.attrValues groups);
+
+  # Extras requested anywhere: { package = [ extra ... ]; }
+  requested = mapAttrs (_: ds: unique (concatLists (map (d: d.extras) ds))) (groupBy (d: d.name) (
+    declared ++ concatLists (map (p: poetryDeps (p.dependencies or { })) lockPackages)
+  ));
+  missing = unique (map (d: d.name) (filter (d: !inLock d.name && d.name != rootName) declared));
+
+  root = {
+    name = rootName;
+    version = project.version or poetry.version or "0.0.0";
+    # Not built or installed: nodes run from the source tree.
+    source = { virtual = "."; };
+    dependencies = map uvDep main;
+    optional-dependencies = mapAttrs (_: map uvDep) extras;
+    dev-dependencies = mapAttrs (_: map uvDep) groups;
+  };
+
+in
+if !(poetryLock ? package) then fail "poetry.lock has no packages"
+else if multi != [ ] then fail "poetry.lock locks ${concatStringsSep ", " multi} in more than one version; not supported yet"
+else if missing != [ ] then fail "pyproject.toml declares ${concatStringsSep ", " missing}, which poetry.lock doesn't contain: poetry.lock is out of date (run `poetry lock`)"
+else {
+  version = 1;
+  revision = 1;
+  requires-python = specifier (poetryLock.metadata.python-versions or (fail "poetry.lock has no metadata.python-versions"));
+  package = [ root ] ++ map mkPackage lockPackages;
+}

@@ -1,0 +1,179 @@
+{
+  "schema_version": "reproflow.spec/0.1",
+  "generated": "DERIVED FILE - do not edit. Regenerate with `reproflow compile`.",
+  "plugin": {
+    "name": "rf-py",
+    "language": "python",
+    "version": "0.0.5"
+  },
+  "inputs": {
+    "pyproject.toml": "6c92c868588fd34ef5eb885e0abd1f52b0bedbce51d200bea7b32759aec66577",
+    "uv.lock": "cbbf3e416c264158f9cdf07c38d8ec77b719dffbfcef608907d211bc2b8b1414"
+  },
+  "project": {
+    "name": "nettoy",
+    "version": "0.1.0",
+    "description": "A node that asks a chat API and fetches over HTTPS: what the network recorder records"
+  },
+  "environment": {
+    "python": "python312",
+    "nixpkgs": "nixos-25.11",
+    "scaffold": "uv",
+    "wrapper_cwd": "caller",
+    "dependencies": [
+      "httpx",
+      "openai",
+      "requests"
+    ],
+    "lock": {
+      "manager": "uv",
+      "file": "uv.lock",
+      "sha256": "cbbf3e416c264158f9cdf07c38d8ec77b719dffbfcef608907d211bc2b8b1414",
+      "packages": {
+        "annotated-types": "0.8.0",
+        "anyio": "4.15.1",
+        "certifi": "2026.10.23",
+        "charset-normalizer": "3.5.2",
+        "h11": "0.16.0",
+        "httpcore": "1.0.9",
+        "httpcore2": "2.16.0",
+        "httpx": "0.28.1",
+        "httpx2": "2.16.0",
+        "httpx2-jsfetch": "1.0",
+        "idna": "3.20",
+        "jiter": "0.18.0",
+        "openai": "3.40.0",
+        "pydantic": "2.14.1",
+        "pydantic-core": "2.50.1",
+        "requests": "2.34.2",
+        "sniffio": "1.3.1",
+        "truststore": "0.10.5",
+        "typing-extensions": "4.16.0",
+        "typing-inspection": "0.4.4",
+        "urllib3": "2.8.0"
+      }
+    }
+  },
+  "source": {
+    "layout": "roots",
+    "roots": [
+      "src"
+    ],
+    "boundary_files": [
+      "src/nettoy/__init__.py",
+      "src/nettoy/ask.py",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "digest": "70cd3f51fa03641019f2f694717460e530e416f6afb871057b22a929e9183868"
+  },
+  "artifacts": {
+    "answers": {
+      "kind": "file",
+      "format": "json",
+      "fingerprint": "canonical_json"
+    }
+  },
+  "nodes": {
+    "ask": {
+      "run": "nettoy.ask:main",
+      "summary": "",
+      "template": null,
+      "profile": null,
+      "seed": null,
+      "options": {
+        "env": [
+          "OPENAI_API_KEY",
+          "OPENAI_BASE_URL"
+        ]
+      },
+      "network": {
+        "mode": "record"
+      },
+      "inputs": [],
+      "outputs": [
+        "answers"
+      ],
+      "bindings": {
+        "answers": {
+          "arg": "--out-dir",
+          "file": "answers.json",
+          "default": "out"
+        }
+      },
+      "interface": {
+        "mode": "open",
+        "args": [
+          {
+            "name": "out_dir",
+            "flag": "--out-dir",
+            "type": "dir",
+            "writes": [
+              {
+                "artifact": "answers",
+                "file": "answers.json"
+              }
+            ]
+          }
+        ],
+        "env": [
+          {
+            "name": "OPENAI_API_KEY",
+            "type": "str"
+          },
+          {
+            "name": "OPENAI_BASE_URL",
+            "type": "str"
+          }
+        ],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {},
+      "host_requirements": []
+    }
+  },
+  "default_node": "ask",
+  "addons": {},
+  "origins": {
+    "/artifacts/answers": "pyproject.toml [tool.reproflow.artifacts.answers]",
+    "/container/image": "derived: name:version-<digest of the rest of the spec>",
+    "/default_node": "default (first node)",
+    "/environment/dependencies": "pyproject.toml [project].dependencies",
+    "/environment/lock/manager": "inferred: uv.lock exists",
+    "/environment/lock/packages": "uv.lock (resolved by uv)",
+    "/environment/lock/sha256": "uv.lock (resolved by uv)",
+    "/environment/nixpkgs": "pyproject.toml [tool.reproflow].nixpkgs",
+    "/environment/python": "pyproject.toml [tool.reproflow].python",
+    "/environment/scaffold": "default (uv.lock present)",
+    "/environment/wrapper_cwd": "default (relative paths resolve against the caller's cwd)",
+    "/nodes/ask/bindings/answers": "pyproject.toml [tool.reproflow.nodes.ask].outputs.answers; default from add_argument('--out-dir') in src/nettoy/ask.py:16",
+    "/nodes/ask/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/ask/host_requirements": "derived from scaffold 'uv'",
+    "/nodes/ask/interface": "derived: the older inputs/outputs, seed and options (open)",
+    "/nodes/ask/network": "pyproject.toml [tool.reproflow.nodes.ask].network",
+    "/nodes/ask/options": "pyproject.toml [tool.reproflow.nodes.ask].options",
+    "/nodes/ask/run": "pyproject.toml [tool.reproflow.nodes.ask].run",
+    "/nodes/ask/seed": "none (no seeding profile; declare `seed = \u2026` to add one)",
+    "/nodes/ask/summary": "default",
+    "/nodes/ask/template": "default (generic)",
+    "/project/description": "pyproject.toml [project].description",
+    "/project/name": "pyproject.toml [project].name",
+    "/project/version": "pyproject.toml [project].version",
+    "/source/boundary_files": "source roots + pyproject.toml + uv.lock",
+    "/source/digest": "sha256 over (path, sha256) of boundary files",
+    "/source/roots": "inferred: ./src exists"
+  },
+  "container": {
+    "image": "nettoy:0.1.0-f0cc6e38968b",
+    "workdir": "/work",
+    "entrypoints": {
+      "ask": "/bin/ask"
+    }
+  },
+  "spec_digest": "cfe1e9988273acabe4ad761625da616f2e304c2cbb7d6d08a93e9097788be923"
+}

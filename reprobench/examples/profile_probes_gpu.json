@@ -1,0 +1,70 @@
+{
+  "kind": "reprobench_spec",
+  "name": "profile_probes_gpu",
+  "description": "Profiles on GPU (GPU 1 only): the same probe at each level, run twice. Expected staircase: `seeded` leaves cuDNN algorithm choice and float atomics nondeterministic, `serial` fixes cuDNN, `serial` fixes atomics (deterministic algorithms, CUBLAS_WORKSPACE_CONFIG, TF/XLA switches).",
+  "reference": {
+    "subject": {
+      "flake": "../subjects/profile-probes/torch-gpu",
+      "app": "run_serial"
+    },
+    "executor": {
+      "kind": "reproflow",
+      "subject": {
+        "flake": "../../reproflow",
+        "app": "reproflow"
+      },
+      "plugins": [
+        {
+          "flake": "../../rf-py",
+          "app": "rfpy"
+        }
+      ]
+    },
+    "invocation": {
+      "args": [
+        "--seed",
+        "3",
+        "--output-dir",
+        "/tmp/reprobench-profile-probes-gpu/{case_slug}"
+      ],
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "REPROBENCH_CASE_LABEL": "{case_name}"
+      }
+    }
+  },
+  "factors": [
+    {
+      "name": "group",
+      "kind": "subject",
+      "target": "flake",
+      "values": [
+        "../subjects/profile-probes/torch-gpu",
+        "../subjects/profile-probes/jax-gpu",
+        "../subjects/profile-probes/tensorflow-gpu",
+        "../subjects/profile-probes/xgboost-gpu"
+      ]
+    },
+    {
+      "name": "level",
+      "kind": "subject",
+      "target": "app",
+      "values": [
+        "run_none",
+        "run_seeded",
+        "run_pinned",
+        "run_deterministic",
+        "run_serial"
+      ]
+    },
+    {
+      "name": "repeat",
+      "kind": "env",
+      "target": "REPROBENCH_REPEAT",
+      "values": [
+        "1",
+        "2"
+      ]
+    }
+  ]
+}

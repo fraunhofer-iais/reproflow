@@ -1,0 +1,62 @@
+{
+  "kind": "reprobench_spec",
+  "name": "rag_served_cpu",
+  "description": "Retrieval-augmented answers from a served LLM on CPU (CUDA_VISIBLE_DEVICES empty): reprobench starts the llama.cpp service with `reproflow serve` (service level `none` or `serial`), each case runs the client node against it (`--service llm=URL`), three repeats. At `serial` the answers must be identical across repeats; the runlogs record which service identity answered and the traffic for replay.",
+  "reference": {
+    "subject": {
+      "flake": "../subjects/rag-served",
+      "app": "answer"
+    },
+    "executor": {
+      "kind": "reproflow",
+      "subject": {
+        "flake": "../../reproflow",
+        "app": "reproflow"
+      },
+      "plugins": [
+        {
+          "flake": "../../rf-py",
+          "app": "rfpy"
+        }
+      ]
+    },
+    "invocation": {
+      "args": [
+        "--output-dir",
+        "/tmp/reprobench-rag-served-cpu/{case_slug}"
+      ],
+      "env": {
+        "REPROBENCH_CASE_LABEL": "{case_name}"
+      },
+      "services": {
+        "llm": {
+          "app": "llm",
+          "env": {
+            "CUDA_VISIBLE_DEVICES": ""
+          }
+        }
+      }
+    }
+  },
+  "factors": [
+    {
+      "name": "service_level",
+      "kind": "service",
+      "target": "llm.app",
+      "values": [
+        "llm_none",
+        "llm"
+      ]
+    },
+    {
+      "name": "repeat",
+      "kind": "env",
+      "target": "REPROBENCH_REPEAT",
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "reproflow.spec/0.1",
+  "generated": "DERIVED FILE - do not edit. Regenerate with `reproflow compile`.",
+  "plugin": {
+    "name": "rf-py",
+    "language": "python",
+    "version": "0.0.5"
+  },
+  "inputs": {
+    "pyproject.toml": "577bd74ce3b0ae9d88b3cd6ed82cedd2158f77dde5a9571af1c43655826c5c26",
+    "poetry.lock": "055fd1aa0ba6f3dc2636891ab8c97bfb98c0a54e2649cf55094d0f11c0c4fa63"
+  },
+  "project": {
+    "name": "poetrytoy",
+    "version": "0.1.0",
+    "description": "Poetry demo for the reproflow guide"
+  },
+  "environment": {
+    "python": "python313",
+    "nixpkgs": "nixos-25.11",
+    "scaffold": "uv",
+    "wrapper_cwd": "caller",
+    "dependencies": [
+      "pyyaml (>=6.0,<7.0)",
+      "tabulate (>=0.9,<0.10)"
+    ],
+    "lock": {
+      "manager": "poetry",
+      "file": "poetry.lock",
+      "sha256": "055fd1aa0ba6f3dc2636891ab8c97bfb98c0a54e2649cf55094d0f11c0c4fa63",
+      "packages": {
+        "colorama": "0.4.6",
+        "iniconfig": "2.3.1",
+        "packaging": "26.3",
+        "pluggy": "1.7.0",
+        "pygments": "2.21.0",
+        "pytest": "8.4.2",
+        "pyyaml": "6.0.3",
+        "tabulate": "0.9.0"
+      }
+    }
+  },
+  "source": {
+    "layout": "roots",
+    "roots": [
+      "src"
+    ],
+    "boundary_files": [
+      "src/poetrytoy/__init__.py",
+      "src/poetrytoy/train.py",
+      "pyproject.toml",
+      "poetry.lock"
+    ],
+    "digest": "b6a87d011ff3a0a60321288a36abe3ff3d94f8def1fcedd139b5071a986054b1"
+  },
+  "artifacts": {},
+  "nodes": {
+    "train": {
+      "run": "poetrytoy.train:main",
+      "summary": "",
+      "template": null,
+      "profile": null,
+      "seed": null,
+      "options": null,
+      "inputs": [],
+      "outputs": [],
+      "bindings": {},
+      "interface": {
+        "mode": "open",
+        "args": [],
+        "env": [],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {},
+      "host_requirements": []
+    }
+  },
+  "default_node": "train",
+  "addons": {},
+  "origins": {
+    "/container/image": "derived: name:version-<digest of the rest of the spec>",
+    "/default_node": "default (first node)",
+    "/environment/dependencies": "pyproject.toml [project].dependencies",
+    "/environment/lock/manager": "pyproject.toml [tool.reproflow].dependencies",
+    "/environment/lock/packages": "poetry.lock (resolved by Poetry; the flake reads it through the adapter)",
+    "/environment/lock/sha256": "poetry.lock (resolved by Poetry; the flake reads it through the adapter)",
+    "/environment/nixpkgs": "pyproject.toml [tool.reproflow].nixpkgs",
+    "/environment/python": "pyproject.toml [tool.reproflow].python",
+    "/environment/scaffold": "default (poetry.lock present)",
+    "/environment/wrapper_cwd": "default (relative paths resolve against the caller's cwd)",
+    "/nodes/train/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/train/host_requirements": "derived from scaffold 'uv'",
+    "/nodes/train/interface": "derived: the older inputs/outputs, seed and options (open)",
+    "/nodes/train/options": "default (none)",
+    "/nodes/train/run": "pyproject.toml [tool.reproflow.nodes.train].run",
+    "/nodes/train/seed": "none (no seeding profile; declare `seed = \u2026` to add one)",
+    "/nodes/train/summary": "default",
+    "/nodes/train/template": "default (generic)",
+    "/project/description": "pyproject.toml [project].description",
+    "/project/name": "pyproject.toml [project].name",
+    "/project/version": "pyproject.toml [project].version",
+    "/source/boundary_files": "source roots + pyproject.toml + poetry.lock",
+    "/source/digest": "sha256 over (path, sha256) of boundary files",
+    "/source/roots": "inferred: ./src exists"
+  },
+  "container": {
+    "image": "poetrytoy:0.1.0-63497b80c28a",
+    "workdir": "/work",
+    "entrypoints": {
+      "train": "/bin/train"
+    }
+  },
+  "spec_digest": "fecdf5a304ca74ef97a8bd69a125b530031b82cc26f76e3ef3dd41c8664550df"
+}

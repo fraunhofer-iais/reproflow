@@ -1,0 +1,19 @@
+version = 1
+revision = 1
+requires-python = ">=3.11"
+
+[[package]]
+name = "rf-py"
+version = "0.0.5"
+source = { editable = "." }
+dependencies = [
+    { name = "rf-py-sdk" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "rf-py-sdk", editable = "sdk" }]
+
+[[package]]
+name = "rf-py-sdk"
+version = "0.4.0"
+source = { editable = "sdk" }

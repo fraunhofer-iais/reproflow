@@ -1,0 +1,91 @@
+{
+  "schema_version": "reproflow.spec/0.1",
+  "generated": "DERIVED FILE",
+  "plugin": {
+    "name": "rf-py",
+    "language": "python",
+    "version": "next-prototype"
+  },
+  "inputs": {
+    "pyproject.toml": "ab"
+  },
+  "project": {
+    "name": "gr\u00f6\u00dfe-demo",
+    "version": "0.1.0",
+    "description": "\u00dcn\u00efcode \u2713 \ud83d\ude80 tab\there \"quoted\" back\\slash <html> & ctrl\u0001 del\u007f"
+  },
+  "environment": {
+    "python": "python3",
+    "nixpkgs": "nixos-25.11",
+    "lock": {
+      "packages": {
+        "numpy": [
+          "2.4.6",
+          "2.5.4"
+        ]
+      }
+    },
+    "n": 3,
+    "flag": true,
+    "none": null
+  },
+  "source": {
+    "roots": [
+      "src"
+    ],
+    "boundary_files": [
+      "src/a.py",
+      "pyproject.toml"
+    ],
+    "digest": "cafe"
+  },
+  "artifacts": {
+    "model": {
+      "kind": "file",
+      "format": "npy",
+      "fingerprint": "sha256"
+    }
+  },
+  "nodes": {
+    "train": {
+      "run": "pkg.train:main",
+      "summary": "",
+      "template": null,
+      "profile": {
+        "level": "strong",
+        "name": "reproflow/torch_strong",
+        "family": "torch",
+        "env": {
+          "PYTHONHASHSEED": "0"
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        "model"
+      ]
+    },
+    "evaluate": {
+      "run": "pkg.eval:main",
+      "summary": "",
+      "template": null,
+      "profile": null,
+      "inputs": [
+        "model"
+      ],
+      "outputs": []
+    }
+  },
+  "default_node": "train",
+  "container": {
+    "image": "gr\u00f6\u00dfe-demo:0.1.0",
+    "workdir": "/work",
+    "entrypoints": {
+      "train": "/bin/train",
+      "evaluate": "/bin/evaluate"
+    }
+  },
+  "origins": {
+    "/project/name": "pyproject.toml [project].name"
+  },
+  "spec_digest": "a7802d110cb52c763c721a1c0a29a1d34da9674d038fc1f717cf08b8519da708"
+}

@@ -1,0 +1,248 @@
+{
+  "schema_version": "reproflow.spec/0.1",
+  "generated": "DERIVED FILE - do not edit. Regenerate with `reproflow compile`.",
+  "plugin": {
+    "name": "rf-py",
+    "language": "python",
+    "version": "0.0.5"
+  },
+  "inputs": {
+    "pyproject.toml": "773236249ef96df34eabc9fb574ef630add901f77ccd0818b6d181337183c08b",
+    "uv.lock": "aaecfe52a224b6b9b63b6b21e226b040f27234166d093e0768f5c8ad6f4cd590"
+  },
+  "project": {
+    "name": "parmatoy",
+    "version": "0.1.0",
+    "description": "A node in parma-light's conventions: inputs as env vars and files at fixed paths"
+  },
+  "environment": {
+    "python": "python314",
+    "nixpkgs": "nixos-25.11",
+    "scaffold": "uv",
+    "wrapper_cwd": "caller",
+    "dependencies": [],
+    "lock": {
+      "manager": "uv",
+      "file": "uv.lock",
+      "sha256": "aaecfe52a224b6b9b63b6b21e226b040f27234166d093e0768f5c8ad6f4cd590",
+      "packages": {}
+    }
+  },
+  "source": {
+    "layout": "roots",
+    "roots": [
+      "src"
+    ],
+    "boundary_files": [
+      "src/parmatoy/__init__.py",
+      "src/parmatoy/common.py",
+      "src/parmatoy/evaluate.py",
+      "src/parmatoy/train.py",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "digest": "7e75eb24ecbdb805faad83610c861131ad7d4d03b7623b8e64408c85454a5a9c"
+  },
+  "artifacts": {
+    "model": {
+      "kind": "file",
+      "format": "json",
+      "fingerprint": "canonical_json"
+    },
+    "train_metrics": {
+      "kind": "file",
+      "format": "json",
+      "fingerprint": "canonical_json"
+    },
+    "eval_metrics": {
+      "kind": "file",
+      "format": "json",
+      "fingerprint": "canonical_json"
+    }
+  },
+  "nodes": {
+    "train": {
+      "run": "parmatoy.train:main",
+      "summary": "",
+      "template": null,
+      "profile": null,
+      "seed": {
+        "env": "RF_SEED"
+      },
+      "options": {
+        "env": [
+          "DATA_DIR"
+        ]
+      },
+      "inputs": [],
+      "outputs": [
+        "model",
+        "train_metrics"
+      ],
+      "bindings": {
+        "model": {
+          "env": "DATA_DIR",
+          "file": "out/model.json",
+          "default": "/data"
+        },
+        "train_metrics": {
+          "env": "DATA_DIR",
+          "file": "out/train_metrics.json",
+          "default": "/data"
+        }
+      },
+      "interface": {
+        "mode": "closed",
+        "args": [],
+        "env": [
+          {
+            "name": "RF_SEED",
+            "type": "int",
+            "role": "seed"
+          },
+          {
+            "name": "DATA_DIR",
+            "type": "dir",
+            "writes": [
+              {
+                "artifact": "model",
+                "file": "out/model.json"
+              },
+              {
+                "artifact": "train_metrics",
+                "file": "out/train_metrics.json"
+              }
+            ]
+          }
+        ],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {
+        "RF_SEED_SOURCE": "env:RF_SEED"
+      },
+      "host_requirements": []
+    },
+    "evaluate": {
+      "run": "parmatoy.evaluate:main",
+      "summary": "",
+      "template": null,
+      "profile": null,
+      "seed": null,
+      "options": {
+        "env": [
+          "EVAL_SEED",
+          "DATA_DIR"
+        ]
+      },
+      "inputs": [
+        "model"
+      ],
+      "outputs": [
+        "eval_metrics"
+      ],
+      "bindings": {
+        "eval_metrics": {
+          "env": "DATA_DIR",
+          "file": "out/eval_metrics.json",
+          "default": "/data"
+        },
+        "model": {
+          "env": "DATA_DIR",
+          "file": "in/model.json",
+          "default": "/data"
+        }
+      },
+      "interface": {
+        "mode": "closed",
+        "args": [],
+        "env": [
+          {
+            "name": "EVAL_SEED",
+            "type": "str"
+          },
+          {
+            "name": "DATA_DIR",
+            "type": "dir",
+            "reads": [
+              {
+                "artifact": "model",
+                "file": "in/model.json"
+              }
+            ],
+            "writes": [
+              {
+                "artifact": "eval_metrics",
+                "file": "out/eval_metrics.json"
+              }
+            ]
+          }
+        ],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {},
+      "host_requirements": []
+    }
+  },
+  "default_node": "train",
+  "addons": {},
+  "origins": {
+    "/artifacts/eval_metrics": "pyproject.toml [tool.reproflow.artifacts.eval_metrics]",
+    "/artifacts/model": "pyproject.toml [tool.reproflow.artifacts.model]",
+    "/artifacts/train_metrics": "pyproject.toml [tool.reproflow.artifacts.train_metrics]",
+    "/container/image": "derived: name:version-<digest of the rest of the spec>",
+    "/default_node": "default (first node)",
+    "/environment/dependencies": "pyproject.toml [project].dependencies",
+    "/environment/lock/manager": "inferred: uv.lock exists",
+    "/environment/lock/packages": "uv.lock (resolved by uv)",
+    "/environment/lock/sha256": "uv.lock (resolved by uv)",
+    "/environment/nixpkgs": "pyproject.toml [tool.reproflow].nixpkgs",
+    "/environment/python": "pyproject.toml [tool.reproflow].python",
+    "/environment/scaffold": "default (uv.lock present)",
+    "/environment/wrapper_cwd": "default (relative paths resolve against the caller's cwd)",
+    "/nodes/evaluate/bindings/eval_metrics": "pyproject.toml [tool.reproflow.nodes.evaluate].args (eval_metrics); default from os.environ.get('DATA_DIR', \u2026) in src/parmatoy/common.py:12",
+    "/nodes/evaluate/bindings/model": "pyproject.toml [tool.reproflow.nodes.evaluate].args (model); default from os.environ.get('DATA_DIR', \u2026) in src/parmatoy/common.py:12",
+    "/nodes/evaluate/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/evaluate/host_requirements": "derived from scaffold 'uv'",
+    "/nodes/evaluate/interface": "pyproject.toml [tool.reproflow.nodes.evaluate].args / env / files / streams",
+    "/nodes/evaluate/options": "pyproject.toml [tool.reproflow.nodes.evaluate].env",
+    "/nodes/evaluate/run": "pyproject.toml [tool.reproflow.nodes.evaluate].run",
+    "/nodes/evaluate/seed": "none (no seeding profile; declare `seed = \u2026` to add one)",
+    "/nodes/evaluate/summary": "default",
+    "/nodes/evaluate/template": "default (generic)",
+    "/nodes/train/bindings/model": "pyproject.toml [tool.reproflow.nodes.train].args (model); default from os.environ.get('DATA_DIR', \u2026) in src/parmatoy/common.py:12",
+    "/nodes/train/bindings/train_metrics": "pyproject.toml [tool.reproflow.nodes.train].args (train_metrics); default from os.environ.get('DATA_DIR', \u2026) in src/parmatoy/common.py:12",
+    "/nodes/train/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/train/host_requirements": "derived from scaffold 'uv'",
+    "/nodes/train/interface": "pyproject.toml [tool.reproflow.nodes.train].args / env / files / streams",
+    "/nodes/train/options": "pyproject.toml [tool.reproflow.nodes.train].env",
+    "/nodes/train/run": "pyproject.toml [tool.reproflow.nodes.train].run",
+    "/nodes/train/seed": "pyproject.toml [tool.reproflow.nodes.train].args (role = \"seed\")",
+    "/nodes/train/summary": "default",
+    "/nodes/train/template": "default (generic)",
+    "/project/description": "pyproject.toml [project].description",
+    "/project/name": "pyproject.toml [project].name",
+    "/project/version": "pyproject.toml [project].version",
+    "/source/boundary_files": "source roots + pyproject.toml + uv.lock",
+    "/source/digest": "sha256 over (path, sha256) of boundary files",
+    "/source/roots": "inferred from [tool.hatch.build.targets.wheel].packages"
+  },
+  "container": {
+    "image": "parmatoy:0.1.0-195babea5c21",
+    "workdir": "/work",
+    "entrypoints": {
+      "train": "/bin/train",
+      "evaluate": "/bin/evaluate"
+    }
+  },
+  "spec_digest": "b0ad19711b3731fe080efeaec8180cdcec24fa5315abdb2185dbc06ef317bb3a"
+}

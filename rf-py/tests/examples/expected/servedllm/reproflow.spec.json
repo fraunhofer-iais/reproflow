@@ -1,0 +1,279 @@
+{
+  "schema_version": "reproflow.spec/0.1",
+  "generated": "DERIVED FILE - do not edit. Regenerate with `reproflow compile`.",
+  "plugin": {
+    "name": "rf-py",
+    "language": "python",
+    "version": "0.0.5"
+  },
+  "inputs": {
+    "pyproject.toml": "9153eb8218ac0784b7e2ee676589496345f5cb19afac7a4998d21c75b59012f0",
+    "uv.lock": "4b5606c96d244adc7e800c21d8f8cf1674da83931443319de175c3363f2c08ae",
+    "reproflow.lock.json": "e130299f9eb88d71c011aa601f3eee066e6c7f94301369869c67a27c47ad0639"
+  },
+  "project": {
+    "name": "servedllm",
+    "version": "0.1.0",
+    "description": "A local LLM served by llama.cpp (service node) and a client node that asks it questions"
+  },
+  "environment": {
+    "python": "python312",
+    "nixpkgs": "nixos-unstable",
+    "scaffold": "uv",
+    "wrapper_cwd": "caller",
+    "dependencies": [],
+    "lock": {
+      "manager": "uv",
+      "file": "uv.lock",
+      "sha256": "4b5606c96d244adc7e800c21d8f8cf1674da83931443319de175c3363f2c08ae",
+      "packages": {}
+    },
+    "tools": {
+      "packages": [
+        "llama-cpp"
+      ],
+      "cuda": false
+    }
+  },
+  "source": {
+    "layout": "roots",
+    "roots": [
+      "src"
+    ],
+    "boundary_files": [
+      "src/servedllm/__init__.py",
+      "src/servedllm/answer.py",
+      "src/servedllm/llm.py",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "digest": "a917952d57f288f6bdbdf04c8f5741e69b56a4b9f70ff60edf540d5cc37c052d"
+  },
+  "artifacts": {
+    "model": {
+      "kind": "dir",
+      "format": null,
+      "fingerprint": "source",
+      "source": {
+        "type": "hf",
+        "repo_type": "model",
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "revision": "main",
+        "store": false,
+        "env": "RF_ARTIFACT_MODEL",
+        "commit": "9217f5db79a29953eb74d5343926648285ec7e67",
+        "ref": "hf:Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5d",
+        "digest": "sha256:97c0ecf75775afe3f58b689d5be27741be9f84d056c787f5acad63e35866cfa0",
+        "files": [
+          {
+            "path": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+            "size": 491400032,
+            "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+          }
+        ]
+      }
+    },
+    "answers": {
+      "kind": "file",
+      "format": "json",
+      "fingerprint": "canonical_json"
+    }
+  },
+  "nodes": {
+    "llm": {
+      "run": "servedllm.llm:serve",
+      "summary": "",
+      "template": null,
+      "profile": {
+        "level": "serial",
+        "threads": 1,
+        "name": "reproflow/serial",
+        "frameworks": [
+          "llama-cpp"
+        ],
+        "env": {
+          "LLAMA_ARG_BATCH": "2048",
+          "LLAMA_ARG_CACHE_PROMPT": "false",
+          "LLAMA_ARG_CACHE_RAM": "0",
+          "LLAMA_ARG_KV_UNIFIED": "1",
+          "LLAMA_ARG_N_PARALLEL": "1",
+          "LLAMA_ARG_UBATCH": "512",
+          "PYTHONHASHSEED": "0",
+          "RF_RUNTIME_FRAMEWORKS": "llama-cpp",
+          "RF_RUNTIME_LEVEL": "serial",
+          "RF_RUNTIME_PROFILE": "reproflow/serial",
+          "RF_RUNTIME_THREADS": "1"
+        },
+        "in_process_report": false
+      },
+      "seed": {
+        "env": "RF_SEED",
+        "default": 0
+      },
+      "options": null,
+      "service": {
+        "port": {
+          "env": "RF_SERVICE_PORT"
+        },
+        "ready": {
+          "http": "/health"
+        },
+        "start_timeout_s": 600,
+        "protocol": "openai-chat",
+        "volatile_fields": [
+          "created",
+          "id",
+          "timings"
+        ],
+        "determinism": "identical answers to identical requests, also under concurrent traffic (one slot, no prompt-cache reuse); measured on CPU and on a V100"
+      },
+      "inputs": [
+        "model"
+      ],
+      "outputs": [],
+      "bindings": {},
+      "interface": {
+        "mode": "closed",
+        "args": [],
+        "env": [
+          {
+            "name": "RF_SEED",
+            "type": "int",
+            "role": "seed",
+            "default": 0
+          }
+        ],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {
+        "HF_DATASETS_OFFLINE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "LLAMA_ARG_BATCH": "2048",
+        "LLAMA_ARG_CACHE_PROMPT": "false",
+        "LLAMA_ARG_CACHE_RAM": "0",
+        "LLAMA_ARG_KV_UNIFIED": "1",
+        "LLAMA_ARG_N_PARALLEL": "1",
+        "LLAMA_ARG_UBATCH": "512",
+        "PYTHONHASHSEED": "0",
+        "RF_RUNTIME_FRAMEWORKS": "llama-cpp",
+        "RF_RUNTIME_LEVEL": "serial",
+        "RF_RUNTIME_PROFILE": "reproflow/serial",
+        "RF_RUNTIME_THREADS": "1",
+        "RF_SEED_DEFAULT": "0",
+        "RF_SEED_SOURCE": "env:RF_SEED",
+        "TRANSFORMERS_OFFLINE": "1"
+      },
+      "host_requirements": []
+    },
+    "answer": {
+      "run": "servedllm.answer:main",
+      "summary": "",
+      "template": null,
+      "profile": null,
+      "seed": null,
+      "options": null,
+      "uses": {
+        "llm": {
+          "env": "LLM_BASE_URL",
+          "node": "llm",
+          "path": "/v1"
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        "answers"
+      ],
+      "bindings": {
+        "answers": {
+          "arg": "--out",
+          "default": "answers.json"
+        }
+      },
+      "interface": {
+        "mode": "closed",
+        "args": [
+          {
+            "name": "out",
+            "flag": "--out",
+            "type": "file",
+            "writes": [
+              {
+                "artifact": "answers"
+              }
+            ]
+          }
+        ],
+        "env": [],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {},
+      "host_requirements": []
+    }
+  },
+  "default_node": "llm",
+  "addons": {},
+  "origins": {
+    "/artifacts/answers": "pyproject.toml [tool.reproflow.artifacts.answers]",
+    "/artifacts/model": "pyproject.toml [tool.reproflow.artifacts.model]",
+    "/artifacts/model/source": "reproflow.lock.json (rfpy lock)",
+    "/container/image": "derived: name:version-<digest of the rest of the spec>",
+    "/default_node": "default (first node)",
+    "/environment/dependencies": "pyproject.toml [project].dependencies",
+    "/environment/lock/manager": "inferred: uv.lock exists",
+    "/environment/lock/packages": "uv.lock (resolved by uv)",
+    "/environment/lock/sha256": "uv.lock (resolved by uv)",
+    "/environment/nixpkgs": "pyproject.toml [tool.reproflow].nixpkgs",
+    "/environment/python": "pyproject.toml [tool.reproflow].python",
+    "/environment/scaffold": "default (uv.lock present)",
+    "/environment/tools": "pyproject.toml [tool.reproflow.tools]",
+    "/environment/wrapper_cwd": "default (relative paths resolve against the caller's cwd)",
+    "/nodes/answer/bindings/answers": "pyproject.toml [tool.reproflow.nodes.answer].args (answers); default from add_argument('--out') in src/servedllm/answer.py:30",
+    "/nodes/answer/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/answer/host_requirements": "derived from scaffold 'uv'",
+    "/nodes/answer/interface": "pyproject.toml [tool.reproflow.nodes.answer].args / env / files / streams",
+    "/nodes/answer/options": "default (none)",
+    "/nodes/answer/run": "pyproject.toml [tool.reproflow.nodes.answer].run",
+    "/nodes/answer/seed": "none (no seeding profile; declare `seed = \u2026` to add one)",
+    "/nodes/answer/summary": "default",
+    "/nodes/answer/template": "default (generic)",
+    "/nodes/answer/uses": "pyproject.toml [tool.reproflow.nodes.answer].uses",
+    "/nodes/llm/env": "derived: profile env + seed binding (baked into the node's wrapper) + Hugging Face offline (the node reads pinned remote artifacts)",
+    "/nodes/llm/host_requirements": "derived from scaffold 'uv'",
+    "/nodes/llm/interface": "pyproject.toml [tool.reproflow.nodes.llm].args / env / files / streams; seed variable from the profile",
+    "/nodes/llm/options": "default (none)",
+    "/nodes/llm/profile/env": "rf-py profiles: level 'serial' over llama-cpp; python: PYTHONHASHSEED; llama-cpp: LLAMA_ARG_N_PARALLEL, LLAMA_ARG_KV_UNIFIED, LLAMA_ARG_CACHE_PROMPT, LLAMA_ARG_CACHE_RAM, LLAMA_ARG_BATCH, LLAMA_ARG_UBATCH",
+    "/nodes/llm/profile/frameworks": "detected in uv.lock and [tool.reproflow.tools]",
+    "/nodes/llm/profile/in_process_report": "derived: level 'serial' has in-process actions; runtime addon not registered",
+    "/nodes/llm/profile/level": "pyproject.toml [tool.reproflow.nodes.llm].profile",
+    "/nodes/llm/run": "pyproject.toml [tool.reproflow.nodes.llm].run",
+    "/nodes/llm/seed": "default for profile 'serial' (env RF_SEED, default 0)",
+    "/nodes/llm/service": "pyproject.toml [tool.reproflow.nodes.llm].service; volatile fields and determinism: rf-py protocol and engine tables",
+    "/nodes/llm/summary": "default",
+    "/nodes/llm/template": "default (generic)",
+    "/project/description": "pyproject.toml [project].description",
+    "/project/name": "pyproject.toml [project].name",
+    "/project/version": "pyproject.toml [project].version",
+    "/source/boundary_files": "source roots + pyproject.toml + uv.lock",
+    "/source/digest": "sha256 over (path, sha256) of boundary files",
+    "/source/roots": "inferred: ./src exists"
+  },
+  "container": {
+    "image": "servedllm:0.1.0-5d3005d3cb08",
+    "workdir": "/work",
+    "entrypoints": {
+      "llm": "/bin/llm",
+      "answer": "/bin/answer"
+    }
+  },
+  "spec_digest": "3aaaaa1e123637b5ca288e03b5ca0772c9dbdb7bb379dc52fafb734448a701b9"
+}

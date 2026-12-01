@@ -1,0 +1,96 @@
+# reproflow: torch C++/CUDA extensions built from source (flash-attn, torch-scatter,
+# mmcv, ...). They have no wheels on PyPI because a binary only fits one
+# torch/CUDA/Python combination. Built here against the locked torch, with the
+# CUDA toolkit of the version that torch was built with (from nixpkgs; only the
+# CUDA components are allowed as unfree), for the GPU architectures below.
+#
+# Known packages and the switches that make them build their extension instead
+# of skipping it or downloading a prebuilt binary; more names come from
+# [tool.reproflow].torch_extensions.
+reproflowTorchExtensionKnobs = {
+  "apex" = { APEX_CPP_EXT = "1"; APEX_CUDA_EXT = "1"; };
+  "auto-gptq" = { BUILD_CUDA_EXT = "1"; };
+  "causal-conv1d" = { CAUSAL_CONV1D_FORCE_BUILD = "TRUE"; };
+  "ctcdecode" = { };
+  "deepspeed" = { };
+  "detectron2" = { };
+  "fairscale" = { };
+  "fairseq" = { };
+  # flash-attn 2 compiles for its own list (default: every arch it supports); it needs Ampere (8.0) or newer.
+  "flash-attn" = { FLASH_ATTENTION_FORCE_BUILD = "TRUE"; FLASH_ATTN_CUDA_ARCHS = reproflowCudaArchsFrom 80; };
+  "gptqmodel" = { };
+  "mamba-ssm" = { MAMBA_FORCE_BUILD = "TRUE"; };
+  "minkowskiengine" = { };
+  "mmcv" = { MMCV_WITH_OPS = "1"; };
+  "natten" = { };
+  "pytorch3d" = { };
+  "torch-cluster" = { };
+  "torch-scatter" = { };
+  "torch-sparse" = { };
+  "torch-spline-conv" = { };
+  "xformers" = { };
+};
+reproflowTorchExtensionNames = lib.unique (builtins.attrNames reproflowTorchExtensionKnobs ++ [ {{#__RFPY_TORCH_EXTENSIONS}}"{{.}}" {{/__RFPY_TORCH_EXTENSIONS}}]);
+reproflowCudaArchs = "{{__RFPY_CUDA_ARCHS}}";
+# "7.0;8.0;9.0" -> "80;90" for packages that take their own list, from a minimum on.
+reproflowCudaArchsFrom = min: lib.concatStringsSep ";" (builtins.filter (a: lib.toInt a >= min)
+  (map (a: builtins.replaceStrings [ "." "+PTX" ] [ "" "" ] a) (lib.splitString ";" reproflowCudaArchs)));
+
+reproflowTorchExtensions = final: prev:
+  let
+    names = builtins.filter (n: prev ? ${n}) reproflowTorchExtensionNames;
+    # torch 2.5.1+cu121 -> "12.1"; a PyPI torch has no local version: its CUDA runtime wheel says it.
+    localCuda = builtins.match ".*\\+cu([0-9]+)([0-9])$" final.torch.version;
+    runtime = prev."nvidia-cuda-runtime-cu12" or prev."nvidia-cuda-runtime-cu11" or prev."nvidia-cuda-runtime" or null;
+    cudaVersion =
+      if localCuda != null then "${builtins.elemAt localCuda 0}.${builtins.elemAt localCuda 1}"
+      else if runtime != null then lib.versions.majorMinor runtime.version
+      else null;
+    cudaPkgs = import nixpkgs {
+      inherit system;
+      # Only NVIDIA's CUDA components may be unfree here.
+      config.allowUnfreePredicate = p:
+        builtins.any (l: lib.hasInfix "CUDA" (l.shortName or l.fullName or "")) (lib.toList (p.meta.license or [ ]));
+    };
+    # The exact CUDA if nixpkgs still has it, else the next newer (or the closest
+    # older) one of the same major version: torch requires only the major to match.
+    cudaAttrOf = v: "cudaPackages_${builtins.replaceStrings [ "." ] [ "_" ] v}";
+    usable = v: cudaPkgs ? ${cudaAttrOf v} && (builtins.tryEval cudaPkgs.${cudaAttrOf v}.cuda_nvcc.version).success;
+    major = lib.versions.major cudaVersion;
+    minor = lib.toInt (lib.versions.minor cudaVersion);
+    sameMajor = builtins.filter usable (map (m: "${major}.${toString m}") (lib.range 0 9));
+    newer = builtins.filter (v: lib.toInt (lib.versions.minor v) >= minor) sameMajor;
+    chosen =
+      if newer != [ ] then builtins.head newer
+      else if sameMajor != [ ] then lib.last sameMajor
+      else throw "reproflow: torch ${final.torch.version} uses CUDA ${cudaVersion}; nixpkgs has no usable CUDA ${major}.x";
+    cuda = (if chosen == cudaVersion then lib.id
+            else builtins.trace "reproflow: torch extensions: torch uses CUDA ${cudaVersion}, not in nixpkgs any more; building with CUDA ${chosen} (same major)")
+      cudaPkgs.${cudaAttrOf chosen};
+    cudaParts = with cuda; [ cuda_nvcc cuda_cudart cuda_cccl cuda_nvrtc libcublas libcusparse libcusolver libcurand ];
+    # One directory as torch expects CUDA_HOME: bin/nvcc, include/, lib/.
+    cudaHome = pkgs.symlinkJoin {
+      name = "cuda-${chosen}-for-torch-extensions";
+      paths = lib.concatMap (p: map (o: p.${o}) (builtins.filter (o: o != "static" && o != "stubs") p.outputs)) cudaParts;
+    };
+    cudaEnv = lib.optionalAttrs (cudaVersion != null) {
+      CUDA_HOME = "${cudaHome}";
+      FORCE_CUDA = "1";
+      TORCH_CUDA_ARCH_LIST = reproflowCudaArchs;
+      # nvcc supports only some host compilers; torch passes $CC to nvcc as -ccbin.
+      CC = "${cuda.backendStdenv.cc}/bin/cc";
+      CXX = "${cuda.backendStdenv.cc}/bin/c++";
+    };
+  in
+  lib.genAttrs names (n:
+    prev.${n}.overrideAttrs (old: {
+      nativeBuildInputs = (old.nativeBuildInputs or [ ])
+        ++ final.resolveBuildSystem { setuptools = [ ]; wheel = [ ]; packaging = [ ]; torch = [ ]; }
+        ++ [ pkgs.ninja pkgs.which ]
+        ++ lib.optionals (cudaVersion != null) [ cuda.cuda_nvcc cuda.backendStdenv.cc ];
+      buildInputs = (old.buildInputs or [ ]) ++ lib.optionals (cudaVersion != null) cudaParts;
+      preBuild = (old.preBuild or "") + ''
+        export MAX_JOBS="''${NIX_BUILD_CORES:-1}"
+      '';
+      env = (old.env or { }) // cudaEnv // (reproflowTorchExtensionKnobs.${n} or { });
+    }));

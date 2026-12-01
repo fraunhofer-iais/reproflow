@@ -1,0 +1,43 @@
+**/test/**
+**/*.egg-info
+**/__pycache__/**
+**/__pycache__
+**/.reproflow
+**/.reproflow/**
+**/.venv
+**/result
+**/.tmp
+**/.tmp/**
+**/build/**
+**/dist/**
+**/build
+**/dist
+.codex
+prototype
+prototype/**
+**/.tracecov
+**/.tracecov/**
+result
+**/result
+# --- not part of the public repository (kept on disk) ---
+# paper experiments and their reprobench specs, subjects and cluster scripts
+paper/
+Makefile
+reprobench/examples/object_detection_*
+reprobench/examples/lm_eval_*
+reprobench/scripts/smoke_test_cluster_*
+reprobench/subjects/repos/lm-eval-node/
+docs/cluster_gpu_benchmark_checklist.md
+docs/object_detection_condition_matrix.md
+# working notes and agent state
+.tmp/
+.agents/
+.codex
+# the local PyPI index: built by ./dev.sh --update-local-pypi
+local/pypi/*
+!local/pypi/README.md
+local/env.sh
+# tour working directory and the dev tools it builds
+.tools/
+# working notes, logs and plans (not part of the public repository)
+notes/

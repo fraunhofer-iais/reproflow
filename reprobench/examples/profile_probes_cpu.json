@@ -1,0 +1,70 @@
+{
+  "kind": "reprobench_spec",
+  "name": "profile_probes_cpu",
+  "description": "Do reproflow's profiles hold per framework? The same probe (global RNGs, dropout, shuffling, bagging) at each level, run twice: from `seeded` on, repeats must be bitwise identical (per-component hashes in summary.json); at `none` the global-RNG components are expected to vary.",
+  "reference": {
+    "subject": {
+      "flake": "../subjects/profile-probes/classical",
+      "app": "run_serial"
+    },
+    "executor": {
+      "kind": "reproflow",
+      "subject": {
+        "flake": "../../reproflow",
+        "app": "reproflow"
+      },
+      "plugins": [
+        {
+          "flake": "../../rf-py",
+          "app": "rfpy"
+        }
+      ]
+    },
+    "invocation": {
+      "args": [
+        "--seed",
+        "3",
+        "--output-dir",
+        "/tmp/reprobench-profile-probes/{case_slug}"
+      ],
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "REPROBENCH_CASE_LABEL": "{case_name}"
+      }
+    }
+  },
+  "factors": [
+    {
+      "name": "group",
+      "kind": "subject",
+      "target": "flake",
+      "values": [
+        "../subjects/profile-probes/classical",
+        "../subjects/profile-probes/torch",
+        "../subjects/profile-probes/tensorflow",
+        "../subjects/profile-probes/jax"
+      ]
+    },
+    {
+      "name": "level",
+      "kind": "subject",
+      "target": "app",
+      "values": [
+        "run_none",
+        "run_seeded",
+        "run_pinned",
+        "run_deterministic",
+        "run_serial"
+      ]
+    },
+    {
+      "name": "repeat",
+      "kind": "env",
+      "target": "REPROBENCH_REPEAT",
+      "values": [
+        "1",
+        "2"
+      ]
+    }
+  ]
+}

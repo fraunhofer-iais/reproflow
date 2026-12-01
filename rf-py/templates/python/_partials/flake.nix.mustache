@@ -1,0 +1,229 @@
+{
+  description = "{{{__RF_PROJECT_DESCRIPTION}}}";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/{{__RF_NIXPKGS}}";
+
+    pyproject-nix = {
+      url = "github:pyproject-nix/pyproject.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    uv2nix = {
+      url = "github:pyproject-nix/uv2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+    };
+
+    pyproject-build-systems = {
+      url = "github:pyproject-nix/build-system-pkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+    };
+    
+  };
+
+  outputs = { self, nixpkgs, pyproject-nix, uv2nix, pyproject-build-systems,    ... }:
+  let
+    systems = [ "x86_64-linux" "aarch64-linux" ];
+
+    forAllSystems = f:
+      builtins.listToAttrs (map (system: {
+        name = system;
+        value = f system;
+      }) systems);
+
+    # -------- shared function creating your whole node ----------
+
+    makeNode = system:
+      let
+
+        pkgs = import nixpkgs {
+          inherit system;
+          overlays = [
+            
+            
+          ];
+        };
+
+        nodeName    = "{{__RF_NODE_NAME}}";
+        nodeVersion = "{{__RF_NODE_VERSION}}";
+        defaultApp  = "{{__RF_DEFAULT_APP}}";
+
+        # For reproducible builds
+        SOURCE_DATE_EPOCH = "{{__RF_SOURCE_DATE_EPOCH}}";
+
+        lib  = pkgs.lib;
+        sourceMode = "explicit";
+        sourceRoot = "{{__RFPY_SOURCE_DIR}}";
+        sourceInclude = [{{#__RFPY_SOURCE_INCLUDE}} "{{.}}"{{/__RFPY_SOURCE_INCLUDE}} ];
+        sourceExclude = [ ];
+        projectSrc = builtins.path {
+          path = ./.;
+          name = "${nodeName}-src";
+          filter = path: type:
+            let
+              pathStr = toString path;
+              rootStr = toString ./.;
+              rel =
+                if pathStr == rootStr then "."
+                else lib.removePrefix "${rootStr}/" pathStr;
+              matchesPrefix = prefix:
+                let clean = lib.removeSuffix "/" prefix;
+                in rel == clean || lib.hasPrefix "${clean}/" rel;
+              baseIncluded =
+                rel == sourceRoot
+                || lib.hasPrefix "${sourceRoot}/" rel
+                || rel == "pyproject.toml"
+                || rel == "uv.lock"
+                || rel == "pyproject.toml"
+                || rel == "uv.lock"
+{{#__RFPY_DEPS_ADAPTER}}
+                || rel == "{{__RFPY_DEPS_LOCK}}"
+{{/__RFPY_DEPS_ADAPTER}}
+                || rel == "requirements.txt";
+              included =
+                (if sourceMode == "explicit" then false else baseIncluded)
+                || lib.any matchesPrefix sourceInclude;
+              excluded = lib.any matchesPrefix sourceExclude;
+            in
+              if type == "directory" then true else included && !excluded;
+        };
+
+        {{ > __RFPY_RUNTIME_PKGS }}
+{{#__RFPY_TOOLS}}
+        # [tool.reproflow.tools]: nixpkgs packages on the nodes' PATH{{#__RFPY_TOOLS_CUDA}}, built with CUDA for
+        # [tool.reproflow].cuda_archs (nixpkgs' binary cache has other architectures, so this builds from source){{/__RFPY_TOOLS_CUDA}}
+        toolPkgs = {{^__RFPY_TOOLS_CUDA}}pkgs{{/__RFPY_TOOLS_CUDA}}{{#__RFPY_TOOLS_CUDA}}import nixpkgs {
+          inherit system;
+          config = { allowUnfree = true; cudaSupport = true; cudaCapabilities = [{{#__RFPY_TOOLS_CUDA_CAPS}} "{{.}}"{{/__RFPY_TOOLS_CUDA_CAPS}} ]; };{{#__RFPY_TOOLS_CUDA_PACKAGES}}
+          # CUDA package set for these GPUs (see reproflow.spec.json origins: /environment/tools/cuda_packages)
+          overlays = [ (final: prev: { cudaPackages = final.{{__RFPY_TOOLS_CUDA_PACKAGES}}; }) ];{{/__RFPY_TOOLS_CUDA_PACKAGES}}
+        }{{/__RFPY_TOOLS_CUDA}};
+        reproflowTools = [{{#__RFPY_TOOL_LIST}} toolPkgs.{{.}}{{/__RFPY_TOOL_LIST}} ];
+{{/__RFPY_TOOLS}}
+
+        # Environment passed to the wrapped apps (env -i …){{{__RF_ARTIFACTS_LET}}}
+        runtimeEnv = {
+          {{> __RFPY_RUNTIME_ENV_DEFAULT}}
+        };
+
+        
+
+        # Turn {k=v;…} into `k=v` CLI args for env -i
+        envArgs = builtins.concatStringsSep " "
+          (pkgs.lib.mapAttrsToList (k: v: "${k}=${v}") runtimeEnv);
+
+        node = pkgs.stdenvNoCC.mkDerivation {
+          pname   = nodeName;
+          version = nodeVersion;
+          HOME = "/no-such-home";
+          XDG_CONFIG_HOME = "/nix/var/empty";
+          XDG_CACHE_HOME = "/nix/var/empty";
+
+          # We build directly in installPhase, copying source ourselves
+          dontUnpack    = true;
+          dontConfigure = true;
+
+          {{> __RFPY_BUILD_INPUTS}}
+
+          installPhase = ''
+            set -euo pipefail
+            echo "[install] Installing ${nodeName}."
+            
+            mkdir -p "$out/bin"
+
+            # Copy source files into $out
+            mkdir -p $out/lib/${nodeName}
+            cp -r ${projectSrc}/{{__RFPY_SOURCE_DIR}} $out/lib/${nodeName}/
+
+
+{{> __RF_APP_WRAPPER}}
+          '';
+        };
+
+      containerImage = pkgs.dockerTools.buildLayeredImage {
+        name = nodeName;
+        tag  = {{#__RF_IMAGE_TAG}}"{{__RF_IMAGE_TAG}}"{{/__RF_IMAGE_TAG}}{{^__RF_IMAGE_TAG}}nodeVersion{{/__RF_IMAGE_TAG}};
+
+        contents = [ node ];{{{__RF_IMAGE_FILES}}}
+
+        config = {
+          WorkingDir = "/work";{{{__RF_IMAGE_LABELS}}}
+          Entrypoint = [ "/bin/{{__RF_DEFAULT_APP}}" ];
+          Cmd        = [ ];
+        };
+      } // {
+        passthru = {
+          imageName = nodeName;
+          imageTag  = {{#__RF_IMAGE_TAG}}"{{__RF_IMAGE_TAG}}"{{/__RF_IMAGE_TAG}}{{^__RF_IMAGE_TAG}}nodeVersion{{/__RF_IMAGE_TAG}};
+          imageRef  = "${nodeName}:{{#__RF_IMAGE_TAG}}{{__RF_IMAGE_TAG}}{{/__RF_IMAGE_TAG}}{{^__RF_IMAGE_TAG}}${nodeVersion}{{/__RF_IMAGE_TAG}}";
+        };
+      };
+    in {
+      inherit pkgs pythonEnv runtimeEnv runtimePkgs node containerImage ;
+    };
+  in {
+    
+    packages = forAllSystems (system:
+      let n = makeNode system; in {
+        default = n.node;
+        node = n.node;
+        container = n.containerImage;
+      }
+    );
+
+    apps = forAllSystems (system:
+      let n = makeNode system; in {
+        default = {
+          type = "app";
+          program = "${n.node}/bin/{{__RF_DEFAULT_APP}}";
+        };
+        {{#__RF_APPS_INSTALL}}
+        {{__RF_APP_NAME}} = {
+          type    = "app";
+          program = "${n.node}/bin/{{__RF_APP_NAME}}";
+        };
+        {{/__RF_APPS_INSTALL}}
+      }
+    );
+
+    # expose runtimeEnv so it can be read using nix eval
+    runtimeEnv =
+      let
+        system = if builtins ? currentSystem then builtins.currentSystem else builtins.head systems;
+        n = makeNode system;
+      in
+        n.runtimeEnv;
+
+    runtimeProfiles = {
+      {{#__RF_RUNTIME_PROFILES}}
+      "{{__RF_APP_NAME}}" = {
+        profile = "{{__RF_PROFILE_NAME}}";
+        family = "{{__RF_PROFILE_FAMILY}}";
+        level = "{{__RF_PROFILE_LEVEL}}";
+        env = {
+          {{#__RF_PROFILE_ENV}}
+          {{__RF_ENV_KEY}} = "{{__RF_ENV_VAR}}";
+          {{/__RF_PROFILE_ENV}}
+        };
+      };
+      {{/__RF_RUNTIME_PROFILES}}
+    };
+
+    # Dev shell
+    devShells = forAllSystems (system:
+      let
+        pkgs = import nixpkgs {
+          inherit system;
+          overlays = [
+            
+            
+          ];
+        };
+      in {
+        {{ > __RFPY_DEVSHELL }}
+      }
+    );
+  };
+}

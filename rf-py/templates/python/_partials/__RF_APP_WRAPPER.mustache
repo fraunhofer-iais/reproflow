@@ -1,0 +1,134 @@
+{{! The app wrappers of the uv scaffolds. Sections whose variables only
+    `rfpy render-spec` sets (reproflow spec mode) add what the spec declares:
+    __RF_APP_ENV (node env baked in), __RF_APP_PASSTHROUGH (declared inputs taken
+    from the environment by name, verbatim), __RF_APP_PRE_MODE (driver bridge, node cache,
+    remote artifacts), __RF_APP_CALLER_CWD (keep the caller's directory),
+    __RFPY_PROBE (an artifact fingerprint probe). Legacy projects set none of
+    them, so their flakes render as before. }}            # Create one bash entrypoint per app
+            {{#__RF_APPS_INSTALL}}
+
+            mkdir -p "$out/lib/${nodeName}/{{__RFPY_SOURCE_RELPARENT}}"
+            cat > "$out/lib/${nodeName}/{{__RFPY_SOURCE_RELPARENT}}/{{__RFPY_MODULE_FILENAME}}" <<PY
+import sys
+{{^__RFPY_SCRIPT}}
+from {{__RFPY_MODULE_NAME}} import {{__RFPY_FUNC_NAME}}
+{{/__RFPY_SCRIPT}}
+{{#__RFPY_SCRIPT}}
+import runpy
+{{/__RFPY_SCRIPT}}
+if __name__ == '__main__':
+{{#__RFPY_LAUNCHER_PROFILE}}
+  import reproflow; reproflow.apply_profile()
+{{/__RFPY_LAUNCHER_PROFILE}}
+{{#__RFPY_SCRIPT}}
+  import os
+  script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "{{__RFPY_SOURCE_DIR}}", "{{__RFPY_SCRIPT}}")
+  sys.argv[0] = script
+  sys.path.insert(0, script.rsplit("/", 1)[0])
+  runpy.run_path(script, run_name="__main__")
+{{/__RFPY_SCRIPT}}
+{{^__RFPY_SCRIPT}}
+{{^__RFPY_PROBE}}  sys.exit({{__RFPY_FUNC_NAME}}()){{/__RFPY_PROBE}}{{#__RFPY_PROBE}}  import json; print(json.dumps({{__RFPY_FUNC_NAME}}(sys.argv[1]), sort_keys=True, separators=(",", ":"), default=str)){{/__RFPY_PROBE}}
+{{/__RFPY_SCRIPT}}
+PY
+
+            cat > "$out/bin/{{{__RF_APP_NAME}}}" <<EOF
+#!${pkgs.bash}/bin/bash
+set -euo pipefail
+
+# Initialize optional overrides without failing on unset
+: "\''${RF_ENV_FILE:=}"
+: "\''${RF_ENV:=}"
+: "\''${RF_ENV_PASS:=}"
+: "\''${RF_RUNTIME_ENV:=}"
+: "\''${RF_ENV_MODE:=repro}"
+
+# Base reproducible env from the flake (simple values, word-split on purpose)
+base_env_args="${envArgs}{{#__RF_APP_ENV}} {{{__RF_APP_ENV}}}{{/__RF_APP_ENV}}"
+# What the wrapper adds itself below (driver bridge, node cache, artifacts)
+pre_env_args=""
+# User values (declared inputs, overrides): an array, so values pass verbatim
+user_env=()
+
+if [ -n "\$RF_RUNTIME_ENV" ]; then
+  base_env_args="\$RF_RUNTIME_ENV"
+else{{#__RF_APP_PASSTHROUGH}}
+{{{__RF_APP_PASSTHROUGH}}}{{/__RF_APP_PASSTHROUGH}}
+  # Overrides: from a file (one NAME=value per line), by name (RF_ENV_PASS lists
+  # variables set in this environment), or the inline legacy form "FOO=1 BAR=2"
+  if [ -n "\$RF_ENV_FILE" ]; then
+    if [ ! -f "\$RF_ENV_FILE" ]; then
+      echo "RF_ENV_FILE='\$RF_ENV_FILE' does not exist" >&2
+      exit 1
+    fi
+    while IFS= read -r line; do
+      case "\$line" in
+        ""|\#*) continue ;;
+        *) user_env+=("\$line") ;;
+      esac
+    done < "\$RF_ENV_FILE"
+  elif [ -n "\$RF_ENV_PASS" ]; then
+    for name in \$RF_ENV_PASS; do
+      user_env+=("\$name=\''${!name-}")
+    done
+  elif [ -n "\$RF_ENV" ]; then
+    for pair in \$RF_ENV; do
+      user_env+=("\$pair")
+    done
+  fi
+fi
+
+{{{__RF_APP_PRE_MODE}}}{{#__RFPY_WRITABLE_SOURCE}}# writable_source: the node runs a fresh, writable copy of its source (code that writes next to
+# its own files, e.g. logs/ under the package); reset on every run, in the node's cache
+rf_lib="\''${RF_CACHE_DIR:-\''${TMPDIR:-/tmp}/reproflow-src-\$(${pkgs.coreutils}/bin/id -u)}/writable-source"
+${pkgs.coreutils}/bin/rm -rf "\$rf_lib"
+${pkgs.coreutils}/bin/mkdir -p "\$rf_lib"
+${pkgs.coreutils}/bin/cp -r "$out/lib/${nodeName}/." "\$rf_lib/"
+${pkgs.coreutils}/bin/chmod -R u+w "\$rf_lib"
+{{/__RFPY_WRITABLE_SOURCE}}mode="\$RF_ENV_MODE"
+
+if [ "\$mode" = "inherit" ]; then
+  # Inherit host env, then overlay the flake runtime env and user overrides.
+  # Preserve host driver library visibility by merging LD_LIBRARY_PATH.
+  inherited_ld_library_path="\''${LD_LIBRARY_PATH-}"
+  # shellcheck disable=SC2086
+  eval "export \$base_env_args"
+  if [ "\''${#user_env[@]}" -gt 0 ]; then export "\''${user_env[@]}"; fi
+  if [ -n "\$pre_env_args" ]; then eval "export \$pre_env_args"; fi
+  if [ -n "\$inherited_ld_library_path" ]; then
+    if [ -n "\''${LD_LIBRARY_PATH-}" ]; then
+      export LD_LIBRARY_PATH="\''${LD_LIBRARY_PATH}:\$inherited_ld_library_path"
+    else
+      export LD_LIBRARY_PATH="\$inherited_ld_library_path"
+    fi
+  fi
+{{^__RFPY_WRITABLE_SOURCE}}
+  export PYTHONPATH="$out/lib/${nodeName}/{{__RFPY_SOURCE_DIR}}:\''${PYTHONPATH-}"{{^__RF_APP_CALLER_CWD}}
+  cd "$out/lib/${nodeName}/{{__RFPY_SOURCE_DIR}}"{{/__RF_APP_CALLER_CWD}}
+  exec "${pythonEnv}/bin/python" "$out/lib/${nodeName}/{{__RFPY_SOURCE_RELPARENT}}/{{__RFPY_MODULE_FILENAME}}" "\$@"
+{{/__RFPY_WRITABLE_SOURCE}}
+{{#__RFPY_WRITABLE_SOURCE}}
+  export PYTHONPATH="\$rf_lib/{{__RFPY_SOURCE_DIR}}:\''${PYTHONPATH-}"{{^__RF_APP_CALLER_CWD}}
+  cd "\$rf_lib/{{__RFPY_SOURCE_DIR}}"{{/__RF_APP_CALLER_CWD}}
+  exec "${pythonEnv}/bin/python" "\$rf_lib/{{__RFPY_SOURCE_RELPARENT}}/{{__RFPY_MODULE_FILENAME}}" "\$@"
+{{/__RFPY_WRITABLE_SOURCE}}
+else
+  # Reproducible mode: env -i + base env + user overrides
+{{^__RFPY_WRITABLE_SOURCE}}
+  # shellcheck disable=SC2086{{^__RF_APP_CALLER_CWD}}
+  cd "$out/lib/${nodeName}/{{__RFPY_SOURCE_DIR}}"{{/__RF_APP_CALLER_CWD}}
+  exec ${pkgs.coreutils}/bin/env -i \$base_env_args "\''${user_env[@]}" \$pre_env_args \
+    PYTHONPATH="$out/lib/${nodeName}/{{__RFPY_SOURCE_DIR}}" \
+    "${pythonEnv}/bin/python" "$out/lib/${nodeName}/{{__RFPY_SOURCE_RELPARENT}}/{{__RFPY_MODULE_FILENAME}}" "\$@"
+{{/__RFPY_WRITABLE_SOURCE}}
+{{#__RFPY_WRITABLE_SOURCE}}
+  # shellcheck disable=SC2086{{^__RF_APP_CALLER_CWD}}
+  cd "\$rf_lib/{{__RFPY_SOURCE_DIR}}"{{/__RF_APP_CALLER_CWD}}
+  exec ${pkgs.coreutils}/bin/env -i \$base_env_args "\''${user_env[@]}" \$pre_env_args \
+    PYTHONPATH="\$rf_lib/{{__RFPY_SOURCE_DIR}}" \
+    "${pythonEnv}/bin/python" "\$rf_lib/{{__RFPY_SOURCE_RELPARENT}}/{{__RFPY_MODULE_FILENAME}}" "\$@"
+{{/__RFPY_WRITABLE_SOURCE}}
+fi
+EOF
+            chmod +x "$out/bin/{{__RF_APP_NAME}}"
+            {{/__RF_APPS_INSTALL}}

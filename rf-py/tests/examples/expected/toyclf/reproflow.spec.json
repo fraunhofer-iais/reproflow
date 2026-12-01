@@ -1,0 +1,334 @@
+{
+  "schema_version": "reproflow.spec/0.1",
+  "generated": "DERIVED FILE - do not edit. Regenerate with `reproflow compile`.",
+  "plugin": {
+    "name": "rf-py",
+    "language": "python",
+    "version": "0.0.5"
+  },
+  "inputs": {
+    "pyproject.toml": "20cdd2484287d17c98beb352e3eefc5d39aa0c2438fcdc780f810b22747ab559",
+    "uv.lock": "542741550721a35247ea93d5a63f74752d2ce751765fc4a6796be1a723c9c80e"
+  },
+  "project": {
+    "name": "toyclf",
+    "version": "0.1.0",
+    "description": "Toy classifier for the reproflow walkthrough"
+  },
+  "environment": {
+    "python": "python314",
+    "nixpkgs": "nixos-25.11",
+    "scaffold": "uv",
+    "wrapper_cwd": "caller",
+    "dependencies": [
+      "numpy>=1.26",
+      "rf-py-sdk"
+    ],
+    "lock": {
+      "manager": "uv",
+      "file": "uv.lock",
+      "sha256": "542741550721a35247ea93d5a63f74752d2ce751765fc4a6796be1a723c9c80e",
+      "packages": {
+        "numpy": [
+          "2.4.6",
+          "2.5.4"
+        ],
+        "rf-py-sdk": "0.4.0"
+      }
+    }
+  },
+  "source": {
+    "layout": "roots",
+    "roots": [
+      "src"
+    ],
+    "boundary_files": [
+      "src/toyclf/__init__.py",
+      "src/toyclf/common.py",
+      "src/toyclf/evaluate.py",
+      "src/toyclf/train.py",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "digest": "37424bb8352be9f5e99b3b3e4c389f3e353dea8c1a6df472d46f5cc689936cb0"
+  },
+  "artifacts": {
+    "model": {
+      "kind": "file",
+      "format": "npy",
+      "fingerprint": "sha256"
+    },
+    "train_metrics": {
+      "kind": "file",
+      "format": "json",
+      "fingerprint": "canonical_json"
+    },
+    "eval_metrics": {
+      "kind": "file",
+      "format": "json",
+      "fingerprint": "canonical_json"
+    }
+  },
+  "nodes": {
+    "train": {
+      "run": "toyclf.train:main",
+      "summary": "",
+      "template": "sklearn_training",
+      "profile": {
+        "level": "serial",
+        "threads": 1,
+        "name": "reproflow/serial",
+        "frameworks": [
+          "numpy"
+        ],
+        "env": {
+          "BLIS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONHASHSEED": "0",
+          "RF_RUNTIME_FRAMEWORKS": "numpy",
+          "RF_RUNTIME_LEVEL": "serial",
+          "RF_RUNTIME_PROFILE": "reproflow/serial",
+          "RF_RUNTIME_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "in_process_report": true
+      },
+      "seed": {
+        "arg": "--seed"
+      },
+      "options": null,
+      "inputs": [],
+      "outputs": [
+        "model",
+        "train_metrics"
+      ],
+      "bindings": {
+        "model": {
+          "arg": "--out-dir",
+          "file": "model.npy"
+        },
+        "train_metrics": {
+          "arg": "--out-dir",
+          "file": "train_metrics.json"
+        }
+      },
+      "interface": {
+        "mode": "closed",
+        "args": [
+          {
+            "name": "seed",
+            "flag": "--seed",
+            "type": "int",
+            "role": "seed"
+          },
+          {
+            "name": "out_dir",
+            "flag": "--out-dir",
+            "type": "dir",
+            "writes": [
+              {
+                "artifact": "model",
+                "file": "model.npy"
+              },
+              {
+                "artifact": "train_metrics",
+                "file": "train_metrics.json"
+              }
+            ]
+          }
+        ],
+        "env": [],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {
+        "BLIS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0",
+        "RF_RUNTIME_FRAMEWORKS": "numpy",
+        "RF_RUNTIME_LEVEL": "serial",
+        "RF_RUNTIME_PROFILE": "reproflow/serial",
+        "RF_RUNTIME_THREADS": "1",
+        "RF_SEED_SOURCE": "arg:--seed",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "host_requirements": []
+    },
+    "evaluate": {
+      "run": "toyclf.evaluate:main",
+      "summary": "",
+      "template": "sklearn_inference",
+      "profile": {
+        "level": "seeded",
+        "threads": "host",
+        "name": "reproflow/seeded",
+        "frameworks": [
+          "numpy"
+        ],
+        "env": {
+          "PYTHONHASHSEED": "0",
+          "RF_RUNTIME_FRAMEWORKS": "numpy",
+          "RF_RUNTIME_LEVEL": "seeded",
+          "RF_RUNTIME_PROFILE": "reproflow/seeded",
+          "RF_RUNTIME_THREADS": "host"
+        },
+        "in_process_report": true
+      },
+      "seed": {
+        "env": "RF_SEED",
+        "default": 0
+      },
+      "options": null,
+      "inputs": [
+        "model"
+      ],
+      "outputs": [
+        "eval_metrics"
+      ],
+      "bindings": {
+        "eval_metrics": {
+          "arg": "--out-dir",
+          "file": "eval_metrics.json"
+        },
+        "model": {
+          "arg": "--model"
+        }
+      },
+      "interface": {
+        "mode": "closed",
+        "args": [
+          {
+            "name": "model",
+            "flag": "--model",
+            "type": "file",
+            "reads": [
+              {
+                "artifact": "model"
+              }
+            ]
+          },
+          {
+            "name": "out_dir",
+            "flag": "--out-dir",
+            "type": "dir",
+            "writes": [
+              {
+                "artifact": "eval_metrics",
+                "file": "eval_metrics.json"
+              }
+            ]
+          }
+        ],
+        "env": [
+          {
+            "name": "RF_SEED",
+            "type": "int",
+            "role": "seed",
+            "default": 0
+          }
+        ],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {
+        "PYTHONHASHSEED": "0",
+        "RF_RUNTIME_FRAMEWORKS": "numpy",
+        "RF_RUNTIME_LEVEL": "seeded",
+        "RF_RUNTIME_PROFILE": "reproflow/seeded",
+        "RF_RUNTIME_THREADS": "host",
+        "RF_SEED_DEFAULT": "0",
+        "RF_SEED_SOURCE": "env:RF_SEED"
+      },
+      "host_requirements": []
+    }
+  },
+  "default_node": "train",
+  "addons": {
+    "reproflow/runtime": {
+      "version": 0,
+      "path": null,
+      "sha256": null,
+      "package": "rf-py-sdk 0.4.0"
+    },
+    "reproflow/decorators": {
+      "version": 0,
+      "path": null,
+      "sha256": null,
+      "package": "rf-py-sdk 0.4.0"
+    }
+  },
+  "origins": {
+    "/addons/reproflow/decorators": "uv.lock (rf-py-sdk dependency)",
+    "/addons/reproflow/runtime": "uv.lock (rf-py-sdk dependency)",
+    "/artifacts/eval_metrics": "pyproject.toml [tool.reproflow.artifacts.eval_metrics]",
+    "/artifacts/model": "pyproject.toml [tool.reproflow.artifacts.model]",
+    "/artifacts/train_metrics": "pyproject.toml [tool.reproflow.artifacts.train_metrics]",
+    "/container/image": "derived: name:version-<digest of the rest of the spec>",
+    "/default_node": "default (first node)",
+    "/environment/dependencies": "pyproject.toml [project].dependencies",
+    "/environment/lock/manager": "inferred: uv.lock exists",
+    "/environment/lock/packages": "uv.lock (resolved by uv)",
+    "/environment/lock/sha256": "uv.lock (resolved by uv)",
+    "/environment/nixpkgs": "pyproject.toml [tool.reproflow].nixpkgs",
+    "/environment/python": "pyproject.toml [tool.reproflow].python",
+    "/environment/scaffold": "default (uv.lock present)",
+    "/environment/wrapper_cwd": "default (relative paths resolve against the caller's cwd)",
+    "/nodes/evaluate/bindings/eval_metrics": "pyproject.toml [tool.reproflow.nodes.evaluate].args (eval_metrics)",
+    "/nodes/evaluate/bindings/model": "pyproject.toml [tool.reproflow.nodes.evaluate].args (model)",
+    "/nodes/evaluate/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/evaluate/host_requirements": "derived from scaffold 'uv'",
+    "/nodes/evaluate/interface": "pyproject.toml [tool.reproflow.nodes.evaluate].args / env / files / streams; seed variable from the profile",
+    "/nodes/evaluate/options": "default (none)",
+    "/nodes/evaluate/profile/env": "rf-py profiles: level 'seeded' over numpy; python: PYTHONHASHSEED",
+    "/nodes/evaluate/profile/frameworks": "detected in uv.lock",
+    "/nodes/evaluate/profile/in_process_report": "derived: level 'seeded' has in-process actions; runtime addon registered",
+    "/nodes/evaluate/profile/level": "pyproject.toml [tool.reproflow.nodes.evaluate].profile",
+    "/nodes/evaluate/run": "pyproject.toml [tool.reproflow.nodes.evaluate].run",
+    "/nodes/evaluate/seed": "default for profile 'seeded' (env RF_SEED, default 0)",
+    "/nodes/evaluate/summary": "default",
+    "/nodes/evaluate/template": "pyproject.toml [tool.reproflow.nodes.evaluate].template",
+    "/nodes/train/bindings/model": "pyproject.toml [tool.reproflow.nodes.train].args (model)",
+    "/nodes/train/bindings/train_metrics": "pyproject.toml [tool.reproflow.nodes.train].args (train_metrics)",
+    "/nodes/train/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/train/host_requirements": "derived from scaffold 'uv'",
+    "/nodes/train/interface": "pyproject.toml [tool.reproflow.nodes.train].args / env / files / streams",
+    "/nodes/train/options": "default (none)",
+    "/nodes/train/profile/env": "rf-py profiles: level 'serial' over numpy; python: PYTHONHASHSEED; numpy: OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, VECLIB_MAXIMUM_THREADS, NUMEXPR_NUM_THREADS, BLIS_NUM_THREADS",
+    "/nodes/train/profile/frameworks": "detected in uv.lock",
+    "/nodes/train/profile/in_process_report": "derived: level 'serial' has in-process actions; runtime addon registered",
+    "/nodes/train/profile/level": "pyproject.toml [tool.reproflow.nodes.train].profile",
+    "/nodes/train/run": "pyproject.toml [tool.reproflow.nodes.train].run",
+    "/nodes/train/seed": "pyproject.toml [tool.reproflow.nodes.train].args (role = \"seed\")",
+    "/nodes/train/summary": "default",
+    "/nodes/train/template": "pyproject.toml [tool.reproflow.nodes.train].template",
+    "/project/description": "pyproject.toml [project].description",
+    "/project/name": "pyproject.toml [project].name",
+    "/project/version": "pyproject.toml [project].version",
+    "/source/boundary_files": "source roots + pyproject.toml + uv.lock",
+    "/source/digest": "sha256 over (path, sha256) of boundary files",
+    "/source/roots": "inferred from [tool.hatch.build.targets.wheel].packages"
+  },
+  "container": {
+    "image": "toyclf:0.1.0-0f73a80aa9ed",
+    "workdir": "/work",
+    "entrypoints": {
+      "train": "/bin/train",
+      "evaluate": "/bin/evaluate"
+    }
+  },
+  "spec_digest": "95a23fe0adff3cfb81231c9f548c3acc6f3800c72c42fef690f9c68c7afc7d3a"
+}

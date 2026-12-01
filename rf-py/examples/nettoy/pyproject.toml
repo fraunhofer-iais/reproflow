@@ -1,0 +1,13 @@
+[project]
+name = "nettoy"
+version = "0.1.0"
+description = "A node that asks a chat API and fetches over HTTPS: what the network recorder records"
+requires-python = ">=3.12,<3.13"
+dependencies = ["httpx", "openai", "requests"]
+
+[project.scripts]
+ask = "nettoy.ask:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

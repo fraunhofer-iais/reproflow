@@ -1,0 +1,14 @@
+# Lint configuration for the Python code (rf-py, rf-py-sdk, reprobench, ci, docs tooling).
+# `uvx ruff check` from the repository root; CI runs the same.
+target-version = "py39"          # rf-py-sdk supports 3.9; everything else needs 3.11+
+extend-exclude = [
+    "reprobench/subjects/repos",  # clones of third-party repositories (untracked)
+    "rf-py/templates",            # flake templates
+    "paper", "prototype", "notes", "local", ".tmp", ".tools",
+]
+
+[lint]
+# the default rule set (pyflakes and the pycodestyle errors), minus:
+ignore = [
+    "E731",  # named lambdas are a deliberate, local style here (e.g. `origin = lambda key: ...`)
+]

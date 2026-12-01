@@ -1,0 +1,112 @@
+{
+  "kind": "reprobench_spec",
+  "name": "profile_matrix_torch_cpu",
+  "description": "Profiles across version stacks (torch): each stack (dependency pins + Python) is relocked and recompiled; every level runs twice. From `seeded` on, repeats must be bitwise identical (summary.json hash_* metrics); `none` shows the probe's sensitivity. Host-thread sensitivity: rerun with REPROBENCH_CPUS pinned (see subjects/profile-probes/README.md).",
+  "reference": {
+    "subject": {
+      "flake": "../subjects/profile-probes/torch",
+      "app": "run_serial"
+    },
+    "executor": {
+      "kind": "reproflow",
+      "subject": {
+        "flake": "../../reproflow",
+        "app": "reproflow"
+      },
+      "plugins": [
+        {
+          "flake": "../../rf-py",
+          "app": "rfpy"
+        }
+      ]
+    },
+    "invocation": {
+      "args": [
+        "--seed",
+        "3",
+        "--output-dir",
+        "/tmp/reprobench-profile-matrix/torch/{case_slug}"
+      ],
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "REPROBENCH_CASE_LABEL": "{case_name}"
+      }
+    }
+  },
+  "factors": [
+    {
+      "name": "stack",
+      "kind": "stack",
+      "values": [
+        {
+          "label": "torch2.4-py3.10",
+          "dependencies": {
+            "torch": "2.4.1",
+            "numpy": "<2",
+            "transformers": "4.44.2"
+          },
+          "workspace": {
+            "requires_python": ">=3.10,<3.11",
+            "reproflow_python": "python310"
+          }
+        },
+        {
+          "label": "torch2.6-py3.12",
+          "dependencies": {
+            "torch": "2.6.0",
+            "transformers": "4.50.0"
+          },
+          "workspace": {
+            "requires_python": ">=3.12,<3.13",
+            "reproflow_python": "python312"
+          }
+        },
+        {
+          "label": "locked-py3.12",
+          "dependencies": {},
+          "workspace": {
+            "requires_python": ">=3.12,<3.13",
+            "reproflow_python": "python312"
+          }
+        },
+        {
+          "label": "locked-py3.13",
+          "dependencies": {},
+          "workspace": {
+            "requires_python": ">=3.13,<3.14",
+            "reproflow_python": "python313"
+          }
+        },
+        {
+          "label": "locked-py3.14",
+          "dependencies": {},
+          "workspace": {
+            "requires_python": ">=3.14,<3.15",
+            "reproflow_python": "python314"
+          }
+        }
+      ]
+    },
+    {
+      "name": "level",
+      "kind": "subject",
+      "target": "app",
+      "values": [
+        "run_none",
+        "run_seeded",
+        "run_pinned",
+        "run_deterministic",
+        "run_serial"
+      ]
+    },
+    {
+      "name": "repeat",
+      "kind": "env",
+      "target": "REPROBENCH_REPEAT",
+      "values": [
+        "1",
+        "2"
+      ]
+    }
+  ]
+}

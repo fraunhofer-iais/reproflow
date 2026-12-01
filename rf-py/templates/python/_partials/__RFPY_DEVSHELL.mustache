@@ -1,0 +1,41 @@
+default =
+    if (builtins.pathExists ./uv.lock) then
+        # Locked dev shell using uv2nix env
+        let
+            n = makeNode system;
+        in pkgs.mkShell {
+            packages = n.runtimePkgs ++ [ pkgs.uv ];
+            shellHook = ''
+            echo "Dev shell ready (system=${system})"
+            echo "Using uv2nix-derived Python env:"
+            echo "  ${n.pythonEnv}"
+
+            echo ""
+            echo "Typical workflow:"
+            echo "  uv add <pkg>"
+            echo "then:"
+            echo "  nix run ."
+            '';
+        }
+    else
+        # Bootstrap dev shell: no uv.lock yet, just give python + uv
+        pkgs.mkShell {
+            packages = [
+                pkgs.{{__RFPY_PYTHON}}
+                pkgs.uv
+            ];
+            shellHook = ''
+            echo "Dev shell ready (system=${system})"
+            echo "No uv.lock found yet."
+            echo "Creating a lockfile using uv..."
+            if [ ! -f uv.lock ]; then
+                uv lock || {
+                echo "uv lock failed – please fix pyproject.toml and rerun." >&2
+                }
+            fi
+            echo ""
+            echo "Once uv.lock exists, you can:"
+            echo "  nix develop   # to get a locked env"
+            echo "  nix run ."
+            '';
+        };

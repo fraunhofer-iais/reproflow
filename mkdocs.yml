@@ -1,0 +1,109 @@
+# Documentation site (MkDocs + Material). Build locally:
+#   uv run --no-project --with-requirements docs/requirements.txt mkdocs build --strict -d .tmp/site
+#   uv run --no-project --with-requirements docs/requirements.txt mkdocs serve
+site_name: reproflow
+site_description: Reproducible runs for machine-learning projects
+# Links from the docs to files outside docs/ (example sources, CONTRIBUTING.md, ...) are turned
+# into links under repo_url by docs/mkdocs_hooks.py.
+site_url: https://fraunhofer-iais.github.io/reproflow/
+repo_url: https://github.com/fraunhofer-iais/reproflow
+repo_name: reproflow
+copyright: Fraunhofer IAIS · Apache License 2.0 · a result of the research project ZERTIFIZIERTE KI
+
+docs_dir: docs
+exclude_docs: |
+  *.sh
+  *.py
+  requirements.txt
+  __pycache__/
+  # internal documents, not part of the public repository (gitignored)
+  cluster_gpu_benchmark_checklist.md
+  object_detection_condition_matrix.md
+
+hooks:
+  - docs/mkdocs_hooks.py
+
+extra:
+  repo_branch: main            # the branch the hook links repository files on
+
+theme:
+  name: material
+  logo: assets/reproflow-icon.svg
+  favicon: assets/reproflow-icon.svg
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:            # ```mermaid blocks become diagrams (as on GitHub)
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.details
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Home: index.md
+  - Overview: overview.md
+  - Getting started: getting-started.md
+  - Tour:
+      - A tour of reproflow: tour/index.md
+      - 1. Hello world: tour/hello.md
+      - 2. A classifier and its evaluation: tour/classifier.md
+      - 3. Training a PyTorch model: tour/pytorch.md
+      - 4. On the GPU: tour/gpu.md
+      - 5. Models and datasets from the Hub: tour/huggingface.md
+      - 6. A scikit-learn pipeline: tour/sklearn-pipeline.md
+      - 7. Data that grows: tour/state.md
+      - 8. Calling an LLM API: tour/llm-api.md
+      - 9. A served model: tour/served-model.md
+      - 10. pip and Poetry projects: tour/pip-poetry.md
+      - 11. Does the result hold?: tour/does-it-hold.md
+  - Guide:
+      - Node interface: node_interface.md
+      - Profiles and verified results: profile-results.md
+      - Services in rf-py: guide/services.md
+      - reprobench: guide/reprobench.md
+      - Service nodes (design): service_nodes.md
+  - Reference:
+      - reproflow CLI: reference/cli-reproflow.md
+      - rfpy CLI: reference/cli-rfpy.md
+      - Core and plugin contract: reference/plugin-contract.md
+      - rf-py: reference/rf-py.md
+      - rf-py-sdk: reference/rf-py-sdk.md
+  - Architecture:
+      - reproflow and reprobench: reproflow_reprobench_architecture.md
+      - Runtime adapter model: runtime_adapter_model.md
+  - Project:
+      - Contributing: project/contributing.md
+      - Changelog: project/changelog.md
+      - Security: project/security.md
+      - Code of conduct: project/code-of-conduct.md
+      - License: project/license.md

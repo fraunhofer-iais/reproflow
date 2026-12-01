@@ -1,0 +1,1021 @@
+{
+  "schema_version": "reproflow.spec/0.1",
+  "generated": "DERIVED FILE - do not edit. Regenerate with `reproflow compile`.",
+  "plugin": {
+    "name": "rf-py",
+    "language": "python",
+    "version": "0.0.5"
+  },
+  "inputs": {
+    "pyproject.toml": "3fe1427d1fc36eb4d84711f715852d45f7ed026fe57ebf7d67170450038b8311",
+    "uv.lock": "3aea67a2548fcec110053f74aa6ffd3166d7f68cff242fa7d836389d2da4c562"
+  },
+  "project": {
+    "name": "probe-ray",
+    "version": "0.1.0",
+    "description": "reproflow profile probe: Ray (Data, Train, Tune) with MLflow tracking, CPU and CUDA"
+  },
+  "environment": {
+    "python": "python312",
+    "nixpkgs": "nixos-25.11",
+    "scaffold": "uv-torch-cuda-wheel",
+    "wrapper_cwd": "caller",
+    "dependencies": [
+      "numpy>=2",
+      "pandas",
+      "pyarrow",
+      "torch==2.9.1",
+      "ray[data,train,tune]",
+      "mlflow",
+      "rf-py-sdk>=0.3"
+    ],
+    "lock": {
+      "manager": "uv",
+      "file": "uv.lock",
+      "sha256": "3aea67a2548fcec110053f74aa6ffd3166d7f68cff242fa7d836389d2da4c562",
+      "packages": {
+        "aiohappyeyeballs": "2.7.1",
+        "aiohttp": "3.14.5",
+        "aiosignal": "1.4.0",
+        "alembic": "1.20.1",
+        "annotated-doc": "0.0.5",
+        "annotated-types": "0.8.0",
+        "anyio": "4.16.0",
+        "attrs": "26.1.0",
+        "blinker": "1.9.0",
+        "cachetools": "7.3.0",
+        "certifi": "2026.10.23",
+        "cffi": "2.1.1",
+        "charset-normalizer": "3.5.2",
+        "click": "8.5.1",
+        "cloudpickle": "3.1.2",
+        "contourpy": "1.4.0",
+        "cryptography": "50.0.2",
+        "cycler": "0.12.1",
+        "databricks-sdk": "0.162.0",
+        "docker": "7.2.0",
+        "fastapi": "0.162.2",
+        "filelock": "4.2.9",
+        "flask": "3.1.3",
+        "flask-cors": "6.0.5",
+        "fonttools": "4.68.0",
+        "frozenlist": "1.8.0",
+        "fsspec": "2026.9.0",
+        "gitdb": "4.0.12",
+        "gitpython": "3.2.1",
+        "google-auth": "2.62.1",
+        "graphene": "3.4.3",
+        "graphql-core": "3.2.14",
+        "graphql-relay": "3.2.0",
+        "gunicorn": "26.2.0",
+        "h11": "0.16.0",
+        "huey": "3.5.4",
+        "idna": "3.20",
+        "importlib-metadata": "10.1.0",
+        "itsdangerous": "2.2.0",
+        "jinja2": "3.1.6",
+        "joblib": "1.6.0",
+        "jsonschema": "4.26.0",
+        "jsonschema-specifications": "2025.9.1",
+        "kiwisolver": "1.5.1",
+        "mako": "1.4.3",
+        "markupsafe": "3.0.4",
+        "matplotlib": "3.11.2",
+        "mlflow": "3.18.0",
+        "mlflow-skinny": "3.18.0",
+        "mlflow-tracing": "3.18.0",
+        "mpmath": "1.3.0",
+        "msgpack": "1.2.4",
+        "multidict": "7.2.1",
+        "narwhals": "2.28.0",
+        "networkx": "3.7",
+        "numpy": "2.5.4",
+        "nvidia-cublas-cu12": "12.6.4.1",
+        "nvidia-cuda-cupti-cu12": "12.6.80",
+        "nvidia-cuda-nvrtc-cu12": "12.6.77",
+        "nvidia-cuda-runtime-cu12": "12.6.77",
+        "nvidia-cudnn-cu12": "9.10.2.21",
+        "nvidia-cufft-cu12": "11.3.0.4",
+        "nvidia-cufile-cu12": "1.11.1.6",
+        "nvidia-curand-cu12": "10.3.7.77",
+        "nvidia-cusolver-cu12": "11.7.1.2",
+        "nvidia-cusparse-cu12": "12.5.4.2",
+        "nvidia-cusparselt-cu12": "0.7.1",
+        "nvidia-nccl-cu12": "2.27.5",
+        "nvidia-nvjitlink-cu12": "12.6.85",
+        "nvidia-nvshmem-cu12": "3.3.20",
+        "nvidia-nvtx-cu12": "12.6.77",
+        "opentelemetry-api": "1.45.2",
+        "opentelemetry-proto": "1.45.2",
+        "opentelemetry-sdk": "1.45.2",
+        "opentelemetry-semantic-conventions": "0.66b2",
+        "packaging": "26.3",
+        "pandas": "3.1.1",
+        "pillow": "13.0.0",
+        "prettytable": "3.18.0",
+        "propcache": "0.5.4",
+        "protobuf": "7.36.2",
+        "pyarrow": "26.0.1",
+        "pyasn1": "0.6.5",
+        "pyasn1-modules": "0.4.2",
+        "pycparser": "3.12",
+        "pydantic": "2.14.3",
+        "pydantic-core": "2.50.4",
+        "pyparsing": "3.3.3",
+        "python-dateutil": "2.9.0.post0",
+        "python-dotenv": "1.2.4",
+        "python-multipart": "0.0.33",
+        "pywin32": "312",
+        "pyyaml": "6.0.3",
+        "ray": "2.60.0",
+        "referencing": "0.37.0",
+        "requests": "2.34.2",
+        "rf-py-sdk": "0.4.0",
+        "rpds-py": "2026.9.1",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "setuptools": "84.2.1",
+        "six": "1.17.0",
+        "skops": "0.16.0",
+        "smmap": "5.0.3",
+        "sqlalchemy": "2.1.8",
+        "sqlparse": "0.6.1",
+        "starlette": "1.10.0",
+        "sympy": "1.14.0",
+        "tensorboardx": "2.6.5",
+        "threadpoolctl": "3.8.0",
+        "torch": "2.9.1+cu126",
+        "triton": "3.5.1",
+        "typing-extensions": "4.16.0",
+        "typing-inspection": "0.4.5",
+        "tzdata": "2026.6",
+        "urllib3": "2.8.0",
+        "uvicorn": "0.54.0",
+        "waitress": "3.0.2",
+        "wcwidth": "0.9.4",
+        "werkzeug": "3.1.9",
+        "yarl": "1.25.1",
+        "zipp": "4.1.2"
+      }
+    },
+    "torch_extensions": [
+      "apex",
+      "auto-gptq",
+      "causal-conv1d",
+      "ctcdecode",
+      "deepspeed",
+      "detectron2",
+      "fairscale",
+      "fairseq",
+      "flash-attn",
+      "gptqmodel",
+      "mamba-ssm",
+      "minkowskiengine",
+      "mmcv",
+      "natten",
+      "pytorch3d",
+      "torch-cluster",
+      "torch-scatter",
+      "torch-sparse",
+      "torch-spline-conv",
+      "xformers"
+    ],
+    "cuda_archs": "7.0;8.0;8.6;8.9;9.0"
+  },
+  "source": {
+    "layout": "roots",
+    "roots": [
+      "src"
+    ],
+    "boundary_files": [
+      "src/probe_ray/__init__.py",
+      "src/probe_ray/common.py",
+      "src/probe_ray/levels.py",
+      "src/probe_ray/work.py",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "digest": "8c6f18be03613a47ec5d5b2d5bbb7a89bf5dca75c09629b2a3f16f974125791b"
+  },
+  "artifacts": {
+    "summary": {
+      "kind": "file",
+      "format": "json",
+      "fingerprint": "canonical_json"
+    },
+    "mlflow": {
+      "kind": "directory",
+      "format": null,
+      "fingerprint": "sha256"
+    }
+  },
+  "nodes": {
+    "run_seeded": {
+      "run": "probe_ray.levels:run_seeded",
+      "summary": "probe at level seeded",
+      "template": null,
+      "profile": {
+        "level": "seeded",
+        "threads": "host",
+        "name": "reproflow/seeded",
+        "frameworks": [
+          "mlflow",
+          "numpy",
+          "ray",
+          "sklearn",
+          "torch"
+        ],
+        "env": {
+          "PYTHONHASHSEED": "0",
+          "RF_RUNTIME_FRAMEWORKS": "mlflow,numpy,ray,sklearn,torch",
+          "RF_RUNTIME_LEVEL": "seeded",
+          "RF_RUNTIME_PROFILE": "reproflow/seeded",
+          "RF_RUNTIME_THREADS": "host"
+        },
+        "in_process_report": true
+      },
+      "seed": {
+        "arg": "--seed",
+        "default": 0
+      },
+      "options": {
+        "env": [
+          "CUDA_VISIBLE_DEVICES"
+        ]
+      },
+      "inputs": [],
+      "outputs": [
+        "summary",
+        "mlflow"
+      ],
+      "bindings": {
+        "mlflow": {
+          "env": "RF_MLFLOW_DIR"
+        },
+        "summary": {
+          "arg": "--output-dir",
+          "file": "summary.json"
+        }
+      },
+      "interface": {
+        "mode": "open",
+        "args": [
+          {
+            "name": "output_dir",
+            "flag": "--output-dir",
+            "type": "dir",
+            "writes": [
+              {
+                "artifact": "summary",
+                "file": "summary.json"
+              }
+            ]
+          },
+          {
+            "name": "seed",
+            "flag": "--seed",
+            "type": "int",
+            "default": 0,
+            "role": "seed"
+          }
+        ],
+        "env": [
+          {
+            "name": "RF_MLFLOW_DIR",
+            "type": "file",
+            "writes": [
+              {
+                "artifact": "mlflow"
+              }
+            ]
+          },
+          {
+            "name": "CUDA_VISIBLE_DEVICES",
+            "type": "str"
+          }
+        ],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {
+        "PYTHONHASHSEED": "0",
+        "RF_RUNTIME_FRAMEWORKS": "mlflow,numpy,ray,sklearn,torch",
+        "RF_RUNTIME_LEVEL": "seeded",
+        "RF_RUNTIME_PROFILE": "reproflow/seeded",
+        "RF_RUNTIME_THREADS": "host",
+        "RF_SEED_DEFAULT": "0",
+        "RF_SEED_SOURCE": "arg:--seed"
+      },
+      "host_requirements": [
+        {
+          "name": "nvidia-driver",
+          "library": "libcuda.so.1",
+          "device": "gpu",
+          "version_sources": [
+            {
+              "file": "/proc/driver/nvidia/version",
+              "pattern": "NVRM version:.*?\\s([0-9]{3,}\\.[0-9]+(?:\\.[0-9]+)?)\\s"
+            },
+            {
+              "command": [
+                "nvidia-smi",
+                "--query-gpu=driver_version",
+                "--format=csv,noheader"
+              ],
+              "pattern": "^\\s*([0-9]+(?:\\.[0-9]+)+)"
+            }
+          ],
+          "needed_by": "CUDA 12.6",
+          "min_version": "525.60.13",
+          "recommended_version": "560.28.03",
+          "hints": {
+            "missing": "nothing to check here; check on the GPU host",
+            "too_old": "CUDA calls fail here (frameworks fall back to the CPU). Update the driver or lock a build for an older CUDA",
+            "below_recommended": "runs through CUDA minor version compatibility; JIT-compiling PTX for GPUs the binaries weren't built for needs the recommended version"
+          }
+        }
+      ]
+    },
+    "run_pinned": {
+      "run": "probe_ray.levels:run_pinned",
+      "summary": "probe at level seeded with 8 fixed threads",
+      "template": null,
+      "profile": {
+        "level": "seeded",
+        "threads": 8,
+        "name": "reproflow/seeded",
+        "frameworks": [
+          "mlflow",
+          "numpy",
+          "ray",
+          "sklearn",
+          "torch"
+        ],
+        "env": {
+          "BLIS_NUM_THREADS": "8",
+          "MKL_DYNAMIC": "FALSE",
+          "MKL_NUM_THREADS": "8",
+          "NUMEXPR_NUM_THREADS": "8",
+          "OMP_DYNAMIC": "FALSE",
+          "OMP_NUM_THREADS": "8",
+          "OPENBLAS_NUM_THREADS": "8",
+          "PYTHONHASHSEED": "0",
+          "RF_RUNTIME_FRAMEWORKS": "mlflow,numpy,ray,sklearn,torch",
+          "RF_RUNTIME_LEVEL": "seeded",
+          "RF_RUNTIME_PROFILE": "reproflow/seeded",
+          "RF_RUNTIME_THREADS": "8",
+          "VECLIB_MAXIMUM_THREADS": "8"
+        },
+        "in_process_report": true
+      },
+      "seed": {
+        "arg": "--seed",
+        "default": 0
+      },
+      "options": {
+        "env": [
+          "CUDA_VISIBLE_DEVICES"
+        ]
+      },
+      "inputs": [],
+      "outputs": [
+        "summary",
+        "mlflow"
+      ],
+      "bindings": {
+        "mlflow": {
+          "env": "RF_MLFLOW_DIR"
+        },
+        "summary": {
+          "arg": "--output-dir",
+          "file": "summary.json"
+        }
+      },
+      "interface": {
+        "mode": "open",
+        "args": [
+          {
+            "name": "output_dir",
+            "flag": "--output-dir",
+            "type": "dir",
+            "writes": [
+              {
+                "artifact": "summary",
+                "file": "summary.json"
+              }
+            ]
+          },
+          {
+            "name": "seed",
+            "flag": "--seed",
+            "type": "int",
+            "default": 0,
+            "role": "seed"
+          }
+        ],
+        "env": [
+          {
+            "name": "RF_MLFLOW_DIR",
+            "type": "file",
+            "writes": [
+              {
+                "artifact": "mlflow"
+              }
+            ]
+          },
+          {
+            "name": "CUDA_VISIBLE_DEVICES",
+            "type": "str"
+          }
+        ],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {
+        "BLIS_NUM_THREADS": "8",
+        "MKL_DYNAMIC": "FALSE",
+        "MKL_NUM_THREADS": "8",
+        "NUMEXPR_NUM_THREADS": "8",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "8",
+        "PYTHONHASHSEED": "0",
+        "RF_RUNTIME_FRAMEWORKS": "mlflow,numpy,ray,sklearn,torch",
+        "RF_RUNTIME_LEVEL": "seeded",
+        "RF_RUNTIME_PROFILE": "reproflow/seeded",
+        "RF_RUNTIME_THREADS": "8",
+        "RF_SEED_DEFAULT": "0",
+        "RF_SEED_SOURCE": "arg:--seed",
+        "VECLIB_MAXIMUM_THREADS": "8"
+      },
+      "host_requirements": [
+        {
+          "name": "nvidia-driver",
+          "library": "libcuda.so.1",
+          "device": "gpu",
+          "version_sources": [
+            {
+              "file": "/proc/driver/nvidia/version",
+              "pattern": "NVRM version:.*?\\s([0-9]{3,}\\.[0-9]+(?:\\.[0-9]+)?)\\s"
+            },
+            {
+              "command": [
+                "nvidia-smi",
+                "--query-gpu=driver_version",
+                "--format=csv,noheader"
+              ],
+              "pattern": "^\\s*([0-9]+(?:\\.[0-9]+)+)"
+            }
+          ],
+          "needed_by": "CUDA 12.6",
+          "min_version": "525.60.13",
+          "recommended_version": "560.28.03",
+          "hints": {
+            "missing": "nothing to check here; check on the GPU host",
+            "too_old": "CUDA calls fail here (frameworks fall back to the CPU). Update the driver or lock a build for an older CUDA",
+            "below_recommended": "runs through CUDA minor version compatibility; JIT-compiling PTX for GPUs the binaries weren't built for needs the recommended version"
+          }
+        }
+      ]
+    },
+    "run_deterministic": {
+      "run": "probe_ray.levels:run_deterministic",
+      "summary": "probe at level deterministic",
+      "template": null,
+      "profile": {
+        "level": "deterministic",
+        "threads": "host",
+        "name": "reproflow/deterministic",
+        "frameworks": [
+          "mlflow",
+          "numpy",
+          "ray",
+          "sklearn",
+          "torch"
+        ],
+        "env": {
+          "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+          "PYTHONHASHSEED": "0",
+          "RF_RUNTIME_FRAMEWORKS": "mlflow,numpy,ray,sklearn,torch",
+          "RF_RUNTIME_LEVEL": "deterministic",
+          "RF_RUNTIME_PROFILE": "reproflow/deterministic",
+          "RF_RUNTIME_THREADS": "host"
+        },
+        "in_process_report": true
+      },
+      "seed": {
+        "arg": "--seed",
+        "default": 0
+      },
+      "options": {
+        "env": [
+          "CUDA_VISIBLE_DEVICES"
+        ]
+      },
+      "inputs": [],
+      "outputs": [
+        "summary",
+        "mlflow"
+      ],
+      "bindings": {
+        "mlflow": {
+          "env": "RF_MLFLOW_DIR"
+        },
+        "summary": {
+          "arg": "--output-dir",
+          "file": "summary.json"
+        }
+      },
+      "interface": {
+        "mode": "open",
+        "args": [
+          {
+            "name": "output_dir",
+            "flag": "--output-dir",
+            "type": "dir",
+            "writes": [
+              {
+                "artifact": "summary",
+                "file": "summary.json"
+              }
+            ]
+          },
+          {
+            "name": "seed",
+            "flag": "--seed",
+            "type": "int",
+            "default": 0,
+            "role": "seed"
+          }
+        ],
+        "env": [
+          {
+            "name": "RF_MLFLOW_DIR",
+            "type": "file",
+            "writes": [
+              {
+                "artifact": "mlflow"
+              }
+            ]
+          },
+          {
+            "name": "CUDA_VISIBLE_DEVICES",
+            "type": "str"
+          }
+        ],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "PYTHONHASHSEED": "0",
+        "RF_RUNTIME_FRAMEWORKS": "mlflow,numpy,ray,sklearn,torch",
+        "RF_RUNTIME_LEVEL": "deterministic",
+        "RF_RUNTIME_PROFILE": "reproflow/deterministic",
+        "RF_RUNTIME_THREADS": "host",
+        "RF_SEED_DEFAULT": "0",
+        "RF_SEED_SOURCE": "arg:--seed"
+      },
+      "host_requirements": [
+        {
+          "name": "nvidia-driver",
+          "library": "libcuda.so.1",
+          "device": "gpu",
+          "version_sources": [
+            {
+              "file": "/proc/driver/nvidia/version",
+              "pattern": "NVRM version:.*?\\s([0-9]{3,}\\.[0-9]+(?:\\.[0-9]+)?)\\s"
+            },
+            {
+              "command": [
+                "nvidia-smi",
+                "--query-gpu=driver_version",
+                "--format=csv,noheader"
+              ],
+              "pattern": "^\\s*([0-9]+(?:\\.[0-9]+)+)"
+            }
+          ],
+          "needed_by": "CUDA 12.6",
+          "min_version": "525.60.13",
+          "recommended_version": "560.28.03",
+          "hints": {
+            "missing": "nothing to check here; check on the GPU host",
+            "too_old": "CUDA calls fail here (frameworks fall back to the CPU). Update the driver or lock a build for an older CUDA",
+            "below_recommended": "runs through CUDA minor version compatibility; JIT-compiling PTX for GPUs the binaries weren't built for needs the recommended version"
+          }
+        }
+      ]
+    },
+    "run_serial": {
+      "run": "probe_ray.levels:run_serial",
+      "summary": "probe at level serial",
+      "template": null,
+      "profile": {
+        "level": "serial",
+        "threads": 1,
+        "name": "reproflow/serial",
+        "frameworks": [
+          "mlflow",
+          "numpy",
+          "ray",
+          "sklearn",
+          "torch"
+        ],
+        "env": {
+          "BLIS_NUM_THREADS": "1",
+          "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONHASHSEED": "0",
+          "RF_RUNTIME_FRAMEWORKS": "mlflow,numpy,ray,sklearn,torch",
+          "RF_RUNTIME_LEVEL": "serial",
+          "RF_RUNTIME_PROFILE": "reproflow/serial",
+          "RF_RUNTIME_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "in_process_report": true
+      },
+      "seed": {
+        "arg": "--seed",
+        "default": 0
+      },
+      "options": {
+        "env": [
+          "CUDA_VISIBLE_DEVICES"
+        ]
+      },
+      "inputs": [],
+      "outputs": [
+        "summary",
+        "mlflow"
+      ],
+      "bindings": {
+        "mlflow": {
+          "env": "RF_MLFLOW_DIR"
+        },
+        "summary": {
+          "arg": "--output-dir",
+          "file": "summary.json"
+        }
+      },
+      "interface": {
+        "mode": "open",
+        "args": [
+          {
+            "name": "output_dir",
+            "flag": "--output-dir",
+            "type": "dir",
+            "writes": [
+              {
+                "artifact": "summary",
+                "file": "summary.json"
+              }
+            ]
+          },
+          {
+            "name": "seed",
+            "flag": "--seed",
+            "type": "int",
+            "default": 0,
+            "role": "seed"
+          }
+        ],
+        "env": [
+          {
+            "name": "RF_MLFLOW_DIR",
+            "type": "file",
+            "writes": [
+              {
+                "artifact": "mlflow"
+              }
+            ]
+          },
+          {
+            "name": "CUDA_VISIBLE_DEVICES",
+            "type": "str"
+          }
+        ],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {
+        "BLIS_NUM_THREADS": "1",
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0",
+        "RF_RUNTIME_FRAMEWORKS": "mlflow,numpy,ray,sklearn,torch",
+        "RF_RUNTIME_LEVEL": "serial",
+        "RF_RUNTIME_PROFILE": "reproflow/serial",
+        "RF_RUNTIME_THREADS": "1",
+        "RF_SEED_DEFAULT": "0",
+        "RF_SEED_SOURCE": "arg:--seed",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "host_requirements": [
+        {
+          "name": "nvidia-driver",
+          "library": "libcuda.so.1",
+          "device": "gpu",
+          "version_sources": [
+            {
+              "file": "/proc/driver/nvidia/version",
+              "pattern": "NVRM version:.*?\\s([0-9]{3,}\\.[0-9]+(?:\\.[0-9]+)?)\\s"
+            },
+            {
+              "command": [
+                "nvidia-smi",
+                "--query-gpu=driver_version",
+                "--format=csv,noheader"
+              ],
+              "pattern": "^\\s*([0-9]+(?:\\.[0-9]+)+)"
+            }
+          ],
+          "needed_by": "CUDA 12.6",
+          "min_version": "525.60.13",
+          "recommended_version": "560.28.03",
+          "hints": {
+            "missing": "nothing to check here; check on the GPU host",
+            "too_old": "CUDA calls fail here (frameworks fall back to the CPU). Update the driver or lock a build for an older CUDA",
+            "below_recommended": "runs through CUDA minor version compatibility; JIT-compiling PTX for GPUs the binaries weren't built for needs the recommended version"
+          }
+        }
+      ]
+    },
+    "run_none": {
+      "run": "probe_ray.levels:run_none",
+      "summary": "probe at level none",
+      "template": null,
+      "profile": {
+        "level": "none",
+        "threads": "host",
+        "name": "reproflow/none",
+        "frameworks": [
+          "mlflow",
+          "numpy",
+          "ray",
+          "sklearn",
+          "torch"
+        ],
+        "env": {
+          "RF_RUNTIME_FRAMEWORKS": "mlflow,numpy,ray,sklearn,torch",
+          "RF_RUNTIME_LEVEL": "none",
+          "RF_RUNTIME_PROFILE": "reproflow/none"
+        },
+        "in_process_report": false
+      },
+      "seed": {
+        "arg": "--seed",
+        "default": 0
+      },
+      "options": {
+        "env": [
+          "CUDA_VISIBLE_DEVICES"
+        ]
+      },
+      "inputs": [],
+      "outputs": [
+        "summary",
+        "mlflow"
+      ],
+      "bindings": {
+        "mlflow": {
+          "env": "RF_MLFLOW_DIR"
+        },
+        "summary": {
+          "arg": "--output-dir",
+          "file": "summary.json"
+        }
+      },
+      "interface": {
+        "mode": "open",
+        "args": [
+          {
+            "name": "output_dir",
+            "flag": "--output-dir",
+            "type": "dir",
+            "writes": [
+              {
+                "artifact": "summary",
+                "file": "summary.json"
+              }
+            ]
+          },
+          {
+            "name": "seed",
+            "flag": "--seed",
+            "type": "int",
+            "default": 0,
+            "role": "seed"
+          }
+        ],
+        "env": [
+          {
+            "name": "RF_MLFLOW_DIR",
+            "type": "file",
+            "writes": [
+              {
+                "artifact": "mlflow"
+              }
+            ]
+          },
+          {
+            "name": "CUDA_VISIBLE_DEVICES",
+            "type": "str"
+          }
+        ],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {
+        "RF_RUNTIME_FRAMEWORKS": "mlflow,numpy,ray,sklearn,torch",
+        "RF_RUNTIME_LEVEL": "none",
+        "RF_RUNTIME_PROFILE": "reproflow/none",
+        "RF_SEED_DEFAULT": "0",
+        "RF_SEED_SOURCE": "arg:--seed"
+      },
+      "host_requirements": [
+        {
+          "name": "nvidia-driver",
+          "library": "libcuda.so.1",
+          "device": "gpu",
+          "version_sources": [
+            {
+              "file": "/proc/driver/nvidia/version",
+              "pattern": "NVRM version:.*?\\s([0-9]{3,}\\.[0-9]+(?:\\.[0-9]+)?)\\s"
+            },
+            {
+              "command": [
+                "nvidia-smi",
+                "--query-gpu=driver_version",
+                "--format=csv,noheader"
+              ],
+              "pattern": "^\\s*([0-9]+(?:\\.[0-9]+)+)"
+            }
+          ],
+          "needed_by": "CUDA 12.6",
+          "min_version": "525.60.13",
+          "recommended_version": "560.28.03",
+          "hints": {
+            "missing": "nothing to check here; check on the GPU host",
+            "too_old": "CUDA calls fail here (frameworks fall back to the CPU). Update the driver or lock a build for an older CUDA",
+            "below_recommended": "runs through CUDA minor version compatibility; JIT-compiling PTX for GPUs the binaries weren't built for needs the recommended version"
+          }
+        }
+      ]
+    }
+  },
+  "default_node": "run_seeded",
+  "addons": {
+    "reproflow/runtime": {
+      "version": 0,
+      "path": null,
+      "sha256": null,
+      "package": "rf-py-sdk 0.4.0"
+    },
+    "reproflow/decorators": {
+      "version": 0,
+      "path": null,
+      "sha256": null,
+      "package": "rf-py-sdk 0.4.0"
+    }
+  },
+  "origins": {
+    "/addons/reproflow/decorators": "uv.lock (rf-py-sdk dependency)",
+    "/addons/reproflow/runtime": "uv.lock (rf-py-sdk dependency)",
+    "/artifacts/mlflow": "@node in src/probe_ray/levels.py:14: outputs.mlflow",
+    "/artifacts/summary": "@node in src/probe_ray/levels.py:14: outputs.summary",
+    "/container/image": "derived: name:version-<digest of the rest of the spec>",
+    "/container/shm_size": "derived: frameworks that hand data over shared memory (rfpy profiles.CONTAINER_SHM)",
+    "/default_node": "default (first node)",
+    "/environment/cuda_archs": "default (V100 (7.0) to H100 (9.0))",
+    "/environment/dependencies": "pyproject.toml [project].dependencies",
+    "/environment/lock/manager": "inferred: uv.lock exists",
+    "/environment/lock/packages": "uv.lock (resolved by uv)",
+    "/environment/lock/sha256": "uv.lock (resolved by uv)",
+    "/environment/nixpkgs": "pyproject.toml [tool.reproflow].nixpkgs",
+    "/environment/python": "pyproject.toml [tool.reproflow].python",
+    "/environment/scaffold": "pyproject.toml [tool.reproflow].scaffold",
+    "/environment/torch_extensions": "rf-py's known torch extensions",
+    "/environment/wrapper_cwd": "default (relative paths resolve against the caller's cwd)",
+    "/nodes/run_deterministic/bindings/mlflow": "@node in src/probe_ray/levels.py:28: outputs.mlflow",
+    "/nodes/run_deterministic/bindings/summary": "@node in src/probe_ray/levels.py:28: outputs.summary",
+    "/nodes/run_deterministic/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/run_deterministic/host_requirements": "derived from scaffold 'uv-torch-cuda-wheel' and CUDA 12.6 in the lock (torch 2.9.1+cu126 in uv.lock); driver versions: rf-py's CUDA driver table",
+    "/nodes/run_deterministic/interface": "derived: the older inputs/outputs, seed and options (open)",
+    "/nodes/run_deterministic/options": "@node in src/probe_ray/levels.py:28: options",
+    "/nodes/run_deterministic/profile/env": "rf-py profiles: level 'deterministic' over mlflow, numpy, ray, sklearn, torch; python: PYTHONHASHSEED; torch: CUBLAS_WORKSPACE_CONFIG",
+    "/nodes/run_deterministic/profile/frameworks": "detected in uv.lock",
+    "/nodes/run_deterministic/profile/in_process_report": "derived: level 'deterministic' has in-process actions; runtime addon registered",
+    "/nodes/run_deterministic/profile/level": "@node in src/probe_ray/levels.py:28: profile",
+    "/nodes/run_deterministic/run": "@node in src/probe_ray/levels.py:28: run",
+    "/nodes/run_deterministic/seed": "@node in src/probe_ray/levels.py:28: seed",
+    "/nodes/run_deterministic/summary": "@node in src/probe_ray/levels.py:28: summary",
+    "/nodes/run_deterministic/template": "default (generic)",
+    "/nodes/run_none/bindings/mlflow": "@node in src/probe_ray/levels.py:7: outputs.mlflow",
+    "/nodes/run_none/bindings/summary": "@node in src/probe_ray/levels.py:7: outputs.summary",
+    "/nodes/run_none/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/run_none/host_requirements": "derived from scaffold 'uv-torch-cuda-wheel' and CUDA 12.6 in the lock (torch 2.9.1+cu126 in uv.lock); driver versions: rf-py's CUDA driver table",
+    "/nodes/run_none/interface": "derived: the older inputs/outputs, seed and options (open)",
+    "/nodes/run_none/options": "@node in src/probe_ray/levels.py:7: options",
+    "/nodes/run_none/profile/env": "rf-py profiles: level 'none' over mlflow, numpy, ray, sklearn, torch",
+    "/nodes/run_none/profile/frameworks": "detected in uv.lock",
+    "/nodes/run_none/profile/in_process_report": "derived: level 'none' has no in-process actions; runtime addon registered",
+    "/nodes/run_none/profile/level": "@node in src/probe_ray/levels.py:7: profile",
+    "/nodes/run_none/run": "@node in src/probe_ray/levels.py:7: run",
+    "/nodes/run_none/seed": "@node in src/probe_ray/levels.py:7: seed",
+    "/nodes/run_none/summary": "@node in src/probe_ray/levels.py:7: summary",
+    "/nodes/run_none/template": "default (generic)",
+    "/nodes/run_pinned/bindings/mlflow": "@node in src/probe_ray/levels.py:21: outputs.mlflow",
+    "/nodes/run_pinned/bindings/summary": "@node in src/probe_ray/levels.py:21: outputs.summary",
+    "/nodes/run_pinned/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/run_pinned/host_requirements": "derived from scaffold 'uv-torch-cuda-wheel' and CUDA 12.6 in the lock (torch 2.9.1+cu126 in uv.lock); driver versions: rf-py's CUDA driver table",
+    "/nodes/run_pinned/interface": "derived: the older inputs/outputs, seed and options (open)",
+    "/nodes/run_pinned/options": "@node in src/probe_ray/levels.py:21: options",
+    "/nodes/run_pinned/profile/env": "rf-py profiles: level 'seeded' over mlflow, numpy, ray, sklearn, torch; threads: OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, VECLIB_MAXIMUM_THREADS, NUMEXPR_NUM_THREADS, BLIS_NUM_THREADS, OMP_DYNAMIC, MKL_DYNAMIC; python: PYTHONHASHSEED",
+    "/nodes/run_pinned/profile/frameworks": "detected in uv.lock",
+    "/nodes/run_pinned/profile/in_process_report": "derived: level 'seeded' has in-process actions; runtime addon registered",
+    "/nodes/run_pinned/profile/level": "@node in src/probe_ray/levels.py:21: profile",
+    "/nodes/run_pinned/run": "@node in src/probe_ray/levels.py:21: run",
+    "/nodes/run_pinned/seed": "@node in src/probe_ray/levels.py:21: seed",
+    "/nodes/run_pinned/summary": "@node in src/probe_ray/levels.py:21: summary",
+    "/nodes/run_pinned/template": "default (generic)",
+    "/nodes/run_seeded/bindings/mlflow": "@node in src/probe_ray/levels.py:14: outputs.mlflow",
+    "/nodes/run_seeded/bindings/summary": "@node in src/probe_ray/levels.py:14: outputs.summary",
+    "/nodes/run_seeded/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/run_seeded/host_requirements": "derived from scaffold 'uv-torch-cuda-wheel' and CUDA 12.6 in the lock (torch 2.9.1+cu126 in uv.lock); driver versions: rf-py's CUDA driver table",
+    "/nodes/run_seeded/interface": "derived: the older inputs/outputs, seed and options (open)",
+    "/nodes/run_seeded/options": "@node in src/probe_ray/levels.py:14: options",
+    "/nodes/run_seeded/profile/env": "rf-py profiles: level 'seeded' over mlflow, numpy, ray, sklearn, torch; python: PYTHONHASHSEED",
+    "/nodes/run_seeded/profile/frameworks": "detected in uv.lock",
+    "/nodes/run_seeded/profile/in_process_report": "derived: level 'seeded' has in-process actions; runtime addon registered",
+    "/nodes/run_seeded/profile/level": "@node in src/probe_ray/levels.py:14: profile",
+    "/nodes/run_seeded/run": "@node in src/probe_ray/levels.py:14: run",
+    "/nodes/run_seeded/seed": "@node in src/probe_ray/levels.py:14: seed",
+    "/nodes/run_seeded/summary": "@node in src/probe_ray/levels.py:14: summary",
+    "/nodes/run_seeded/template": "default (generic)",
+    "/nodes/run_serial/bindings/mlflow": "@node in src/probe_ray/levels.py:35: outputs.mlflow",
+    "/nodes/run_serial/bindings/summary": "@node in src/probe_ray/levels.py:35: outputs.summary",
+    "/nodes/run_serial/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/run_serial/host_requirements": "derived from scaffold 'uv-torch-cuda-wheel' and CUDA 12.6 in the lock (torch 2.9.1+cu126 in uv.lock); driver versions: rf-py's CUDA driver table",
+    "/nodes/run_serial/interface": "derived: the older inputs/outputs, seed and options (open)",
+    "/nodes/run_serial/options": "@node in src/probe_ray/levels.py:35: options",
+    "/nodes/run_serial/profile/env": "rf-py profiles: level 'serial' over mlflow, numpy, ray, sklearn, torch; python: PYTHONHASHSEED; numpy: OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, VECLIB_MAXIMUM_THREADS, NUMEXPR_NUM_THREADS, BLIS_NUM_THREADS; torch: CUBLAS_WORKSPACE_CONFIG",
+    "/nodes/run_serial/profile/frameworks": "detected in uv.lock",
+    "/nodes/run_serial/profile/in_process_report": "derived: level 'serial' has in-process actions; runtime addon registered",
+    "/nodes/run_serial/profile/level": "@node in src/probe_ray/levels.py:35: profile",
+    "/nodes/run_serial/run": "@node in src/probe_ray/levels.py:35: run",
+    "/nodes/run_serial/seed": "@node in src/probe_ray/levels.py:35: seed",
+    "/nodes/run_serial/summary": "@node in src/probe_ray/levels.py:35: summary",
+    "/nodes/run_serial/template": "default (generic)",
+    "/project/description": "pyproject.toml [project].description",
+    "/project/name": "pyproject.toml [project].name",
+    "/project/version": "pyproject.toml [project].version",
+    "/source/boundary_files": "source roots + pyproject.toml + uv.lock",
+    "/source/digest": "sha256 over (path, sha256) of boundary files",
+    "/source/roots": "inferred from [tool.hatch.build.targets.wheel].packages"
+  },
+  "container": {
+    "image": "probe-ray:0.1.0-1effebde2a20",
+    "workdir": "/work",
+    "entrypoints": {
+      "run_seeded": "/bin/run_seeded",
+      "run_pinned": "/bin/run_pinned",
+      "run_deterministic": "/bin/run_deterministic",
+      "run_serial": "/bin/run_serial",
+      "run_none": "/bin/run_none"
+    },
+    "shm_size": {
+      "run_deterministic": "1g",
+      "run_none": "1g",
+      "run_pinned": "1g",
+      "run_seeded": "1g",
+      "run_serial": "1g"
+    }
+  },
+  "spec_digest": "421c5920186f270e468d4fe68b48bf2fdbfc8e80cadee3a52d5be1e4646d689b"
+}

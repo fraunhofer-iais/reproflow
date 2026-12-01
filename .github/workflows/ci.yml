@@ -1,0 +1,92 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 2 * * *"        # nightly: the end-to-end scenarios
+  workflow_dispatch:
+    inputs:
+      e2e_set:
+        description: "e2e set (core, containers, services, gpu, all)"
+        default: core
+
+jobs:
+  core:
+    name: reproflow (Go)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: reproflow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: reproflow/go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - run: go vet ./...
+      - name: staticcheck
+        run: go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+      - run: go test ./...
+
+  python:
+    name: rf-py and reprobench (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: ruff (ruff.toml)
+        run: uvx ruff@0.14.7 check .
+      - name: rf-py
+        working-directory: rf-py
+        run: uv run --frozen --with pytest python -m pytest tests
+      - name: reprobench
+        working-directory: reprobench
+        run: PYTHONPATH=src uv run --no-project --with pytest python -m pytest tests
+
+  examples:
+    name: examples compile to their references
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: experimental-features = nix-command flakes
+      - uses: astral-sh/setup-uv@v5
+      - name: build rfpy
+        run: nix build ./rf-py -o .tools/rfpy
+      - name: local SDK index
+        run: ./dev.sh --update-local-pypi
+      - name: examples
+        run: python3 rf-py/tests/examples/run_examples.py --rfpy .tools/rfpy/bin/rfpy
+
+  e2e:
+    name: end to end (${{ github.event.inputs.e2e_set || 'core' }})
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # gpu and services need a self-hosted runner with a GPU (labels: self-hosted, gpu)
+    runs-on: ${{ (github.event.inputs.e2e_set == 'gpu' || github.event.inputs.e2e_set == 'services' || github.event.inputs.e2e_set == 'all') && fromJSON('["self-hosted", "gpu"]') || 'ubuntu-latest' }}
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: experimental-features = nix-command flakes
+      - uses: astral-sh/setup-uv@v5
+      - name: build tools
+        run: |
+          nix build ./reproflow -o .tools/reproflow
+          nix build ./rf-py -o .tools/rfpy
+          echo "$PWD/.tools/reproflow/bin" >> "$GITHUB_PATH"
+          echo "$PWD/.tools/rfpy/bin" >> "$GITHUB_PATH"
+      - name: local SDK index
+        run: ./dev.sh --update-local-pypi
+      - name: scenarios
+        run: python3 ci/e2e.py --set "${{ github.event.inputs.e2e_set || 'core' }}"
+      - name: project shapes (layouts, CLIs, Python versions, run-time behaviour)
+        if: ${{ (github.event.inputs.e2e_set || 'core') == 'core' }}
+        run: python3 ci/shapes.py
+      - name: logs of failed scenarios
+        if: failure()
+        run: tail -n 80 "${TMPDIR:-/tmp}"/e2e-*.log

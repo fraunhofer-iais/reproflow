@@ -1,0 +1,361 @@
+{
+  "schema_version": "reproflow.spec/0.1",
+  "generated": "DERIVED FILE - do not edit. Regenerate with `reproflow compile`.",
+  "plugin": {
+    "name": "rf-py",
+    "language": "python",
+    "version": "0.0.5"
+  },
+  "inputs": {
+    "pyproject.toml": "6bd466916e22b070d40c2fb416c2e3400e5160055cc8ffe987300024504b6d5d",
+    "uv.lock": "05d481ded6c8fbb3c2b0e1d6b975780d1c6baa457fe8cb54c1ff3c3ab804aeb8",
+    "reproflow.lock.json": "686eba75ec9016ad5b1845a6a0033ac27a27a17b05c49c0b6ccba5d87bc4599e"
+  },
+  "project": {
+    "name": "hftoy",
+    "version": "0.1.0",
+    "description": "k-nearest-neighbour review classifier on sentence embeddings (Hugging Face model + dataset)"
+  },
+  "environment": {
+    "python": "python312",
+    "nixpkgs": "nixos-25.11",
+    "scaffold": "uv-torch",
+    "wrapper_cwd": "caller",
+    "dependencies": [
+      "datasets>=3.6",
+      "numpy",
+      "sentence-transformers>=3",
+      "torch==2.9.1"
+    ],
+    "lock": {
+      "manager": "uv",
+      "file": "uv.lock",
+      "sha256": "05d481ded6c8fbb3c2b0e1d6b975780d1c6baa457fe8cb54c1ff3c3ab804aeb8",
+      "packages": {
+        "aiohappyeyeballs": "2.7.1",
+        "aiohttp": "3.14.5",
+        "aiosignal": "1.4.0",
+        "annotated-doc": "0.0.5",
+        "anyio": "4.15.1",
+        "attrs": "26.1.0",
+        "click": "8.5.0",
+        "cloudpickle": "3.1.2",
+        "colorama": "0.4.6",
+        "datasets": "5.1.0",
+        "dill": "0.4.1",
+        "filelock": "4.2.4",
+        "frozenlist": "1.8.0",
+        "fsspec": "2026.7.0",
+        "h11": "0.16.0",
+        "hf-xet": "1.7.0",
+        "httpcore2": "2.16.0",
+        "httpx2": "2.16.0",
+        "httpx2-jsfetch": "1.0",
+        "huggingface-hub": "2.3.0",
+        "idna": "3.20",
+        "jinja2": "3.1.6",
+        "joblib": "1.6.0",
+        "markdown-it-py": "4.2.0",
+        "markupsafe": "3.0.4",
+        "mdurl": "0.1.2",
+        "mpmath": "1.3.0",
+        "multidict": "7.2.1",
+        "multiprocess": "0.70.19",
+        "narwhals": "2.28.0",
+        "networkx": "3.7",
+        "numpy": "2.5.4",
+        "packaging": "26.3",
+        "pandas": "3.1.0",
+        "propcache": "0.5.4",
+        "pyarrow": "26.0.0",
+        "pygments": "2.21.0",
+        "python-dateutil": "3.0.0",
+        "pyyaml": "6.0.3",
+        "regex": "2026.9.29",
+        "rich": "15.0.0",
+        "safetensors": "0.8.0",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "sentence-transformers": "6.2.0",
+        "setuptools": "84.2.1",
+        "shellingham": "1.5.4",
+        "six": "1.17.0",
+        "sympy": "1.14.0",
+        "threadpoolctl": "3.7.0",
+        "tokenizers": "0.23.3",
+        "torch": [
+          "2.9.1",
+          "2.9.1+cpu"
+        ],
+        "tqdm": "4.70.1",
+        "transformers": "5.21.0",
+        "truststore": "0.10.5",
+        "typer": "0.27.3",
+        "typing-extensions": "4.16.0",
+        "tzdata": "2026.6",
+        "xxhash": "4.0.2",
+        "yarl": "1.25.1"
+      }
+    },
+    "torch_extensions": [
+      "apex",
+      "auto-gptq",
+      "causal-conv1d",
+      "ctcdecode",
+      "deepspeed",
+      "detectron2",
+      "fairscale",
+      "fairseq",
+      "flash-attn",
+      "gptqmodel",
+      "mamba-ssm",
+      "minkowskiengine",
+      "mmcv",
+      "natten",
+      "pytorch3d",
+      "torch-cluster",
+      "torch-scatter",
+      "torch-sparse",
+      "torch-spline-conv",
+      "xformers"
+    ],
+    "cuda_archs": "7.0;8.0;8.6;8.9;9.0"
+  },
+  "source": {
+    "layout": "roots",
+    "roots": [
+      "src"
+    ],
+    "boundary_files": [
+      "src/hftoy/__init__.py",
+      "src/hftoy/classify.py",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "digest": "719c992a95a99b3979a6693699b47bc2b2ca7c20e57d89a82289ef7310cf4584"
+  },
+  "artifacts": {
+    "metrics": {
+      "kind": "file",
+      "format": "json",
+      "fingerprint": "canonical_json"
+    },
+    "embedder": {
+      "kind": "dir",
+      "format": null,
+      "fingerprint": "source",
+      "source": {
+        "type": "hf",
+        "repo_type": "model",
+        "repo": "sentence-transformers-testing/stsb-bert-tiny-safetensors",
+        "revision": "main",
+        "store": true,
+        "env": "RF_ARTIFACT_EMBEDDER",
+        "commit": "f3cb857cba53019a20df283396bcca179cf051a4",
+        "ref": "hf:sentence-transformers-testing/stsb-bert-tiny-safetensors@f3cb857",
+        "digest": "sha256:138327c06a8f4c1dc0bd4a68c3ddac1df7083096e8ee81d857292f2669241393",
+        "files": [
+          {
+            "path": ".gitattributes",
+            "size": 1573,
+            "sha256": "6d5243389c9c36513633d34dcaa9ca7a8f58144abd2267dc753ff6a15ddb6c23"
+          },
+          {
+            "path": "1_Pooling/config.json",
+            "size": 270,
+            "sha256": "407d76ff399d15353b1135b1aaee4cbff6e7fd580051d842d47482347fcbb79d"
+          },
+          {
+            "path": "config.json",
+            "size": 622,
+            "sha256": "959c2055d84f60a9d7fa989e1eb28921b739f313e2f76569a74adae6f1c06e08"
+          },
+          {
+            "path": "config_sentence_transformers.json",
+            "size": 123,
+            "sha256": "91899218af1dd969e85e382b4255cabf191a3e370f59395181423046b4613a77"
+          },
+          {
+            "path": "model.safetensors",
+            "size": 17547912,
+            "sha256": "b57380d8465cb456819716ab92ba12933f8e9142ae5f930ba18ca830e9333af2"
+          },
+          {
+            "path": "modules.json",
+            "size": 229,
+            "sha256": "8f4b264b80206c830bebbdcae377e137925650a433b689343a63bdc9b3145460"
+          },
+          {
+            "path": "sentence_bert_config.json",
+            "size": 53,
+            "sha256": "ec8e29d6dcb61b611b7d3fdd2982c4524e6ad985959fa7194eacfb655a8d0d51"
+          },
+          {
+            "path": "special_tokens_map.json",
+            "size": 125,
+            "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+          },
+          {
+            "path": "tokenizer.json",
+            "size": 711649,
+            "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+          },
+          {
+            "path": "tokenizer_config.json",
+            "size": 1270,
+            "sha256": "ae57eda34a3d4e3bbab5edd30c5b7e4ee3c493fa48c2e1af1443b6bd619afc19"
+          },
+          {
+            "path": "vocab.txt",
+            "size": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        ]
+      }
+    },
+    "reviews": {
+      "kind": "dir",
+      "format": null,
+      "fingerprint": "source",
+      "source": {
+        "type": "hf",
+        "repo_type": "dataset",
+        "repo": "cornell-movie-review-data/rotten_tomatoes",
+        "revision": "main",
+        "store": false,
+        "env": "REVIEWS_DIR",
+        "commit": "aa13bc287fa6fcab6daf52f0dfb9994269ffea28",
+        "ref": "hf:cornell-movie-review-data/rotten_tomatoes@aa13bc2",
+        "digest": "sha256:c1f14bc1549f95069e3fc5d4ba977e8c952d872a290091c834293525b65a08eb",
+        "files": [
+          {
+            "path": ".gitattributes",
+            "size": 1174,
+            "sha256": "40e650854e43f5d4a0efaa68f487161e1226e22bc5480bd0effa0a8dadb5b848"
+          },
+          {
+            "path": "README.md",
+            "size": 7457,
+            "sha256": "a17e53a069db3beecce2eb7f582bde5c46865c8855a16485ba18d2ad748c89fd"
+          },
+          {
+            "path": "test.parquet",
+            "size": 92206,
+            "sha256": "5427a2b59d1b9bed1ea5cc3f963843bd13ea7443f32d27e74a957a3d181cc545"
+          },
+          {
+            "path": "train.parquet",
+            "size": 698845,
+            "sha256": "f899e3cb8124a12b7d82c30ba5cd35d27eb6575d1b10d65f731a60348454a959"
+          },
+          {
+            "path": "validation.parquet",
+            "size": 90001,
+            "sha256": "3ea894e394cd24413b781790683924a2598507d146da9b4ad0a2a01830c77b00"
+          }
+        ]
+      }
+    }
+  },
+  "nodes": {
+    "classify": {
+      "run": "hftoy.classify:main",
+      "summary": "",
+      "template": null,
+      "profile": null,
+      "seed": null,
+      "options": null,
+      "inputs": [
+        "embedder",
+        "reviews"
+      ],
+      "outputs": [
+        "metrics"
+      ],
+      "bindings": {
+        "metrics": {
+          "arg": "--out-dir",
+          "file": "metrics.json",
+          "default": "out"
+        }
+      },
+      "interface": {
+        "mode": "closed",
+        "args": [
+          {
+            "name": "out_dir",
+            "flag": "--out-dir",
+            "type": "dir",
+            "writes": [
+              {
+                "artifact": "metrics",
+                "file": "metrics.json"
+              }
+            ]
+          }
+        ],
+        "env": [],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {
+        "HF_DATASETS_OFFLINE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1"
+      },
+      "host_requirements": []
+    }
+  },
+  "default_node": "classify",
+  "addons": {},
+  "origins": {
+    "/artifacts/embedder": "pyproject.toml [tool.reproflow.artifacts.embedder]",
+    "/artifacts/embedder/source": "reproflow.lock.json (rfpy lock)",
+    "/artifacts/metrics": "pyproject.toml [tool.reproflow.artifacts.metrics]",
+    "/artifacts/reviews": "pyproject.toml [tool.reproflow.artifacts.reviews]",
+    "/artifacts/reviews/source": "reproflow.lock.json (rfpy lock)",
+    "/container/image": "derived: name:version-<digest of the rest of the spec>",
+    "/container/shm_size": "derived: frameworks that hand data over shared memory (rfpy profiles.CONTAINER_SHM)",
+    "/default_node": "default (first node)",
+    "/environment/cuda_archs": "default (V100 (7.0) to H100 (9.0))",
+    "/environment/dependencies": "pyproject.toml [project].dependencies",
+    "/environment/lock/manager": "inferred: uv.lock exists",
+    "/environment/lock/packages": "uv.lock (resolved by uv)",
+    "/environment/lock/sha256": "uv.lock (resolved by uv)",
+    "/environment/nixpkgs": "pyproject.toml [tool.reproflow].nixpkgs",
+    "/environment/python": "pyproject.toml [tool.reproflow].python",
+    "/environment/scaffold": "pyproject.toml [tool.reproflow].scaffold",
+    "/environment/torch_extensions": "rf-py's known torch extensions",
+    "/environment/wrapper_cwd": "default (relative paths resolve against the caller's cwd)",
+    "/nodes/classify/bindings/metrics": "pyproject.toml [tool.reproflow.nodes.classify].args (metrics); default from add_argument('--out-dir') in src/hftoy/classify.py:17",
+    "/nodes/classify/env": "derived: profile env + seed binding (baked into the node's wrapper) + Hugging Face offline (the node reads pinned remote artifacts)",
+    "/nodes/classify/host_requirements": "derived from scaffold 'uv-torch'",
+    "/nodes/classify/interface": "pyproject.toml [tool.reproflow.nodes.classify].args / env / files / streams",
+    "/nodes/classify/options": "default (none)",
+    "/nodes/classify/run": "pyproject.toml [tool.reproflow.nodes.classify].run",
+    "/nodes/classify/seed": "none (no seeding profile; declare `seed = \u2026` to add one)",
+    "/nodes/classify/summary": "default",
+    "/nodes/classify/template": "default (generic)",
+    "/project/description": "pyproject.toml [project].description",
+    "/project/name": "pyproject.toml [project].name",
+    "/project/version": "pyproject.toml [project].version",
+    "/source/boundary_files": "source roots + pyproject.toml + uv.lock",
+    "/source/digest": "sha256 over (path, sha256) of boundary files",
+    "/source/roots": "inferred: ./src exists"
+  },
+  "container": {
+    "image": "hftoy:0.1.0-3acb9f138371",
+    "workdir": "/work",
+    "entrypoints": {
+      "classify": "/bin/classify"
+    },
+    "shm_size": {
+      "classify": "1g"
+    }
+  },
+  "spec_digest": "3e3b28362c4012cc5691775eb68ffa23d494bf781f1bdf9363a4a07ae1854fe1"
+}

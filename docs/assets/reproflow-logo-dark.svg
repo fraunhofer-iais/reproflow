@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140" width="560" height="140" role="img" aria-label="reproflow: reproducible runs for machine learning">
+  <title>reproflow</title>
+  <g transform="translate(6,6) scale(1.0)">
+    <rect width="128" height="128" rx="28" fill="#1F6F8B"/>
+    <path d="M 89.1 34.1 A 39 39 0 1 1 47.5 28.7" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+    <polygon points="59.3,23.2 42.9,18.7 52.2,38.6" fill="#FFFFFF"/>
+    <polygon points="64.0,43.9 84.1,55.7 64.0,67.5 43.9,55.7" fill="#F7C894"/>
+    <polygon points="43.9,55.7 64.0,67.5 64.0,84.1 43.9,72.3" fill="#F2A65A"/>
+    <polygon points="84.1,55.7 64.0,67.5 64.0,84.1 84.1,72.3" fill="#D9822B"/>
+  </g>
+  <text x="158" y="86" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#6CC0DC" letter-spacing="-1">reproflow</text>
+  <text x="161" y="118" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#A7B0BD">reproducible runs for machine learning</text>
+</svg>

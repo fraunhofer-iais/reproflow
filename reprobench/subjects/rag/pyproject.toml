@@ -1,0 +1,157 @@
+[project]
+name = "rag-probe"
+version = "0.1.0"
+description = "RAG probe: embed + FAISS index node, retrieve + local LLM answer node (rag-mini-wikipedia)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2",
+    "torch==2.9.1",
+    "transformers>=4.50",
+    "sentence-transformers>=3",
+    "faiss-cpu>=1.8",
+    "datasets>=3",
+    "rf-py-sdk>=0.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag_probe"]
+
+# CUDA 12.6 builds: the last CUDA line with Volta (sm70, V100) kernels in PyTorch's wheels
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+rf-py-sdk = { index = "reproflow" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[[tool.uv.index]]
+name = "reproflow"
+url = "http://127.0.0.1:8025/"
+explicit = true
+
+# --- reproflow (written by `rfpy init`; edit freely) ---
+[tool.reproflow]
+nixpkgs = "nixos-25.11"    # pinned; change deliberately
+python = "python312"    # uv.lock: all packages from wheels (compared 3.12)
+scaffold = "uv-torch-cuda-wheel"    # torch with CUDA wheels in the dependencies
+
+[tool.reproflow.artifacts]
+embedder = { kind = "dir", source = "hf", type = "model", repo = "sentence-transformers/all-MiniLM-L6-v2", revision = "main", exclude = ["*.bin", "onnx/*", "openvino/*"] }
+llm = { kind = "dir", source = "hf", type = "model", repo = "Qwen/Qwen2.5-0.5B-Instruct", revision = "main", store = false }
+wiki = { kind = "dir", source = "hf", type = "dataset", repo = "rag-datasets/rag-mini-wikipedia", revision = "main", env = "WIKI_DIR" }
+index = { kind = "dir", fingerprint = "manifest" }
+answers = { kind = "file", format = "json", fingerprint = "canonical_json" }
+
+[tool.reproflow.nodes.index_original]
+run = "rag_probe.index:main"
+template = "pytorch_inference"
+profile = "original"
+seed = { arg = "--seed" }
+options = { env = ["CUDA_VISIBLE_DEVICES"] }
+inputs = ["embedder", "wiki"]
+
+[tool.reproflow.nodes.index_original.outputs]
+index = { arg = "--index-dir" }
+
+[tool.reproflow.nodes.answer_original]
+run = "rag_probe.answer:main"
+template = "pytorch_inference"
+profile = "original"
+seed = { arg = "--seed" }
+options = { env = ["CUDA_VISIBLE_DEVICES"] }
+
+[tool.reproflow.nodes.answer_original.inputs]
+embedder = {  }
+llm = {  }
+wiki = {  }
+index = { arg = "--index-dir" }
+
+[tool.reproflow.nodes.answer_original.outputs]
+answers = { arg = "--output-dir", file = "answers.json" }
+
+[tool.reproflow.nodes.index_exact]
+run = "rag_probe.index:main"
+template = "pytorch_inference"
+profile = "exact"
+seed = { arg = "--seed" }
+options = { env = ["CUDA_VISIBLE_DEVICES"] }
+inputs = ["embedder", "wiki"]
+
+[tool.reproflow.nodes.index_exact.outputs]
+index = { arg = "--index-dir" }
+
+[tool.reproflow.nodes.answer_exact]
+run = "rag_probe.answer:main"
+template = "pytorch_inference"
+profile = "exact"
+seed = { arg = "--seed" }
+options = { env = ["CUDA_VISIBLE_DEVICES"] }
+
+[tool.reproflow.nodes.answer_exact.inputs]
+embedder = {  }
+llm = {  }
+wiki = {  }
+index = { arg = "--index-dir" }
+
+[tool.reproflow.nodes.answer_exact.outputs]
+answers = { arg = "--output-dir", file = "answers.json" }
+
+[tool.reproflow.nodes.index_solid]
+run = "rag_probe.index:main"
+template = "pytorch_inference"
+profile = "solid"
+seed = { arg = "--seed" }
+options = { env = ["CUDA_VISIBLE_DEVICES"] }
+inputs = ["embedder", "wiki"]
+
+[tool.reproflow.nodes.index_solid.outputs]
+index = { arg = "--index-dir" }
+
+[tool.reproflow.nodes.answer_solid]
+run = "rag_probe.answer:main"
+template = "pytorch_inference"
+profile = "solid"
+seed = { arg = "--seed" }
+options = { env = ["CUDA_VISIBLE_DEVICES"] }
+
+[tool.reproflow.nodes.answer_solid.inputs]
+embedder = {  }
+llm = {  }
+wiki = {  }
+index = { arg = "--index-dir" }
+
+[tool.reproflow.nodes.answer_solid.outputs]
+answers = { arg = "--output-dir", file = "answers.json" }
+
+[tool.reproflow.nodes.index_strong]
+run = "rag_probe.index:main"
+template = "pytorch_inference"
+profile = "strong"
+seed = { arg = "--seed" }
+options = { env = ["CUDA_VISIBLE_DEVICES"] }
+inputs = ["embedder", "wiki"]
+
+[tool.reproflow.nodes.index_strong.outputs]
+index = { arg = "--index-dir" }
+
+[tool.reproflow.nodes.answer_strong]
+run = "rag_probe.answer:main"
+template = "pytorch_inference"
+profile = "strong"
+seed = { arg = "--seed" }
+options = { env = ["CUDA_VISIBLE_DEVICES"] }
+
+[tool.reproflow.nodes.answer_strong.inputs]
+embedder = {  }
+llm = {  }
+wiki = {  }
+index = { arg = "--index-dir" }
+
+[tool.reproflow.nodes.answer_strong.outputs]
+answers = { arg = "--output-dir", file = "answers.json" }

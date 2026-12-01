@@ -1,0 +1,62 @@
+{
+  "kind": "reprobench_spec",
+  "name": "profile_probes_ray",
+  "description": "Ray (Data, Train, Tune) with MLflow on GPU 1: the same probe at each level, run twice. Expected staircase: `seeded` fixes randomness in Ray workers (rf-py-sdk's worker setup hook), Ray Train weights, Tune configs and MLflow metrics; `serial` guarantees Ray Data order (preserve_order); `serial` fixes hash order inside tasks (PYTHONHASHSEED reaches the workers).",
+  "reference": {
+    "subject": {
+      "flake": "../subjects/profile-probes/ray",
+      "app": "run_serial"
+    },
+    "executor": {
+      "kind": "reproflow",
+      "subject": {
+        "flake": "../../reproflow",
+        "app": "reproflow"
+      },
+      "plugins": [
+        {
+          "flake": "../../rf-py",
+          "app": "rfpy"
+        }
+      ]
+    },
+    "invocation": {
+      "args": [
+        "--seed",
+        "3",
+        "--device",
+        "cuda",
+        "--output-dir",
+        "/tmp/reprobench-profile-probes-ray/{case_slug}"
+      ],
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "1",
+        "REPROBENCH_CASE_LABEL": "{case_name}",
+        "RF_MLFLOW_DIR": "/tmp/reprobench-profile-probes-ray/{case_slug}/mlflow"
+      }
+    }
+  },
+  "factors": [
+    {
+      "name": "level",
+      "kind": "subject",
+      "target": "app",
+      "values": [
+        "run_none",
+        "run_seeded",
+        "run_pinned",
+        "run_deterministic",
+        "run_serial"
+      ]
+    },
+    {
+      "name": "repeat",
+      "kind": "env",
+      "target": "REPROBENCH_REPEAT",
+      "values": [
+        "1",
+        "2"
+      ]
+    }
+  ]
+}

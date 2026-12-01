@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rf-py"
+version = "0.0.5"
+description = "reproflow's Python plugin: the rfpy command (check, compile, node/artifact/addon authoring)"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = ["rf-py-sdk"]
+
+[project.scripts]
+rfpy = "rfpy.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+rf-py-sdk = { path = "sdk", editable = true }

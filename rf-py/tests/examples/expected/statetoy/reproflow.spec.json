@@ -1,0 +1,139 @@
+{
+  "schema_version": "reproflow.spec/0.1",
+  "generated": "DERIVED FILE - do not edit. Regenerate with `reproflow compile`.",
+  "plugin": {
+    "name": "rf-py",
+    "language": "python",
+    "version": "0.0.5"
+  },
+  "inputs": {
+    "pyproject.toml": "200e2a2639db59430a7980d054adced1c22f0bf924be3d5ef5a358ca0d7f5727",
+    "uv.lock": "5959a9fcabe4aab75695f4593c00a607d35f3c8ee1cbf8b0482806c953245d90"
+  },
+  "project": {
+    "name": "statetoy",
+    "version": "0.1.0",
+    "description": "A node that extends its own SQLite database every run (state)"
+  },
+  "environment": {
+    "python": "python314",
+    "nixpkgs": "nixos-25.11",
+    "scaffold": "uv",
+    "wrapper_cwd": "caller",
+    "dependencies": [],
+    "lock": {
+      "manager": "uv",
+      "file": "uv.lock",
+      "sha256": "5959a9fcabe4aab75695f4593c00a607d35f3c8ee1cbf8b0482806c953245d90",
+      "packages": {}
+    }
+  },
+  "source": {
+    "layout": "roots",
+    "roots": [
+      "src"
+    ],
+    "boundary_files": [
+      "src/statetoy/__init__.py",
+      "src/statetoy/ingest.py",
+      "src/statetoy/probes.py",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "digest": "4fd684dcb48d4072b63548643319cc3111b56ffa5b0f71977c2310f29ace44a6"
+  },
+  "artifacts": {
+    "notes": {
+      "kind": "file",
+      "format": null,
+      "fingerprint": "sqlite",
+      "ignore": [
+        "notes.created_at"
+      ]
+    }
+  },
+  "nodes": {
+    "ingest": {
+      "run": "statetoy.ingest:main",
+      "summary": "",
+      "template": null,
+      "profile": null,
+      "seed": null,
+      "options": null,
+      "inputs": [
+        "notes"
+      ],
+      "outputs": [
+        "notes"
+      ],
+      "bindings": {
+        "notes": {
+          "arg": "--db",
+          "default": "notes.db"
+        }
+      },
+      "interface": {
+        "mode": "open",
+        "args": [
+          {
+            "name": "db",
+            "flag": "--db",
+            "type": "file",
+            "updates": [
+              {
+                "artifact": "notes"
+              }
+            ]
+          }
+        ],
+        "env": [],
+        "files": {},
+        "streams": {
+          "stdin": "none",
+          "stdout": "log",
+          "stderr": "log"
+        }
+      },
+      "env": {},
+      "host_requirements": []
+    }
+  },
+  "default_node": "ingest",
+  "addons": {},
+  "origins": {
+    "/artifacts/notes": "pyproject.toml [tool.reproflow.artifacts.notes]",
+    "/container/image": "derived: name:version-<digest of the rest of the spec>",
+    "/default_node": "default (first node)",
+    "/environment/dependencies": "pyproject.toml [project].dependencies",
+    "/environment/lock/manager": "inferred: uv.lock exists",
+    "/environment/lock/packages": "uv.lock (resolved by uv)",
+    "/environment/lock/sha256": "uv.lock (resolved by uv)",
+    "/environment/nixpkgs": "pyproject.toml [tool.reproflow].nixpkgs",
+    "/environment/python": "pyproject.toml [tool.reproflow].python",
+    "/environment/scaffold": "default (uv.lock present)",
+    "/environment/wrapper_cwd": "default (relative paths resolve against the caller's cwd)",
+    "/nodes/ingest/bindings/notes": "pyproject.toml [tool.reproflow.nodes.ingest].outputs.notes; default from add_argument('--db') in src/statetoy/ingest.py:10",
+    "/nodes/ingest/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/ingest/host_requirements": "derived from scaffold 'uv'",
+    "/nodes/ingest/interface": "derived: the older inputs/outputs, seed and options (open)",
+    "/nodes/ingest/options": "default (none)",
+    "/nodes/ingest/run": "pyproject.toml [tool.reproflow.nodes.ingest].run",
+    "/nodes/ingest/seed": "none (no seeding profile; declare `seed = \u2026` to add one)",
+    "/nodes/ingest/summary": "default",
+    "/nodes/ingest/template": "default (generic)",
+    "/project/description": "pyproject.toml [project].description",
+    "/project/name": "pyproject.toml [project].name",
+    "/project/version": "pyproject.toml [project].version",
+    "/source/boundary_files": "source roots + pyproject.toml + uv.lock",
+    "/source/digest": "sha256 over (path, sha256) of boundary files",
+    "/source/roots": "inferred: ./src exists"
+  },
+  "container": {
+    "image": "statetoy:0.1.0-b42e18f45796",
+    "workdir": "/work",
+    "entrypoints": {
+      "ingest": "/bin/ingest"
+    }
+  },
+  "spec_digest": "5c98170070ae026b78391fb4ef9e150de11f2d769f304b0958182a55c4baac05"
+}

@@ -1,0 +1,23 @@
+[project]
+name = "scattertoy"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = ["torch==2.5.1", "torch-scatter==2.1.2"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu121" }
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+# torch-scatter's setup.py imports torch: give uv its metadata instead of building it to lock
+[[tool.uv.dependency-metadata]]
+name = "torch-scatter"
+version = "2.1.2"
+requires-dist = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scattertoy"]
+

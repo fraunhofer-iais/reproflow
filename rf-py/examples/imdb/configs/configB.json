@@ -1,0 +1,23 @@
+{
+  "seed": 12345,
+  "tfidf_conf": {
+    "lowercase": true,
+    "ngram_range": [1, 2],
+    "max_features": 50000,
+    "min_df": 2,
+    "max_df": 0.95,
+    "sublinear_tf": true,
+    "norm": "l2"
+  },
+  "logreg_conf": {
+    "penalty": "l2",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "tol": 1e-5
+  },
+  "split_config": {
+    "train_size": 0.8,
+    "seed": 98765
+  }
+}

@@ -1,0 +1,58 @@
+python = pkgs.{{__RFPY_PYTHON}};
+
+#
+# uv2nix wiring: read uv workspace + lock, build a Python package set
+#
+{{> __RFPY_DEPENDENCIES}}
+
+uvLockedOverlay = workspace.mkPyprojectOverlay {
+    # how to prefer sources; "wheel" is common, "sdist" also possible
+    sourcePreference = "wheel";
+};
+
+# Base python package set from pyproject-nix, extended with:
+#  - build-system-pkgs overlay (setuptools, hatchling, etc.)
+#  - uvLockedOverlay (versions from uv.lock)
+pythonSet =
+    (pkgs.callPackage pyproject-nix.build.packages { inherit python; })
+    .overrideScope (pkgs.lib.composeManyExtensions [
+    pyproject-build-systems.overlays.default
+    uvLockedOverlay
+    reproflowSetuptoolsFallback
+    reproflowExtraBuildDeps
+    reproflowBuildSystemFixes
+    reproflowNvidiaWheels
+    # you can add a custom overrides overlay here if needed
+    ]);
+
+# This MUST match [project.name] in pyproject.toml, which can differ from
+# the Reproflow node/display name.
+projectNameInToml = "{{__RFPY_PROJECT_PACKAGE_NAME}}";
+projectNameInNix = builtins.replaceStrings [ "_" ] [ "-" ] projectNameInToml;
+
+thisProjectAsNixPkg = pythonSet.${projectNameInNix};
+
+workspaceDeps = workspace.deps.default{{#__RFPY_HAS_EXTRAS}} // { ${projectNameInNix} = [{{#__RFPY_EXTRAS}} "{{.}}"{{/__RFPY_EXTRAS}} ]; }{{/__RFPY_HAS_EXTRAS}};
+
+rfpySitePackages = "";
+
+# Runtime env derived from uv.lock + pyproject.toml deps
+pythonEnv = (pythonSet.mkVirtualEnv
+    (thisProjectAsNixPkg.pname + "-env")
+    workspaceDeps).overrideAttrs (_old: {
+      HOME = "/no-such-home";
+      XDG_CONFIG_HOME = "/nix/var/empty";
+      XDG_CACHE_HOME = "/nix/var/empty";
+    });  # deps from [project.dependencies] etc. :contentReference[oaicite:0]{index=0}
+{{#__RFPY_NVIDIA_WHEELS}}
+# CUDA libraries from the NVIDIA wheels in the lock: frameworks dlopen them by name
+runtimeLibraryPath = pkgs.lib.makeLibraryPath (map (n: pythonSet.${n}) reproflowNvidiaInLock);
+# CUDA data dir for XLA (TensorFlow, JAX): libdevice and ptxas from the nvcc wheel; XLA
+# otherwise looks next to its own install, a different store path here
+reproflowCudaHome = if lib.elem "nvidia-cuda-nvcc-cu12" reproflowNvidiaInLock
+  then "${pythonSet."nvidia-cuda-nvcc-cu12"}/${python.sitePackages}/nvidia/cuda_nvcc" else "";
+
+{{/__RFPY_NVIDIA_WHEELS}}
+runtimePkgs = [
+    pythonEnv
+];

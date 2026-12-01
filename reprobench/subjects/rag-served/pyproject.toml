@@ -1,0 +1,60 @@
+[project]
+name = "ragserved"
+version = "0.1.0"
+description = "Retrieval-augmented answers from a served LLM (llama.cpp service node + client node)"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# --- reproflow (written by `rfpy init`; edit freely) ---
+[tool.reproflow]
+nixpkgs = "nixos-unstable"    # llama.cpp with a server-side prompt-cache switch (locked in flake.lock)
+cuda_archs = "7.0"    # V100; llama-cpp is built for these GPUs
+python = "python312"    # uv.lock: all packages from wheels (compared 3.12)
+
+[tool.reproflow.tools]
+packages = ["llama-cpp"]    # llama-server for the service nodes
+cuda = true
+
+[tool.reproflow.artifacts]
+model = { kind = "dir", source = "hf", type = "model", repo = "Qwen/Qwen2.5-0.5B-Instruct-GGUF", revision = "main", include = ["qwen2.5-0.5b-instruct-q4_k_m.gguf"], store = false }
+answers = { kind = "file", format = "json", fingerprint = "canonical_json" }
+
+[tool.reproflow.nodes.llm]
+run = "ragserved.llm:serve"
+profile = "serial"
+options = { env = ["CUDA_VISIBLE_DEVICES"] }
+inputs = ["model"]
+
+[tool.reproflow.nodes.llm.service]
+port_env = "RF_SERVICE_PORT"
+ready = { http = "/health" }
+start_timeout_s = 900
+protocol = "openai-chat"
+
+[tool.reproflow.nodes.llm_none]
+run = "ragserved.llm:serve"
+profile = "none"
+options = { env = ["CUDA_VISIBLE_DEVICES"] }
+inputs = ["model"]
+
+[tool.reproflow.nodes.llm_none.service]
+port_env = "RF_SERVICE_PORT"
+ready = { http = "/health" }
+start_timeout_s = 900
+protocol = "openai-chat"
+
+[tool.reproflow.nodes.answer]
+run = "ragserved.answer:main"
+# profile = "seeded"    # none < seeded < pinned < deterministic < serial (stronger may cost runtime)
+
+[tool.reproflow.nodes.answer.outputs]
+answers = { arg = "--output-dir", file = "answers.json" }
+
+[tool.reproflow.nodes.answer.uses.llm]
+env = "LLM_BASE_URL"
+node = "llm"
+path = "/v1"

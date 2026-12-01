@@ -1,0 +1,14 @@
+[project]
+name = "imdb"
+version = "0.1.0"
+description = "IMDB sentiment: convert the raw archive to Parquet, train a TF-IDF + logistic regression classifier"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy", "pandas", "pyarrow", "scikit-learn"]
+
+[project.scripts]
+convert = "imdb.convert:main"
+train = "imdb.train:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

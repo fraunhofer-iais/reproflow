@@ -1,0 +1,119 @@
+{
+  "kind": "reprobench_spec",
+  "name": "profile_matrix_classical_cpu",
+  "description": "Profiles across version stacks (classical): each stack (dependency pins + Python) is relocked and recompiled; every level runs twice. From `seeded` on, repeats must be bitwise identical (summary.json hash_* metrics); `none` shows the probe's sensitivity. Host-thread sensitivity: rerun with REPROBENCH_CPUS pinned (see subjects/profile-probes/README.md).",
+  "reference": {
+    "subject": {
+      "flake": "../subjects/profile-probes/classical",
+      "app": "run_serial"
+    },
+    "executor": {
+      "kind": "reproflow",
+      "subject": {
+        "flake": "../../reproflow",
+        "app": "reproflow"
+      },
+      "plugins": [
+        {
+          "flake": "../../rf-py",
+          "app": "rfpy"
+        }
+      ]
+    },
+    "invocation": {
+      "args": [
+        "--seed",
+        "3",
+        "--output-dir",
+        "/tmp/reprobench-profile-matrix/classical/{case_slug}"
+      ],
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "REPROBENCH_CASE_LABEL": "{case_name}"
+      }
+    }
+  },
+  "factors": [
+    {
+      "name": "stack",
+      "kind": "stack",
+      "values": [
+        {
+          "label": "old-py3.10",
+          "dependencies": {
+            "numpy": "1.26.4",
+            "scikit-learn": "1.3.2",
+            "xgboost-cpu": "2.1.4",
+            "lightgbm": "3.3.5",
+            "onnx": "1.16.2",
+            "onnxruntime": "1.19.2"
+          },
+          "workspace": {
+            "requires_python": ">=3.10,<3.11",
+            "reproflow_python": "python310"
+          }
+        },
+        {
+          "label": "mid-py3.11",
+          "dependencies": {
+            "numpy": "2.0.2",
+            "scikit-learn": "1.5.2",
+            "xgboost-cpu": "2.1.4",
+            "lightgbm": "4.5.0",
+            "onnx": "1.17.0",
+            "onnxruntime": "1.20.1"
+          },
+          "workspace": {
+            "requires_python": ">=3.11,<3.12",
+            "reproflow_python": "python311"
+          }
+        },
+        {
+          "label": "locked-py3.12",
+          "dependencies": {},
+          "workspace": {
+            "requires_python": ">=3.12,<3.13",
+            "reproflow_python": "python312"
+          }
+        },
+        {
+          "label": "locked-py3.13",
+          "dependencies": {},
+          "workspace": {
+            "requires_python": ">=3.13,<3.14",
+            "reproflow_python": "python313"
+          }
+        },
+        {
+          "label": "locked-py3.14",
+          "dependencies": {},
+          "workspace": {
+            "requires_python": ">=3.14,<3.15",
+            "reproflow_python": "python314"
+          }
+        }
+      ]
+    },
+    {
+      "name": "level",
+      "kind": "subject",
+      "target": "app",
+      "values": [
+        "run_none",
+        "run_seeded",
+        "run_pinned",
+        "run_deterministic",
+        "run_serial"
+      ]
+    },
+    {
+      "name": "repeat",
+      "kind": "env",
+      "target": "REPROBENCH_REPEAT",
+      "values": [
+        "1",
+        "2"
+      ]
+    }
+  ]
+}

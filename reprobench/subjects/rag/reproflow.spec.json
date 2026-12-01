@@ -1,0 +1,2750 @@
+{
+  "schema_version": "reproflow.spec/0.1",
+  "generated": "DERIVED FILE - do not edit. Regenerate with `reproflow compile`.",
+  "plugin": {
+    "name": "rf-py",
+    "language": "python",
+    "version": "0.0.3"
+  },
+  "inputs": {
+    "pyproject.toml": "2919cbb08b7648fd42dc99a9433877112831de81284f0b00819e144919b7b4dd",
+    "uv.lock": "293b86de7a2b02d4a1aebbb11a8a34036760780ffbc97fe3a0415b1032eb0c01",
+    "reproflow.lock.json": "b269e33baaf2d6eeb1df7587c4297f206057fed8bb30a2c1024412908b68dd2e"
+  },
+  "project": {
+    "name": "rag-probe",
+    "version": "0.1.0",
+    "description": "RAG probe: embed + FAISS index node, retrieve + local LLM answer node (rag-mini-wikipedia)"
+  },
+  "environment": {
+    "python": "python312",
+    "nixpkgs": "nixos-25.11",
+    "scaffold": "uv-torch-cuda-wheel",
+    "wrapper_cwd": "caller",
+    "dependencies": [
+      "numpy>=2",
+      "torch==2.9.1",
+      "transformers>=4.50",
+      "sentence-transformers>=3",
+      "faiss-cpu>=1.8",
+      "datasets>=3",
+      "rf-py-sdk>=0.2"
+    ],
+    "lock": {
+      "manager": "uv",
+      "file": "uv.lock",
+      "sha256": "293b86de7a2b02d4a1aebbb11a8a34036760780ffbc97fe3a0415b1032eb0c01",
+      "packages": {
+        "aiohappyeyeballs": "2.7.1",
+        "aiohttp": "3.14.5",
+        "aiosignal": "1.4.0",
+        "annotated-doc": "0.0.5",
+        "anyio": "4.16.0",
+        "attrs": "26.1.0",
+        "click": "8.5.1",
+        "cloudpickle": "3.1.2",
+        "colorama": "0.4.6",
+        "datasets": "5.1.0",
+        "dill": "0.4.1",
+        "faiss-cpu": "1.15.1",
+        "filelock": "4.2.9",
+        "frozenlist": "1.8.0",
+        "fsspec": "2026.7.0",
+        "h11": "0.16.0",
+        "hf-xet": "1.8.0",
+        "httpcore2": "2.16.0",
+        "httpx2": "2.16.0",
+        "httpx2-jsfetch": "1.0",
+        "huggingface-hub": "2.4.0",
+        "idna": "3.20",
+        "jinja2": "3.1.6",
+        "joblib": "1.6.0",
+        "markdown-it-py": "4.2.0",
+        "markupsafe": "3.0.4",
+        "mdurl": "0.1.2",
+        "mpmath": "1.3.0",
+        "multidict": "7.2.1",
+        "multiprocess": "0.70.19",
+        "narwhals": "2.28.0",
+        "networkx": "3.7",
+        "numpy": "2.5.4",
+        "nvidia-cublas-cu12": "12.6.4.1",
+        "nvidia-cuda-cupti-cu12": "12.6.80",
+        "nvidia-cuda-nvrtc-cu12": "12.6.77",
+        "nvidia-cuda-runtime-cu12": "12.6.77",
+        "nvidia-cudnn-cu12": "9.10.2.21",
+        "nvidia-cufft-cu12": "11.3.0.4",
+        "nvidia-cufile-cu12": "1.11.1.6",
+        "nvidia-curand-cu12": "10.3.7.77",
+        "nvidia-cusolver-cu12": "11.7.1.2",
+        "nvidia-cusparse-cu12": "12.5.4.2",
+        "nvidia-cusparselt-cu12": "0.7.1",
+        "nvidia-nccl-cu12": "2.27.5",
+        "nvidia-nvjitlink-cu12": "12.6.85",
+        "nvidia-nvshmem-cu12": "3.3.20",
+        "nvidia-nvtx-cu12": "12.6.77",
+        "packaging": "26.3",
+        "pandas": "3.1.1",
+        "propcache": "0.5.4",
+        "pyarrow": "26.0.1",
+        "pygments": "2.21.0",
+        "python-dateutil": "4.0.0",
+        "pyyaml": "6.0.3",
+        "regex": "2026.11.7",
+        "rf-py-sdk": "0.2.0",
+        "rich": "15.0.0",
+        "safetensors": "0.8.0",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "sentence-transformers": "6.2.0",
+        "setuptools": "84.2.1",
+        "shellingham": "1.5.4",
+        "sympy": "1.14.0",
+        "threadpoolctl": "3.8.0",
+        "tokenizers": "0.23.3",
+        "torch": "2.9.1+cu126",
+        "tqdm": "4.70.1",
+        "transformers": "5.22.2",
+        "triton": "3.5.1",
+        "truststore": "0.10.5",
+        "typer": "0.28.0",
+        "typing-extensions": "4.16.0",
+        "tzdata": "2026.6",
+        "xxhash": "4.0.2",
+        "yarl": "1.25.1"
+      }
+    },
+    "torch_extensions": [
+      "apex",
+      "auto-gptq",
+      "causal-conv1d",
+      "ctcdecode",
+      "deepspeed",
+      "detectron2",
+      "fairscale",
+      "fairseq",
+      "flash-attn",
+      "gptqmodel",
+      "mamba-ssm",
+      "minkowskiengine",
+      "mmcv",
+      "natten",
+      "pytorch3d",
+      "torch-cluster",
+      "torch-scatter",
+      "torch-sparse",
+      "torch-spline-conv",
+      "xformers"
+    ],
+    "cuda_archs": "7.0;8.0;8.6;8.9;9.0"
+  },
+  "source": {
+    "layout": "roots",
+    "roots": [
+      "src"
+    ],
+    "boundary_files": [
+      "src/rag_probe/__init__.py",
+      "src/rag_probe/answer.py",
+      "src/rag_probe/common.py",
+      "src/rag_probe/index.py",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "digest": "45b9418185dda8aa4eb695b7577219cbd634a10b1a832d03271b40cc5623f377"
+  },
+  "artifacts": {
+    "embedder": {
+      "kind": "dir",
+      "format": null,
+      "fingerprint": "source",
+      "source": {
+        "type": "hf",
+        "repo_type": "model",
+        "repo": "sentence-transformers/all-MiniLM-L6-v2",
+        "revision": "main",
+        "store": true,
+        "env": "RF_ARTIFACT_EMBEDDER",
+        "commit": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "ref": "hf:sentence-transformers/all-MiniLM-L6-v2@1110a24",
+        "digest": "sha256:a0ff822284cdb324792d5a44aa92dc3f87d0b8f6448202a4e7cd63a9481af485",
+        "files": [
+          {
+            "path": ".gitattributes",
+            "size": 1229,
+            "sha256": "98ccb431c012ebfe976280fbd45aea4cec7409935868ccecf3954370f96732a1"
+          },
+          {
+            "path": "1_Pooling/config.json",
+            "size": 190,
+            "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+          },
+          {
+            "path": "README.md",
+            "size": 10502,
+            "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+          },
+          {
+            "path": "config.json",
+            "size": 612,
+            "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41"
+          },
+          {
+            "path": "config_sentence_transformers.json",
+            "size": 116,
+            "sha256": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3"
+          },
+          {
+            "path": "data_config.json",
+            "size": 39265,
+            "sha256": "32edcb108fc2516b920734a862ae0692bcae1c5d45d5f8d972cb0d53434a4c54"
+          },
+          {
+            "path": "model.safetensors",
+            "size": 90868376,
+            "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+          },
+          {
+            "path": "modules.json",
+            "size": 349,
+            "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+          },
+          {
+            "path": "rust_model.ot",
+            "size": 90887379,
+            "sha256": "2d98d96d278348988f2744e6445b8bc16d921c3f6e17c667362f3cb353007aea"
+          },
+          {
+            "path": "sentence_bert_config.json",
+            "size": 53,
+            "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7"
+          },
+          {
+            "path": "special_tokens_map.json",
+            "size": 112,
+            "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+          },
+          {
+            "path": "tf_model.h5",
+            "size": 91005696,
+            "sha256": "24c06a7429b843d46e40c6b167122053921bf94dce2e5550ea5c07fabc597646"
+          },
+          {
+            "path": "tokenizer.json",
+            "size": 466247,
+            "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+          },
+          {
+            "path": "tokenizer_config.json",
+            "size": 350,
+            "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b"
+          },
+          {
+            "path": "train_script.py",
+            "size": 13156,
+            "sha256": "f9b98b9d203d728cbf93ccdbae84131ab926541b56196f11d1385fed0b4d1a07"
+          },
+          {
+            "path": "vocab.txt",
+            "size": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          }
+        ]
+      }
+    },
+    "llm": {
+      "kind": "dir",
+      "format": null,
+      "fingerprint": "source",
+      "source": {
+        "type": "hf",
+        "repo_type": "model",
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": "main",
+        "store": false,
+        "env": "RF_ARTIFACT_LLM",
+        "commit": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "ref": "hf:Qwen/Qwen2.5-0.5B-Instruct@7ae5576",
+        "digest": "sha256:0f17778437167516458ab0bbf2047f6a44a389119712ea84d5fd0915d77d5f47",
+        "files": [
+          {
+            "path": ".gitattributes",
+            "size": 1519,
+            "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+          },
+          {
+            "path": "LICENSE",
+            "size": 11343,
+            "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+          },
+          {
+            "path": "README.md",
+            "size": 4917,
+            "sha256": "b19c806a904db6dc878a0462e70b551f6b7ac78dfbb88c2eb966ca2b9109ae15"
+          },
+          {
+            "path": "config.json",
+            "size": 659,
+            "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45"
+          },
+          {
+            "path": "generation_config.json",
+            "size": 242,
+            "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6"
+          },
+          {
+            "path": "merges.txt",
+            "size": 1671839,
+            "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+          },
+          {
+            "path": "model.safetensors",
+            "size": 988097824,
+            "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+          },
+          {
+            "path": "tokenizer.json",
+            "size": 7031645,
+            "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+          },
+          {
+            "path": "tokenizer_config.json",
+            "size": 7305,
+            "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+          },
+          {
+            "path": "vocab.json",
+            "size": 2776833,
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        ]
+      }
+    },
+    "wiki": {
+      "kind": "dir",
+      "format": null,
+      "fingerprint": "source",
+      "source": {
+        "type": "hf",
+        "repo_type": "dataset",
+        "repo": "rag-datasets/rag-mini-wikipedia",
+        "revision": "main",
+        "store": true,
+        "env": "WIKI_DIR",
+        "commit": "1f9f3b53fbc5995b85aab8e993504ad42c5f16f6",
+        "ref": "hf:rag-datasets/rag-mini-wikipedia@1f9f3b5",
+        "digest": "sha256:b11492bb9ccc7a48ebfcca85c6bfed015d557f2d457f2800413dba1bad5c6869",
+        "files": [
+          {
+            "path": ".gitattributes",
+            "size": 2364,
+            "sha256": "0a185b381c75f3624debb23ae6efbf8c1518be86fd2bdb29e01ff14d525115b1"
+          },
+          {
+            "path": ".gitignore",
+            "size": 4,
+            "sha256": "faaa7164096b89b57ebfcfd2c42ae4a4dbf08a9a37541ace21988b441bda9f4d"
+          },
+          {
+            "path": "README.md",
+            "size": 719,
+            "sha256": "236e5927c13cd0f8fc0d48ac5afe791777b19d787f47d6b9a0ea5f5a5eb9b971"
+          },
+          {
+            "path": "data/passages.parquet/part.0.parquet",
+            "size": 797357,
+            "sha256": "87733ad9242f56a08396e9a00e0551a1539f286ecf032d24ecff34dba4689a67"
+          },
+          {
+            "path": "data/test.parquet/part.0.parquet",
+            "size": 54366,
+            "sha256": "8480d74e65ed193879cfe4549d4e9239cfef6dce0e0e82bde1f3a1a220837641"
+          },
+          {
+            "path": "generate.py",
+            "size": 1032,
+            "sha256": "484c01d6fb1bbb0129629fdbccfdd663967a6b9a8e067d84a749502c07d935f9"
+          },
+          {
+            "path": "raw_data/S08_question_answer_pairs.txt",
+            "size": 180552,
+            "sha256": "521aa6a43007ed42468e57e82e1ca23866096cb914d8ab64a7d0915cc341a845"
+          },
+          {
+            "path": "raw_data/S09_question_answer_pairs.txt",
+            "size": 85360,
+            "sha256": "9eb16c1f3640cabccdd1ce15f6d696a5ebb74f25a8fbf58f7ea1a349eaca404f"
+          },
+          {
+            "path": "raw_data/S10_question_answer_pairs.txt",
+            "size": 166159,
+            "sha256": "d78a406286e786de492aafee905711bf6f51497332d79b181ef8c16bbf7b0048"
+          },
+          {
+            "path": "raw_data/text_data/S08_set1_a1.txt.clean",
+            "size": 16833,
+            "sha256": "7e8f6fd7bc92c2757e068598daa87ca2ef2626817c6b352a076f50d38d2cf416"
+          },
+          {
+            "path": "raw_data/text_data/S08_set1_a10.txt.clean",
+            "size": 8512,
+            "sha256": "c26982400b0955cf173f9741047b39079be57eaefc49280b92a1d7798654ad00"
+          },
+          {
+            "path": "raw_data/text_data/S08_set1_a2.txt.clean",
+            "size": 22347,
+            "sha256": "9747df6f4e9b3c21500ce7b0cd89a7deda68acf3d93fd9c8f650c03afef09f01"
+          },
+          {
+            "path": "raw_data/text_data/S08_set1_a3.txt.clean",
+            "size": 22389,
+            "sha256": "f8cf87fed8e91404359551723919acd7be49b6f9cf3a91222b197312f93d7f57"
+          },
+          {
+            "path": "raw_data/text_data/S08_set1_a4.txt.clean",
+            "size": 28456,
+            "sha256": "133d6a20eae5d6b39268247edb137de5ee8d0852a6070f65c45ff14ae3285719"
+          },
+          {
+            "path": "raw_data/text_data/S08_set1_a5.txt.clean",
+            "size": 58364,
+            "sha256": "33c40f86c518874630e96335dd758ae690c84704ef4a2e2ca562fdd831e0a87b"
+          },
+          {
+            "path": "raw_data/text_data/S08_set1_a6.txt.clean",
+            "size": 68940,
+            "sha256": "1302bffca112b4ef873db5f36cee4bc1a0b570c48a0bf55374605bd3852f2941"
+          },
+          {
+            "path": "raw_data/text_data/S08_set1_a7.txt.clean",
+            "size": 6772,
+            "sha256": "9ba5e20d0e9cfa4536b1fe84a27a8823d35fcad085c8e045475c90e3c8e30008"
+          },
+          {
+            "path": "raw_data/text_data/S08_set1_a8.txt.clean",
+            "size": 21394,
+            "sha256": "5b140649ab63521c340c2a227dfc5e85a3da78fb6782c4ddd3ce7b5bad7c8dcd"
+          },
+          {
+            "path": "raw_data/text_data/S08_set1_a9.txt.clean",
+            "size": 4639,
+            "sha256": "5323c0ab48e499b165504195435a0a6566c601dbdd0ad775eed62da6d833748e"
+          },
+          {
+            "path": "raw_data/text_data/S08_set1_topics.txt",
+            "size": 75,
+            "sha256": "ff5feac38687889d8a6047382cde60686e0d64eecceae6e2063b21d0ce498b58"
+          },
+          {
+            "path": "raw_data/text_data/S08_set2_a1.txt.clean",
+            "size": 23995,
+            "sha256": "4c340e13f7618b117d29347acea2684b919af9fa288ec41805c9109d62463a9f"
+          },
+          {
+            "path": "raw_data/text_data/S08_set2_a10.txt.clean",
+            "size": 37022,
+            "sha256": "168d191618f8a052b2f912da4b5d8a5dda6b248435192e28c2bcc05977c0e41c"
+          },
+          {
+            "path": "raw_data/text_data/S08_set2_a2.txt.clean",
+            "size": 46592,
+            "sha256": "4ef6772991a6bd6c1e8bc295563b0f6a142db71f1e17ee1ab99cc031796c8807"
+          },
+          {
+            "path": "raw_data/text_data/S08_set2_a3.txt.clean",
+            "size": 17459,
+            "sha256": "a406b7609dd8e468db845bba1e4f3824d5916462fad375ba12d5f4a27429ede4"
+          },
+          {
+            "path": "raw_data/text_data/S08_set2_a4.txt.clean",
+            "size": 66893,
+            "sha256": "0529e34013cdfa8630074e46aa62b2413c75ec4e462e58ee8ad0235542b68b1b"
+          },
+          {
+            "path": "raw_data/text_data/S08_set2_a5.txt.clean",
+            "size": 14145,
+            "sha256": "f56faf316085d02c9e5234ac540382117826454bbffb6ca3eefc707a56d71c21"
+          },
+          {
+            "path": "raw_data/text_data/S08_set2_a6.txt.clean",
+            "size": 57721,
+            "sha256": "dabb0ebb8f37acd1ae46ab26022baa6842f37e324aa85c679b0da7b5748f8dd0"
+          },
+          {
+            "path": "raw_data/text_data/S08_set2_a7.txt.clean",
+            "size": 62322,
+            "sha256": "c99d5fcdd30d1bf82f5ccb4ea8b41ad6eaf28a3e392530d0d8e56257f51f67df"
+          },
+          {
+            "path": "raw_data/text_data/S08_set2_a8.txt.clean",
+            "size": 38990,
+            "sha256": "5abbe6595528131fb2c43277a5d30815cd571d3564b65ee19bd869d7f9de1b73"
+          },
+          {
+            "path": "raw_data/text_data/S08_set2_a9.txt.clean",
+            "size": 20873,
+            "sha256": "2bb26b41f5ea06ca4e60fb8fa84dd18a73170d170c84374e61605290265249c8"
+          },
+          {
+            "path": "raw_data/text_data/S08_set2_topics.txt",
+            "size": 83,
+            "sha256": "5a2ecb2aa879dd70b3a989f00fa82b2294dac95dfaa305e614be8feea0bf0635"
+          },
+          {
+            "path": "raw_data/text_data/S08_set3_a1.txt.clean",
+            "size": 42088,
+            "sha256": "10929d6616aed65a72c8b1ad4143847a805dc768dc685e2702e985b53e0f88a2"
+          },
+          {
+            "path": "raw_data/text_data/S08_set3_a10.txt.clean",
+            "size": 56824,
+            "sha256": "b06a29301fd8cf423aca3ee2f0cb5580a54b3a176964de2d21bd318bf326eb74"
+          },
+          {
+            "path": "raw_data/text_data/S08_set3_a2.txt.clean",
+            "size": 13979,
+            "sha256": "952d2bff51a4a05ecd2a7b473099ae7906d6ec37aed1042f90729274c709a194"
+          },
+          {
+            "path": "raw_data/text_data/S08_set3_a3.txt.clean",
+            "size": 15271,
+            "sha256": "6676690c4189055a0dcfb1da70bdb6fdc594ba550e38e90d3aac9cfb3876bf52"
+          },
+          {
+            "path": "raw_data/text_data/S08_set3_a4.txt.clean",
+            "size": 61174,
+            "sha256": "57fcd6b91ab65befd3c795c19f1dc96e9e3dcf65f4a86a7c8f516db7461e1669"
+          },
+          {
+            "path": "raw_data/text_data/S08_set3_a5.txt.clean",
+            "size": 54232,
+            "sha256": "06e250367da5e7e13ae3e30cd59ffc94492e6f532ab2949f52ba1d3e15074a03"
+          },
+          {
+            "path": "raw_data/text_data/S08_set3_a6.txt.clean",
+            "size": 21539,
+            "sha256": "6c9f76c6c129a3ae3eeb1ba097f4b9c4e86a8796920c343d650547bb5e5f9d0f"
+          },
+          {
+            "path": "raw_data/text_data/S08_set3_a7.txt.clean",
+            "size": 76321,
+            "sha256": "4f7c18d59386eea37022f4c6b691f4241c97e483f54feae9793717890b4f0e67"
+          },
+          {
+            "path": "raw_data/text_data/S08_set3_a8.txt.clean",
+            "size": 49528,
+            "sha256": "049d12a619bec69b10707c8b02b9d925aa7f7205ae0963d2f78ad9f5bca4e869"
+          },
+          {
+            "path": "raw_data/text_data/S08_set3_a9.txt.clean",
+            "size": 38122,
+            "sha256": "a820f4e16c7582d44fd9b7ced3a8e8b5e6afc815d5b7566fe0052d94306c1c45"
+          },
+          {
+            "path": "raw_data/text_data/S08_set3_topics.txt",
+            "size": 153,
+            "sha256": "4094498dcf30c9e2d9f61dcb7a7b7acffb5327008a98437bba41af55f96be9f6"
+          },
+          {
+            "path": "raw_data/text_data/S08_set4_a1.txt.clean",
+            "size": 34034,
+            "sha256": "c5f1a9dc208750784c136c5269cafbbcc283844628ca42218029b9391cd01151"
+          },
+          {
+            "path": "raw_data/text_data/S08_set4_a10.txt.clean",
+            "size": 6191,
+            "sha256": "891ae62c3003662da6395757458e8e9db15d241a01cc73d1ab04c60597aab7db"
+          },
+          {
+            "path": "raw_data/text_data/S08_set4_a2.txt.clean",
+            "size": 15476,
+            "sha256": "231f3f9cdee30e2514af2947d89f78e3014b9bd24494a8c22263a8556f184a60"
+          },
+          {
+            "path": "raw_data/text_data/S08_set4_a3.txt.clean",
+            "size": 55829,
+            "sha256": "d698b90c3d9ebaddcd1e254394519e34c750fb475c80af4946f4b4dbed4ad3b6"
+          },
+          {
+            "path": "raw_data/text_data/S08_set4_a4.txt.clean",
+            "size": 32104,
+            "sha256": "41e948960048fb9f19251f6dd71d5fc2772de2c8e7213e6db2ce243022afba99"
+          },
+          {
+            "path": "raw_data/text_data/S08_set4_a5.txt.clean",
+            "size": 1903,
+            "sha256": "48c2365abf6b075d897c101cb517506edbbe66b46836cba7979097af361208d5"
+          },
+          {
+            "path": "raw_data/text_data/S08_set4_a6.txt.clean",
+            "size": 6342,
+            "sha256": "d1d485c1f5bf5f8ba92f8cb1f5335f130158c9bf7a05f1235126e6dec4255815"
+          },
+          {
+            "path": "raw_data/text_data/S08_set4_a7.txt.clean",
+            "size": 19091,
+            "sha256": "28e2b0cda75cd00dc0db11c0dc8643bdea683faa4252da2f8a249dd9a3bd9723"
+          },
+          {
+            "path": "raw_data/text_data/S08_set4_a8.txt.clean",
+            "size": 8396,
+            "sha256": "82071ac4b3566ce71902ec00d1c626df1576260eec5e52667af8b0e9ac0834e3"
+          },
+          {
+            "path": "raw_data/text_data/S08_set4_a9.txt.clean",
+            "size": 2762,
+            "sha256": "695d2bd9b42200d82a825e2f4407971d233b7d39aa1fe3cad6cc693a30afc9ee"
+          },
+          {
+            "path": "raw_data/text_data/S08_set4_topics.txt",
+            "size": 159,
+            "sha256": "11ab65b6b7e9ca06acc5617957f2b80ce76f428d7f982be224bb51f64cce736d"
+          },
+          {
+            "path": "raw_data/text_data/S09_set1_a1.txt.clean",
+            "size": 11414,
+            "sha256": "5a340f4fd4f8267b3d3bb3397ff5fff2c609e98e237a6a755daaed5a10884cf2"
+          },
+          {
+            "path": "raw_data/text_data/S09_set1_a10.txt.clean",
+            "size": 13425,
+            "sha256": "fa9614dda66b4e5cf858c11d3cce3160615b427659e837703fa5af4b00d6a3ef"
+          },
+          {
+            "path": "raw_data/text_data/S09_set1_a2.txt.clean",
+            "size": 73956,
+            "sha256": "2167475fba9e57e8a916e0ba26439c23e3f6ce37b10b5b1c51b63dab18e5e6fd"
+          },
+          {
+            "path": "raw_data/text_data/S09_set1_a3.txt.clean",
+            "size": 52348,
+            "sha256": "d1db7b257684257d8d5af13cc5706b46baa665351a13e4ee84b1430e40a50d62"
+          },
+          {
+            "path": "raw_data/text_data/S09_set1_a4.txt.clean",
+            "size": 20287,
+            "sha256": "0d6e1f6f85a9c07de673093314b537ecb624ec17c742ef49c3132c2282ef6366"
+          },
+          {
+            "path": "raw_data/text_data/S09_set1_a5.txt.clean",
+            "size": 18578,
+            "sha256": "64de2cf98d033fa73523a1bd8139d3f7448fa3dc2ed86fb1498f52bc775d8f85"
+          },
+          {
+            "path": "raw_data/text_data/S09_set1_a6.txt.clean",
+            "size": 6467,
+            "sha256": "73d942ff16d979dd4c62021db97fd2c0f7a257ff711de4cf221b9d50bfc5e5a2"
+          },
+          {
+            "path": "raw_data/text_data/S09_set1_a7.txt.clean",
+            "size": 7023,
+            "sha256": "df8edf143a6f157b443e10267941945f7a7756a86cb99cba37f5d82db6c9c1f2"
+          },
+          {
+            "path": "raw_data/text_data/S09_set1_a8.txt.clean",
+            "size": 23611,
+            "sha256": "72a96a703b9c6b2c1cbd923d3884935974a77872a5dbbde02f93f96f2a35c337"
+          },
+          {
+            "path": "raw_data/text_data/S09_set1_a9.txt.clean",
+            "size": 20287,
+            "sha256": "0d6e1f6f85a9c07de673093314b537ecb624ec17c742ef49c3132c2282ef6366"
+          },
+          {
+            "path": "raw_data/text_data/S09_set1_topics.txt",
+            "size": 59,
+            "sha256": "d1c9d764580ce409dca44d8f836bac66a4d61d2cdd1e563d7937f3022831bb89"
+          },
+          {
+            "path": "raw_data/text_data/S09_set2_a1.txt.clean",
+            "size": 34138,
+            "sha256": "dc7bf3395041b434df4a53f54e9b15d1a8e63f2a5eb381c244ca102b0014288d"
+          },
+          {
+            "path": "raw_data/text_data/S09_set2_a10.txt.clean",
+            "size": 12225,
+            "sha256": "534b4445949594a35a8a18e284f67de7ce7fdefde2c6666fa45db06d5c223dae"
+          },
+          {
+            "path": "raw_data/text_data/S09_set2_a2.txt.clean",
+            "size": 45643,
+            "sha256": "841ac79aa1e8e499fbf84add153233c654b5f1e7029fcda8c394222e0cc6a0c5"
+          },
+          {
+            "path": "raw_data/text_data/S09_set2_a3.txt.clean",
+            "size": 19120,
+            "sha256": "db084c0d0fb9b9a354322568085200eadde232cc2284358c493e6ee212264ce4"
+          },
+          {
+            "path": "raw_data/text_data/S09_set2_a4.txt.clean",
+            "size": 8780,
+            "sha256": "e8467c1d6e2e1868b605664a394cf1babee8403369c646a4918f5d0abd13368a"
+          },
+          {
+            "path": "raw_data/text_data/S09_set2_a5.txt.clean",
+            "size": 18937,
+            "sha256": "05a32c9879efe390fc4f9bd9a6b4f054560b02ac7a30be6c3425412d589828c1"
+          },
+          {
+            "path": "raw_data/text_data/S09_set2_a6.txt.clean",
+            "size": 8197,
+            "sha256": "2228794f962e1bfdd23ff6f042b7fc2a0ae95e0cd41b9b43303f6d6db2b82112"
+          },
+          {
+            "path": "raw_data/text_data/S09_set2_a7.txt.clean",
+            "size": 50571,
+            "sha256": "cccc4558ea923559dac344312589f8133e5ccf92a4c568ca8cb9a7710417cc39"
+          },
+          {
+            "path": "raw_data/text_data/S09_set2_a8.txt.clean",
+            "size": 5587,
+            "sha256": "62d64539fb3ff7f831f68b03e83d898c485ff9bc05be74c595ececa7a85104de"
+          },
+          {
+            "path": "raw_data/text_data/S09_set2_a9.txt.clean",
+            "size": 39561,
+            "sha256": "fc04d891ffb3fa1e263bde71924171b822e1a2b03079ecdd4fc2bca38998c87e"
+          },
+          {
+            "path": "raw_data/text_data/S09_set2_topics.txt",
+            "size": 67,
+            "sha256": "25e72064afeaf91afb90f78edd8f148502fa7f7f2b209c3b818cbd85b13884f3"
+          },
+          {
+            "path": "raw_data/text_data/S09_set3_a1.txt.clean",
+            "size": 54193,
+            "sha256": "76b48c6283fe4e20f92edffd625ae8a376b656071306f635202854b02a11e0d4"
+          },
+          {
+            "path": "raw_data/text_data/S09_set3_a10.txt.clean",
+            "size": 24481,
+            "sha256": "d0dc7ff542242a5459b740791fb03cad1aaa1b83de42bd9ffd0d4414bb5c94a3"
+          },
+          {
+            "path": "raw_data/text_data/S09_set3_a2.txt.clean",
+            "size": 3753,
+            "sha256": "bd0f7a8447df98353a6590b36d6abb209dbf68aaa7ee87b1393db02583f2a6ea"
+          },
+          {
+            "path": "raw_data/text_data/S09_set3_a3.txt.clean",
+            "size": 29562,
+            "sha256": "b6701c77c5529a679d1ae353aad0ade2b0a30fae1f48eb12af4f5034ed0086ae"
+          },
+          {
+            "path": "raw_data/text_data/S09_set3_a4.txt.clean",
+            "size": 41340,
+            "sha256": "e40e127426dab5393e500f1a651ace28d49900d7dd9fe01d43825637d16f5e3d"
+          },
+          {
+            "path": "raw_data/text_data/S09_set3_a5.txt.clean",
+            "size": 31254,
+            "sha256": "3007857efa841ccc43a478af075e0d599c367a942f89daaae9b485ee42b8b0a1"
+          },
+          {
+            "path": "raw_data/text_data/S09_set3_a6.txt.clean",
+            "size": 6080,
+            "sha256": "62af2cc7675e59b3c8c16de89fd6be8648367ad82e5e95374ccf9aa01b348d7e"
+          },
+          {
+            "path": "raw_data/text_data/S09_set3_a7.txt.clean",
+            "size": 50173,
+            "sha256": "91d1619bd05a4e0406c478f421103e2f6b097a9fc9a45f342cbe63ab2da6dfb8"
+          },
+          {
+            "path": "raw_data/text_data/S09_set3_a8.txt.clean",
+            "size": 59643,
+            "sha256": "2864363c861779fd55f3a753c8178a6c26a0ee92a480a7d78c9d461398947182"
+          },
+          {
+            "path": "raw_data/text_data/S09_set3_a9.txt.clean",
+            "size": 20298,
+            "sha256": "b2c68f2a4bced41f73b33753166372619cf2717c23934aa32c05ae8c3bd072a0"
+          },
+          {
+            "path": "raw_data/text_data/S09_set3_topics.txt",
+            "size": 78,
+            "sha256": "7bdfee9cb4d8ff9d8832361d57bb22ea2accf90b48d4a16171fc514a501b8d5f"
+          },
+          {
+            "path": "raw_data/text_data/S09_set4_a1.txt.clean",
+            "size": 34034,
+            "sha256": "c5f1a9dc208750784c136c5269cafbbcc283844628ca42218029b9391cd01151"
+          },
+          {
+            "path": "raw_data/text_data/S09_set4_a10.txt.clean",
+            "size": 6191,
+            "sha256": "891ae62c3003662da6395757458e8e9db15d241a01cc73d1ab04c60597aab7db"
+          },
+          {
+            "path": "raw_data/text_data/S09_set4_a2.txt.clean",
+            "size": 15476,
+            "sha256": "231f3f9cdee30e2514af2947d89f78e3014b9bd24494a8c22263a8556f184a60"
+          },
+          {
+            "path": "raw_data/text_data/S09_set4_a3.txt.clean",
+            "size": 55829,
+            "sha256": "d698b90c3d9ebaddcd1e254394519e34c750fb475c80af4946f4b4dbed4ad3b6"
+          },
+          {
+            "path": "raw_data/text_data/S09_set4_a4.txt.clean",
+            "size": 32104,
+            "sha256": "41e948960048fb9f19251f6dd71d5fc2772de2c8e7213e6db2ce243022afba99"
+          },
+          {
+            "path": "raw_data/text_data/S09_set4_a5.txt.clean",
+            "size": 1903,
+            "sha256": "48c2365abf6b075d897c101cb517506edbbe66b46836cba7979097af361208d5"
+          },
+          {
+            "path": "raw_data/text_data/S09_set4_a6.txt.clean",
+            "size": 6342,
+            "sha256": "d1d485c1f5bf5f8ba92f8cb1f5335f130158c9bf7a05f1235126e6dec4255815"
+          },
+          {
+            "path": "raw_data/text_data/S09_set4_a7.txt.clean",
+            "size": 19091,
+            "sha256": "28e2b0cda75cd00dc0db11c0dc8643bdea683faa4252da2f8a249dd9a3bd9723"
+          },
+          {
+            "path": "raw_data/text_data/S09_set4_a8.txt.clean",
+            "size": 8396,
+            "sha256": "82071ac4b3566ce71902ec00d1c626df1576260eec5e52667af8b0e9ac0834e3"
+          },
+          {
+            "path": "raw_data/text_data/S09_set4_a9.txt.clean",
+            "size": 2762,
+            "sha256": "695d2bd9b42200d82a825e2f4407971d233b7d39aa1fe3cad6cc693a30afc9ee"
+          },
+          {
+            "path": "raw_data/text_data/S09_set4_topics.txt",
+            "size": 159,
+            "sha256": "11ab65b6b7e9ca06acc5617957f2b80ce76f428d7f982be224bb51f64cce736d"
+          },
+          {
+            "path": "raw_data/text_data/S09_set5_a1.txt.clean",
+            "size": 40942,
+            "sha256": "ac669d55b21827bf32a013281760b3cbfa0c505b06034d3d1b7f9be72cf170e7"
+          },
+          {
+            "path": "raw_data/text_data/S09_set5_a10.txt.clean",
+            "size": 34047,
+            "sha256": "e65720ae59ee51a7477d0aecf25c60b108f126d87e55d23d9f123c8cf3eedf3d"
+          },
+          {
+            "path": "raw_data/text_data/S09_set5_a2.txt.clean",
+            "size": 51267,
+            "sha256": "9f166bd379729ea6b1fcdbf3b206169483e5a311ee405671138d0ef7ea1da9ff"
+          },
+          {
+            "path": "raw_data/text_data/S09_set5_a3.txt.clean",
+            "size": 33192,
+            "sha256": "7ff82256c4a7dfcae8b299fb6b2f042a9d55adb4f6ea154b67448c2bcced945d"
+          },
+          {
+            "path": "raw_data/text_data/S09_set5_a4.txt.clean",
+            "size": 30258,
+            "sha256": "ac0c7861353c9d65061c5747e720cb5cb317156b14995dde16c773620146efe6"
+          },
+          {
+            "path": "raw_data/text_data/S09_set5_a5.txt.clean",
+            "size": 28523,
+            "sha256": "dba0e1c534c022e582d710dc196f121d5675a2a5b8ad8c5094b6fea3f2072b03"
+          },
+          {
+            "path": "raw_data/text_data/S09_set5_a6.txt.clean",
+            "size": 39516,
+            "sha256": "b4397bcd2ca1bd4ce0a23ccc6bb49c5f54954bf162938a15df8f3f6de00a8495"
+          },
+          {
+            "path": "raw_data/text_data/S09_set5_a7.txt.clean",
+            "size": 45566,
+            "sha256": "fee0515389aecb251ef650d94b214c7f6bb86a9d05cc2f1fcd0f1de0bd717f3e"
+          },
+          {
+            "path": "raw_data/text_data/S09_set5_a8.txt.clean",
+            "size": 34621,
+            "sha256": "48df5b6f671aceca3735ee798c01102473dd32006539190243fff1c1ed712495"
+          },
+          {
+            "path": "raw_data/text_data/S09_set5_a9.txt.clean",
+            "size": 32741,
+            "sha256": "e4a389d1515562ed9ba9428ef2fdd2e654f5926a01b7d6b56c889fbb489a6ce0"
+          },
+          {
+            "path": "raw_data/text_data/S09_set5_topics.txt",
+            "size": 171,
+            "sha256": "2644996ef964107511a9565e5c9e40a456d1953a3c226c4b99658a6a5c5ea191"
+          },
+          {
+            "path": "raw_data/text_data/S10_set1_a1.txt.clean",
+            "size": 47068,
+            "sha256": "7eaa72f2c5ea6eb5ae0e52e6e3fadace771c3e05f27b39a279748bf70d15ed5c"
+          },
+          {
+            "path": "raw_data/text_data/S10_set1_a10.txt.clean",
+            "size": 24606,
+            "sha256": "521f5d7ef5fe15c045306bec928cee0961e7ab99a84dae4dc4a17ac373394ad2"
+          },
+          {
+            "path": "raw_data/text_data/S10_set1_a2.txt.clean",
+            "size": 34178,
+            "sha256": "b050ec81ac0248e7c997b10297e39cc18c12b7c3ab1a3e00f0ddec00a27db8cf"
+          },
+          {
+            "path": "raw_data/text_data/S10_set1_a3.txt.clean",
+            "size": 15409,
+            "sha256": "64ab9824a6eb3649dfd4dcd6458dd3c04e2ebf4e7bef079212247436859e7177"
+          },
+          {
+            "path": "raw_data/text_data/S10_set1_a4.txt.clean",
+            "size": 28680,
+            "sha256": "0b52818dc3df37ea35d4abb7984d834a1953c5f9856274a03d5bc603495589c4"
+          },
+          {
+            "path": "raw_data/text_data/S10_set1_a5.txt.clean",
+            "size": 14383,
+            "sha256": "3ad180cd9a34d16fce9f861ec29bedce65326985a693ee7a6cf78e8f5b957c9c"
+          },
+          {
+            "path": "raw_data/text_data/S10_set1_a6.txt.clean",
+            "size": 36803,
+            "sha256": "175ed41e6c0bd96e8719b3635221b2e73edc88c0eccddb50736458c233909cc2"
+          },
+          {
+            "path": "raw_data/text_data/S10_set1_a7.txt.clean",
+            "size": 11376,
+            "sha256": "cd4318c8f49a6e2271f5e7a7faeb21dd28cf7ec3d996b439e9e7a996b6bb7047"
+          },
+          {
+            "path": "raw_data/text_data/S10_set1_a8.txt.clean",
+            "size": 7137,
+            "sha256": "bf36e8cbaead12d3295b3f667436da70d14838d99a6172d305acecf40e655ff7"
+          },
+          {
+            "path": "raw_data/text_data/S10_set1_a9.txt.clean",
+            "size": 15278,
+            "sha256": "ec82b5ec7a91ab0ff9a22c4ebb3b622c0b74213e088b2fd334b552d211646236"
+          },
+          {
+            "path": "raw_data/text_data/S10_set1_topics.txt",
+            "size": 75,
+            "sha256": "725764b166bd764c0f4449feb805f508e4bb1488dda89b9cd746cf7428892cb8"
+          },
+          {
+            "path": "raw_data/text_data/S10_set2_a1.txt.clean",
+            "size": 34138,
+            "sha256": "dc7bf3395041b434df4a53f54e9b15d1a8e63f2a5eb381c244ca102b0014288d"
+          },
+          {
+            "path": "raw_data/text_data/S10_set2_a10.txt.clean",
+            "size": 12225,
+            "sha256": "534b4445949594a35a8a18e284f67de7ce7fdefde2c6666fa45db06d5c223dae"
+          },
+          {
+            "path": "raw_data/text_data/S10_set2_a2.txt.clean",
+            "size": 45643,
+            "sha256": "841ac79aa1e8e499fbf84add153233c654b5f1e7029fcda8c394222e0cc6a0c5"
+          },
+          {
+            "path": "raw_data/text_data/S10_set2_a3.txt.clean",
+            "size": 19120,
+            "sha256": "db084c0d0fb9b9a354322568085200eadde232cc2284358c493e6ee212264ce4"
+          },
+          {
+            "path": "raw_data/text_data/S10_set2_a4.txt.clean",
+            "size": 8780,
+            "sha256": "e8467c1d6e2e1868b605664a394cf1babee8403369c646a4918f5d0abd13368a"
+          },
+          {
+            "path": "raw_data/text_data/S10_set2_a5.txt.clean",
+            "size": 18937,
+            "sha256": "05a32c9879efe390fc4f9bd9a6b4f054560b02ac7a30be6c3425412d589828c1"
+          },
+          {
+            "path": "raw_data/text_data/S10_set2_a6.txt.clean",
+            "size": 8197,
+            "sha256": "2228794f962e1bfdd23ff6f042b7fc2a0ae95e0cd41b9b43303f6d6db2b82112"
+          },
+          {
+            "path": "raw_data/text_data/S10_set2_a7.txt.clean",
+            "size": 50571,
+            "sha256": "cccc4558ea923559dac344312589f8133e5ccf92a4c568ca8cb9a7710417cc39"
+          },
+          {
+            "path": "raw_data/text_data/S10_set2_a8.txt.clean",
+            "size": 5587,
+            "sha256": "62d64539fb3ff7f831f68b03e83d898c485ff9bc05be74c595ececa7a85104de"
+          },
+          {
+            "path": "raw_data/text_data/S10_set2_a9.txt.clean",
+            "size": 39561,
+            "sha256": "fc04d891ffb3fa1e263bde71924171b822e1a2b03079ecdd4fc2bca38998c87e"
+          },
+          {
+            "path": "raw_data/text_data/S10_set2_topics.txt",
+            "size": 67,
+            "sha256": "25e72064afeaf91afb90f78edd8f148502fa7f7f2b209c3b818cbd85b13884f3"
+          },
+          {
+            "path": "raw_data/text_data/S10_set3_a1.txt.clean",
+            "size": 54538,
+            "sha256": "2ccebf26a16647a9ffbd119e7fa2d48ebe9a51d37492354975f617f74f4602d7"
+          },
+          {
+            "path": "raw_data/text_data/S10_set3_a10.txt.clean",
+            "size": 55632,
+            "sha256": "634505c31128ef07c0a9c92cbe0c2a0ebe014a47583d395b48443164b079e248"
+          },
+          {
+            "path": "raw_data/text_data/S10_set3_a2.txt.clean",
+            "size": 60371,
+            "sha256": "529d9a802884dce9997cc89cf16e243976b875374c29953ad50ea16daebf9ff6"
+          },
+          {
+            "path": "raw_data/text_data/S10_set3_a3.txt.clean",
+            "size": 41572,
+            "sha256": "e68a60a0ed9bfc093a6ad27b0e7abae73bdd5b99e3cd24c4eb0afcf60b67be7f"
+          },
+          {
+            "path": "raw_data/text_data/S10_set3_a4.txt.clean",
+            "size": 28540,
+            "sha256": "16077183922b6c7c606a8b8681c7ea7418490eff3e15c3b5ccafe1c997e74b62"
+          },
+          {
+            "path": "raw_data/text_data/S10_set3_a5.txt.clean",
+            "size": 31256,
+            "sha256": "ca2718fdd885afeec8f7fbf6f43ed2891d80c824233bbc2080f9836471f81114"
+          },
+          {
+            "path": "raw_data/text_data/S10_set3_a6.txt.clean",
+            "size": 33158,
+            "sha256": "2abbb41c0cea376bba58a529d6f1e375cc2f4b210cbc486c8e1516fa20cd1f0b"
+          },
+          {
+            "path": "raw_data/text_data/S10_set3_a7.txt.clean",
+            "size": 44844,
+            "sha256": "83ead50297af81833b96722719d481a3189433e8d0aad9b5f06c69514c52386c"
+          },
+          {
+            "path": "raw_data/text_data/S10_set3_a8.txt.clean",
+            "size": 52550,
+            "sha256": "7838dbe6f128733004f34c2248fb61487278925cd32aa6c0ac02a1fa4571a4b8"
+          },
+          {
+            "path": "raw_data/text_data/S10_set3_a9.txt.clean",
+            "size": 38587,
+            "sha256": "77cc57c2ccd5e15c6fbb73fd92d43cc75fa45a771d918afd7cc2493b9dfd167e"
+          },
+          {
+            "path": "raw_data/text_data/S10_set3_topics.txt",
+            "size": 101,
+            "sha256": "0e626511336fc7d2d3c12e079871302c5b19d73fbf9f83822b56d6f3dee59e7f"
+          },
+          {
+            "path": "raw_data/text_data/S10_set4_a1.txt.clean",
+            "size": 53175,
+            "sha256": "a6d9aa388791c2fe24ec8580c255cb06d7bc66d58dd361c5a933881377541f4a"
+          },
+          {
+            "path": "raw_data/text_data/S10_set4_a10.txt.clean",
+            "size": 6280,
+            "sha256": "3e7ef78d60bea24d9ee326f0967b3210d9bca17e20e1babb9b7029b51bff5f6b"
+          },
+          {
+            "path": "raw_data/text_data/S10_set4_a2.txt.clean",
+            "size": 14564,
+            "sha256": "4d22fe3f6c8c011c27ebb41b02ece8c7a9335e2665e88fd53d866882f5ac45c4"
+          },
+          {
+            "path": "raw_data/text_data/S10_set4_a3.txt.clean",
+            "size": 64067,
+            "sha256": "74e11acef83ced4e4dfdf07dd03bcccd762b8eedc3eaf218b6e4a80a8eb446a6"
+          },
+          {
+            "path": "raw_data/text_data/S10_set4_a4.txt.clean",
+            "size": 34769,
+            "sha256": "0dce5cfdc96adb20f63ac1945ae037717a34b0208ae247b1042df033b1754694"
+          },
+          {
+            "path": "raw_data/text_data/S10_set4_a5.txt.clean",
+            "size": 5901,
+            "sha256": "2b27ee50f5bfed802d5b51bc957c1e56753ebaf5688acdbd81d282225fe50bba"
+          },
+          {
+            "path": "raw_data/text_data/S10_set4_a6.txt.clean",
+            "size": 6310,
+            "sha256": "36fe86f7ea7a770f7cc89fde5e5e23183f4446d33053051c40a73874416eae6f"
+          },
+          {
+            "path": "raw_data/text_data/S10_set4_a7.txt.clean",
+            "size": 27800,
+            "sha256": "0555fcd4e0611a07bde923476e8b2ff0d21bbca717ff5d2881143cb1f189a318"
+          },
+          {
+            "path": "raw_data/text_data/S10_set4_a8.txt.clean",
+            "size": 7452,
+            "sha256": "05af023f40c84c9842a6937bbf55878b098237c3b163bbe58085dad76fe43489"
+          },
+          {
+            "path": "raw_data/text_data/S10_set4_a9.txt.clean",
+            "size": 3551,
+            "sha256": "1dcca28b9fdfc24b62b6366a076eccf4a003dec98221f12795c1d041db858de8"
+          },
+          {
+            "path": "raw_data/text_data/S10_set4_topics.txt",
+            "size": 159,
+            "sha256": "31fb7647cc53a80241924337c3a71dae509ff4e7d4f6fb46727094e2b0c2528c"
+          },
+          {
+            "path": "raw_data/text_data/S10_set5_a1.txt.clean",
+            "size": 36911,
+            "sha256": "4731d35a2eea80d7104f6ce5972e371c6834204c65c4238f92f54a79d98118f0"
+          },
+          {
+            "path": "raw_data/text_data/S10_set5_a10.txt.clean",
+            "size": 34433,
+            "sha256": "5eaa52c5c1506df36fd66f879f78e54f3188ad0b11829caffa9da14e7815d713"
+          },
+          {
+            "path": "raw_data/text_data/S10_set5_a2.txt.clean",
+            "size": 18189,
+            "sha256": "6ee48ccb1f94d66713468ad77e17eaf2ce1c9a36d74b2c5104b98adbda3b20fa"
+          },
+          {
+            "path": "raw_data/text_data/S10_set5_a3.txt.clean",
+            "size": 32822,
+            "sha256": "3418a11776c1360edb763cce433159ad1b10a5e72866bbf7edc52b2000aea2f5"
+          },
+          {
+            "path": "raw_data/text_data/S10_set5_a4.txt.clean",
+            "size": 31750,
+            "sha256": "c23bcf3e9d90e9d632859b4e4c8bd33c52a71c03fa9fe1fc420938b80db38cdb"
+          },
+          {
+            "path": "raw_data/text_data/S10_set5_a5.txt.clean",
+            "size": 46454,
+            "sha256": "1ed62511111ef8419314b777bb4337ebec011bb7d6f15be2b9405cbb449b0812"
+          },
+          {
+            "path": "raw_data/text_data/S10_set5_a6.txt.clean",
+            "size": 26515,
+            "sha256": "fb1ecc34dcab0a8c8342c15edaee64fa840837d547eeb84f9f6c89d4b07097df"
+          },
+          {
+            "path": "raw_data/text_data/S10_set5_a7.txt.clean",
+            "size": 43033,
+            "sha256": "1cba52cafd87a9dd3939b68de7f30079269f7f8ca556aa4dde1fa6b4aadfba9f"
+          },
+          {
+            "path": "raw_data/text_data/S10_set5_a8.txt.clean",
+            "size": 32457,
+            "sha256": "cbc4ec88f9f2c36db6f1c87397fb1d98b0e610c1e40db3179909dd1cd8a48acf"
+          },
+          {
+            "path": "raw_data/text_data/S10_set5_a9.txt.clean",
+            "size": 42816,
+            "sha256": "bb5f0c374c98c646862af4ade12b647fbad16082276240fa59876c6d618ba749"
+          },
+          {
+            "path": "raw_data/text_data/S10_set5_topics.txt",
+            "size": 172,
+            "sha256": "de12c93d1314d5168c6f17ee912b16bcf8121c73165f281ea02462ae87f3e155"
+          },
+          {
+            "path": "raw_data/text_data/S10_set6_a1.txt.clean",
+            "size": 30062,
+            "sha256": "b2f0afc7d3b8586dd4fb10809859c4baefc185c53e5f22ebfc753e00da8f6ba3"
+          },
+          {
+            "path": "raw_data/text_data/S10_set6_a10.txt.clean",
+            "size": 16609,
+            "sha256": "3180fe5fab14cf1224fa9b8c40fdac2c0f25d51e13a855c727bf645ac023f577"
+          },
+          {
+            "path": "raw_data/text_data/S10_set6_a2.txt.clean",
+            "size": 28806,
+            "sha256": "fa18ec5d07f13c3d5844b1ac5697b7222bce5732057dd30dabf89a9ca63d3e46"
+          },
+          {
+            "path": "raw_data/text_data/S10_set6_a3.txt.clean",
+            "size": 48439,
+            "sha256": "e16fe97163543a60abed91b18b17e85d58023da2181d05e2648dc6918d7ef434"
+          },
+          {
+            "path": "raw_data/text_data/S10_set6_a4.txt.clean",
+            "size": 15313,
+            "sha256": "cea8664aa3ff9d51e656e4553dc8a331c1f67653b1295a96beba9dcb8d27868b"
+          },
+          {
+            "path": "raw_data/text_data/S10_set6_a5.txt.clean",
+            "size": 14670,
+            "sha256": "9f5e83e6f6e25e2a6a6420d4c9f82199a264c382f01bdee1eb2bea6d44bb2967"
+          },
+          {
+            "path": "raw_data/text_data/S10_set6_a6.txt.clean",
+            "size": 24619,
+            "sha256": "06f2784fb1e931014898f6fcd8d404777d255460c02e76f73e7b763074d13820"
+          },
+          {
+            "path": "raw_data/text_data/S10_set6_a7.txt.clean",
+            "size": 55974,
+            "sha256": "7035d88559295bc76a2f56162cb2b58c9d41ae01f74b1d70b7a7176c4a568969"
+          },
+          {
+            "path": "raw_data/text_data/S10_set6_a8.txt.clean",
+            "size": 36972,
+            "sha256": "e4817431e62d35269fcf918210d028c56f4506cbef2190bc5e7f95b508bb174e"
+          },
+          {
+            "path": "raw_data/text_data/S10_set6_a9.txt.clean",
+            "size": 18125,
+            "sha256": "afea15f353c67182e2ed11ee6dee48dfca437b554ea7de75038b7a6f68696af4"
+          },
+          {
+            "path": "raw_data/text_data/S10_set6_topics.txt",
+            "size": 152,
+            "sha256": "47319df6a865fdf20a772e287b6ffb170b56daea7e23846618f58e4f15043542"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set1_a1.txt.clean",
+            "size": 16833,
+            "sha256": "7e8f6fd7bc92c2757e068598daa87ca2ef2626817c6b352a076f50d38d2cf416"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set1_a10.txt.clean",
+            "size": 8512,
+            "sha256": "c26982400b0955cf173f9741047b39079be57eaefc49280b92a1d7798654ad00"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set1_a2.txt.clean",
+            "size": 22347,
+            "sha256": "9747df6f4e9b3c21500ce7b0cd89a7deda68acf3d93fd9c8f650c03afef09f01"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set1_a3.txt.clean",
+            "size": 22389,
+            "sha256": "f8cf87fed8e91404359551723919acd7be49b6f9cf3a91222b197312f93d7f57"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set1_a4.txt.clean",
+            "size": 28456,
+            "sha256": "133d6a20eae5d6b39268247edb137de5ee8d0852a6070f65c45ff14ae3285719"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set1_a5.txt.clean",
+            "size": 58364,
+            "sha256": "33c40f86c518874630e96335dd758ae690c84704ef4a2e2ca562fdd831e0a87b"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set1_a6.txt.clean",
+            "size": 68940,
+            "sha256": "1302bffca112b4ef873db5f36cee4bc1a0b570c48a0bf55374605bd3852f2941"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set1_a7.txt.clean",
+            "size": 6772,
+            "sha256": "9ba5e20d0e9cfa4536b1fe84a27a8823d35fcad085c8e045475c90e3c8e30008"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set1_a8.txt.clean",
+            "size": 21394,
+            "sha256": "5b140649ab63521c340c2a227dfc5e85a3da78fb6782c4ddd3ce7b5bad7c8dcd"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set1_a9.txt.clean",
+            "size": 4639,
+            "sha256": "5323c0ab48e499b165504195435a0a6566c601dbdd0ad775eed62da6d833748e"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set1_topics.txt",
+            "size": 75,
+            "sha256": "ff5feac38687889d8a6047382cde60686e0d64eecceae6e2063b21d0ce498b58"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set2_a1.txt.clean",
+            "size": 23995,
+            "sha256": "4c340e13f7618b117d29347acea2684b919af9fa288ec41805c9109d62463a9f"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set2_a10.txt.clean",
+            "size": 37022,
+            "sha256": "168d191618f8a052b2f912da4b5d8a5dda6b248435192e28c2bcc05977c0e41c"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set2_a2.txt.clean",
+            "size": 46592,
+            "sha256": "4ef6772991a6bd6c1e8bc295563b0f6a142db71f1e17ee1ab99cc031796c8807"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set2_a3.txt.clean",
+            "size": 17459,
+            "sha256": "a406b7609dd8e468db845bba1e4f3824d5916462fad375ba12d5f4a27429ede4"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set2_a4.txt.clean",
+            "size": 66893,
+            "sha256": "0529e34013cdfa8630074e46aa62b2413c75ec4e462e58ee8ad0235542b68b1b"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set2_a5.txt.clean",
+            "size": 14145,
+            "sha256": "f56faf316085d02c9e5234ac540382117826454bbffb6ca3eefc707a56d71c21"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set2_a6.txt.clean",
+            "size": 57721,
+            "sha256": "dabb0ebb8f37acd1ae46ab26022baa6842f37e324aa85c679b0da7b5748f8dd0"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set2_a7.txt.clean",
+            "size": 62322,
+            "sha256": "c99d5fcdd30d1bf82f5ccb4ea8b41ad6eaf28a3e392530d0d8e56257f51f67df"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set2_a8.txt.clean",
+            "size": 38990,
+            "sha256": "5abbe6595528131fb2c43277a5d30815cd571d3564b65ee19bd869d7f9de1b73"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set2_a9.txt.clean",
+            "size": 20873,
+            "sha256": "2bb26b41f5ea06ca4e60fb8fa84dd18a73170d170c84374e61605290265249c8"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set2_topics.txt",
+            "size": 83,
+            "sha256": "5a2ecb2aa879dd70b3a989f00fa82b2294dac95dfaa305e614be8feea0bf0635"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set3_a1.txt.clean",
+            "size": 42088,
+            "sha256": "10929d6616aed65a72c8b1ad4143847a805dc768dc685e2702e985b53e0f88a2"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set3_a10.txt.clean",
+            "size": 56824,
+            "sha256": "b06a29301fd8cf423aca3ee2f0cb5580a54b3a176964de2d21bd318bf326eb74"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set3_a2.txt.clean",
+            "size": 13979,
+            "sha256": "952d2bff51a4a05ecd2a7b473099ae7906d6ec37aed1042f90729274c709a194"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set3_a3.txt.clean",
+            "size": 15271,
+            "sha256": "6676690c4189055a0dcfb1da70bdb6fdc594ba550e38e90d3aac9cfb3876bf52"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set3_a4.txt.clean",
+            "size": 61174,
+            "sha256": "57fcd6b91ab65befd3c795c19f1dc96e9e3dcf65f4a86a7c8f516db7461e1669"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set3_a5.txt.clean",
+            "size": 54232,
+            "sha256": "06e250367da5e7e13ae3e30cd59ffc94492e6f532ab2949f52ba1d3e15074a03"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set3_a6.txt.clean",
+            "size": 21539,
+            "sha256": "6c9f76c6c129a3ae3eeb1ba097f4b9c4e86a8796920c343d650547bb5e5f9d0f"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set3_a7.txt.clean",
+            "size": 76321,
+            "sha256": "4f7c18d59386eea37022f4c6b691f4241c97e483f54feae9793717890b4f0e67"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set3_a8.txt.clean",
+            "size": 49528,
+            "sha256": "049d12a619bec69b10707c8b02b9d925aa7f7205ae0963d2f78ad9f5bca4e869"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set3_a9.txt.clean",
+            "size": 38122,
+            "sha256": "a820f4e16c7582d44fd9b7ced3a8e8b5e6afc815d5b7566fe0052d94306c1c45"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set3_topics.txt",
+            "size": 153,
+            "sha256": "4094498dcf30c9e2d9f61dcb7a7b7acffb5327008a98437bba41af55f96be9f6"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set4_a1.txt.clean",
+            "size": 34034,
+            "sha256": "c5f1a9dc208750784c136c5269cafbbcc283844628ca42218029b9391cd01151"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set4_a10.txt.clean",
+            "size": 6191,
+            "sha256": "891ae62c3003662da6395757458e8e9db15d241a01cc73d1ab04c60597aab7db"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set4_a2.txt.clean",
+            "size": 15476,
+            "sha256": "231f3f9cdee30e2514af2947d89f78e3014b9bd24494a8c22263a8556f184a60"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set4_a3.txt.clean",
+            "size": 55829,
+            "sha256": "d698b90c3d9ebaddcd1e254394519e34c750fb475c80af4946f4b4dbed4ad3b6"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set4_a4.txt.clean",
+            "size": 32104,
+            "sha256": "41e948960048fb9f19251f6dd71d5fc2772de2c8e7213e6db2ce243022afba99"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set4_a5.txt.clean",
+            "size": 1903,
+            "sha256": "48c2365abf6b075d897c101cb517506edbbe66b46836cba7979097af361208d5"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set4_a6.txt.clean",
+            "size": 6342,
+            "sha256": "d1d485c1f5bf5f8ba92f8cb1f5335f130158c9bf7a05f1235126e6dec4255815"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set4_a7.txt.clean",
+            "size": 19091,
+            "sha256": "28e2b0cda75cd00dc0db11c0dc8643bdea683faa4252da2f8a249dd9a3bd9723"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set4_a8.txt.clean",
+            "size": 8396,
+            "sha256": "82071ac4b3566ce71902ec00d1c626df1576260eec5e52667af8b0e9ac0834e3"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set4_a9.txt.clean",
+            "size": 2762,
+            "sha256": "695d2bd9b42200d82a825e2f4407971d233b7d39aa1fe3cad6cc693a30afc9ee"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S08_set4_topics.txt",
+            "size": 159,
+            "sha256": "11ab65b6b7e9ca06acc5617957f2b80ce76f428d7f982be224bb51f64cce736d"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set1_a1.txt.clean",
+            "size": 11414,
+            "sha256": "5a340f4fd4f8267b3d3bb3397ff5fff2c609e98e237a6a755daaed5a10884cf2"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set1_a10.txt.clean",
+            "size": 13425,
+            "sha256": "fa9614dda66b4e5cf858c11d3cce3160615b427659e837703fa5af4b00d6a3ef"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set1_a2.txt.clean",
+            "size": 73956,
+            "sha256": "2167475fba9e57e8a916e0ba26439c23e3f6ce37b10b5b1c51b63dab18e5e6fd"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set1_a3.txt.clean",
+            "size": 52348,
+            "sha256": "d1db7b257684257d8d5af13cc5706b46baa665351a13e4ee84b1430e40a50d62"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set1_a4.txt.clean",
+            "size": 20287,
+            "sha256": "0d6e1f6f85a9c07de673093314b537ecb624ec17c742ef49c3132c2282ef6366"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set1_a5.txt.clean",
+            "size": 18578,
+            "sha256": "64de2cf98d033fa73523a1bd8139d3f7448fa3dc2ed86fb1498f52bc775d8f85"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set1_a6.txt.clean",
+            "size": 6467,
+            "sha256": "73d942ff16d979dd4c62021db97fd2c0f7a257ff711de4cf221b9d50bfc5e5a2"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set1_a7.txt.clean",
+            "size": 7023,
+            "sha256": "df8edf143a6f157b443e10267941945f7a7756a86cb99cba37f5d82db6c9c1f2"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set1_a8.txt.clean",
+            "size": 23611,
+            "sha256": "72a96a703b9c6b2c1cbd923d3884935974a77872a5dbbde02f93f96f2a35c337"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set1_a9.txt.clean",
+            "size": 20287,
+            "sha256": "0d6e1f6f85a9c07de673093314b537ecb624ec17c742ef49c3132c2282ef6366"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set1_topics.txt",
+            "size": 59,
+            "sha256": "d1c9d764580ce409dca44d8f836bac66a4d61d2cdd1e563d7937f3022831bb89"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set2_a1.txt.clean",
+            "size": 34138,
+            "sha256": "dc7bf3395041b434df4a53f54e9b15d1a8e63f2a5eb381c244ca102b0014288d"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set2_a10.txt.clean",
+            "size": 12225,
+            "sha256": "534b4445949594a35a8a18e284f67de7ce7fdefde2c6666fa45db06d5c223dae"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set2_a2.txt.clean",
+            "size": 45643,
+            "sha256": "841ac79aa1e8e499fbf84add153233c654b5f1e7029fcda8c394222e0cc6a0c5"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set2_a3.txt.clean",
+            "size": 19120,
+            "sha256": "db084c0d0fb9b9a354322568085200eadde232cc2284358c493e6ee212264ce4"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set2_a4.txt.clean",
+            "size": 8780,
+            "sha256": "e8467c1d6e2e1868b605664a394cf1babee8403369c646a4918f5d0abd13368a"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set2_a5.txt.clean",
+            "size": 18937,
+            "sha256": "05a32c9879efe390fc4f9bd9a6b4f054560b02ac7a30be6c3425412d589828c1"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set2_a6.txt.clean",
+            "size": 8197,
+            "sha256": "2228794f962e1bfdd23ff6f042b7fc2a0ae95e0cd41b9b43303f6d6db2b82112"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set2_a7.txt.clean",
+            "size": 50571,
+            "sha256": "cccc4558ea923559dac344312589f8133e5ccf92a4c568ca8cb9a7710417cc39"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set2_a8.txt.clean",
+            "size": 5587,
+            "sha256": "62d64539fb3ff7f831f68b03e83d898c485ff9bc05be74c595ececa7a85104de"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set2_a9.txt.clean",
+            "size": 39561,
+            "sha256": "fc04d891ffb3fa1e263bde71924171b822e1a2b03079ecdd4fc2bca38998c87e"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set2_topics.txt",
+            "size": 67,
+            "sha256": "25e72064afeaf91afb90f78edd8f148502fa7f7f2b209c3b818cbd85b13884f3"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set3_a1.txt.clean",
+            "size": 54193,
+            "sha256": "76b48c6283fe4e20f92edffd625ae8a376b656071306f635202854b02a11e0d4"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set3_a10.txt.clean",
+            "size": 24481,
+            "sha256": "d0dc7ff542242a5459b740791fb03cad1aaa1b83de42bd9ffd0d4414bb5c94a3"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set3_a2.txt.clean",
+            "size": 3753,
+            "sha256": "bd0f7a8447df98353a6590b36d6abb209dbf68aaa7ee87b1393db02583f2a6ea"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set3_a3.txt.clean",
+            "size": 29562,
+            "sha256": "b6701c77c5529a679d1ae353aad0ade2b0a30fae1f48eb12af4f5034ed0086ae"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set3_a4.txt.clean",
+            "size": 41340,
+            "sha256": "e40e127426dab5393e500f1a651ace28d49900d7dd9fe01d43825637d16f5e3d"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set3_a5.txt.clean",
+            "size": 31254,
+            "sha256": "3007857efa841ccc43a478af075e0d599c367a942f89daaae9b485ee42b8b0a1"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set3_a6.txt.clean",
+            "size": 6080,
+            "sha256": "62af2cc7675e59b3c8c16de89fd6be8648367ad82e5e95374ccf9aa01b348d7e"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set3_a7.txt.clean",
+            "size": 50173,
+            "sha256": "91d1619bd05a4e0406c478f421103e2f6b097a9fc9a45f342cbe63ab2da6dfb8"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set3_a8.txt.clean",
+            "size": 59643,
+            "sha256": "2864363c861779fd55f3a753c8178a6c26a0ee92a480a7d78c9d461398947182"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set3_a9.txt.clean",
+            "size": 20298,
+            "sha256": "b2c68f2a4bced41f73b33753166372619cf2717c23934aa32c05ae8c3bd072a0"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set3_topics.txt",
+            "size": 78,
+            "sha256": "7bdfee9cb4d8ff9d8832361d57bb22ea2accf90b48d4a16171fc514a501b8d5f"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set4_a1.txt.clean",
+            "size": 34034,
+            "sha256": "c5f1a9dc208750784c136c5269cafbbcc283844628ca42218029b9391cd01151"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set4_a10.txt.clean",
+            "size": 6191,
+            "sha256": "891ae62c3003662da6395757458e8e9db15d241a01cc73d1ab04c60597aab7db"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set4_a2.txt.clean",
+            "size": 15476,
+            "sha256": "231f3f9cdee30e2514af2947d89f78e3014b9bd24494a8c22263a8556f184a60"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set4_a3.txt.clean",
+            "size": 55829,
+            "sha256": "d698b90c3d9ebaddcd1e254394519e34c750fb475c80af4946f4b4dbed4ad3b6"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set4_a4.txt.clean",
+            "size": 32104,
+            "sha256": "41e948960048fb9f19251f6dd71d5fc2772de2c8e7213e6db2ce243022afba99"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set4_a5.txt.clean",
+            "size": 1903,
+            "sha256": "48c2365abf6b075d897c101cb517506edbbe66b46836cba7979097af361208d5"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set4_a6.txt.clean",
+            "size": 6342,
+            "sha256": "d1d485c1f5bf5f8ba92f8cb1f5335f130158c9bf7a05f1235126e6dec4255815"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set4_a7.txt.clean",
+            "size": 19091,
+            "sha256": "28e2b0cda75cd00dc0db11c0dc8643bdea683faa4252da2f8a249dd9a3bd9723"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set4_a8.txt.clean",
+            "size": 8396,
+            "sha256": "82071ac4b3566ce71902ec00d1c626df1576260eec5e52667af8b0e9ac0834e3"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set4_a9.txt.clean",
+            "size": 2762,
+            "sha256": "695d2bd9b42200d82a825e2f4407971d233b7d39aa1fe3cad6cc693a30afc9ee"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set4_topics.txt",
+            "size": 159,
+            "sha256": "11ab65b6b7e9ca06acc5617957f2b80ce76f428d7f982be224bb51f64cce736d"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set5_a1.txt.clean",
+            "size": 40942,
+            "sha256": "ac669d55b21827bf32a013281760b3cbfa0c505b06034d3d1b7f9be72cf170e7"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set5_a10.txt.clean",
+            "size": 34047,
+            "sha256": "e65720ae59ee51a7477d0aecf25c60b108f126d87e55d23d9f123c8cf3eedf3d"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set5_a2.txt.clean",
+            "size": 51267,
+            "sha256": "9f166bd379729ea6b1fcdbf3b206169483e5a311ee405671138d0ef7ea1da9ff"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set5_a3.txt.clean",
+            "size": 33192,
+            "sha256": "7ff82256c4a7dfcae8b299fb6b2f042a9d55adb4f6ea154b67448c2bcced945d"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set5_a4.txt.clean",
+            "size": 30258,
+            "sha256": "ac0c7861353c9d65061c5747e720cb5cb317156b14995dde16c773620146efe6"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set5_a5.txt.clean",
+            "size": 28523,
+            "sha256": "dba0e1c534c022e582d710dc196f121d5675a2a5b8ad8c5094b6fea3f2072b03"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set5_a6.txt.clean",
+            "size": 39516,
+            "sha256": "b4397bcd2ca1bd4ce0a23ccc6bb49c5f54954bf162938a15df8f3f6de00a8495"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set5_a7.txt.clean",
+            "size": 45566,
+            "sha256": "fee0515389aecb251ef650d94b214c7f6bb86a9d05cc2f1fcd0f1de0bd717f3e"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set5_a8.txt.clean",
+            "size": 34621,
+            "sha256": "48df5b6f671aceca3735ee798c01102473dd32006539190243fff1c1ed712495"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set5_a9.txt.clean",
+            "size": 32741,
+            "sha256": "e4a389d1515562ed9ba9428ef2fdd2e654f5926a01b7d6b56c889fbb489a6ce0"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S09_set5_topics.txt",
+            "size": 171,
+            "sha256": "2644996ef964107511a9565e5c9e40a456d1953a3c226c4b99658a6a5c5ea191"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set1_a1.txt.clean",
+            "size": 47068,
+            "sha256": "7eaa72f2c5ea6eb5ae0e52e6e3fadace771c3e05f27b39a279748bf70d15ed5c"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set1_a10.txt.clean",
+            "size": 24606,
+            "sha256": "521f5d7ef5fe15c045306bec928cee0961e7ab99a84dae4dc4a17ac373394ad2"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set1_a2.txt.clean",
+            "size": 34178,
+            "sha256": "b050ec81ac0248e7c997b10297e39cc18c12b7c3ab1a3e00f0ddec00a27db8cf"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set1_a3.txt.clean",
+            "size": 15409,
+            "sha256": "64ab9824a6eb3649dfd4dcd6458dd3c04e2ebf4e7bef079212247436859e7177"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set1_a4.txt.clean",
+            "size": 28680,
+            "sha256": "0b52818dc3df37ea35d4abb7984d834a1953c5f9856274a03d5bc603495589c4"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set1_a5.txt.clean",
+            "size": 14383,
+            "sha256": "3ad180cd9a34d16fce9f861ec29bedce65326985a693ee7a6cf78e8f5b957c9c"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set1_a6.txt.clean",
+            "size": 36803,
+            "sha256": "175ed41e6c0bd96e8719b3635221b2e73edc88c0eccddb50736458c233909cc2"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set1_a7.txt.clean",
+            "size": 11376,
+            "sha256": "cd4318c8f49a6e2271f5e7a7faeb21dd28cf7ec3d996b439e9e7a996b6bb7047"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set1_a8.txt.clean",
+            "size": 7137,
+            "sha256": "bf36e8cbaead12d3295b3f667436da70d14838d99a6172d305acecf40e655ff7"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set1_a9.txt.clean",
+            "size": 15278,
+            "sha256": "ec82b5ec7a91ab0ff9a22c4ebb3b622c0b74213e088b2fd334b552d211646236"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set1_topics.txt",
+            "size": 75,
+            "sha256": "725764b166bd764c0f4449feb805f508e4bb1488dda89b9cd746cf7428892cb8"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set2_a1.txt.clean",
+            "size": 34138,
+            "sha256": "dc7bf3395041b434df4a53f54e9b15d1a8e63f2a5eb381c244ca102b0014288d"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set2_a10.txt.clean",
+            "size": 12225,
+            "sha256": "534b4445949594a35a8a18e284f67de7ce7fdefde2c6666fa45db06d5c223dae"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set2_a2.txt.clean",
+            "size": 45643,
+            "sha256": "841ac79aa1e8e499fbf84add153233c654b5f1e7029fcda8c394222e0cc6a0c5"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set2_a3.txt.clean",
+            "size": 19120,
+            "sha256": "db084c0d0fb9b9a354322568085200eadde232cc2284358c493e6ee212264ce4"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set2_a4.txt.clean",
+            "size": 8780,
+            "sha256": "e8467c1d6e2e1868b605664a394cf1babee8403369c646a4918f5d0abd13368a"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set2_a5.txt.clean",
+            "size": 18937,
+            "sha256": "05a32c9879efe390fc4f9bd9a6b4f054560b02ac7a30be6c3425412d589828c1"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set2_a6.txt.clean",
+            "size": 8197,
+            "sha256": "2228794f962e1bfdd23ff6f042b7fc2a0ae95e0cd41b9b43303f6d6db2b82112"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set2_a7.txt.clean",
+            "size": 50571,
+            "sha256": "cccc4558ea923559dac344312589f8133e5ccf92a4c568ca8cb9a7710417cc39"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set2_a8.txt.clean",
+            "size": 5587,
+            "sha256": "62d64539fb3ff7f831f68b03e83d898c485ff9bc05be74c595ececa7a85104de"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set2_a9.txt.clean",
+            "size": 39561,
+            "sha256": "fc04d891ffb3fa1e263bde71924171b822e1a2b03079ecdd4fc2bca38998c87e"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set2_topics.txt",
+            "size": 67,
+            "sha256": "25e72064afeaf91afb90f78edd8f148502fa7f7f2b209c3b818cbd85b13884f3"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set3_a1.txt.clean",
+            "size": 54538,
+            "sha256": "2ccebf26a16647a9ffbd119e7fa2d48ebe9a51d37492354975f617f74f4602d7"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set3_a10.txt.clean",
+            "size": 55632,
+            "sha256": "634505c31128ef07c0a9c92cbe0c2a0ebe014a47583d395b48443164b079e248"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set3_a2.txt.clean",
+            "size": 60371,
+            "sha256": "529d9a802884dce9997cc89cf16e243976b875374c29953ad50ea16daebf9ff6"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set3_a3.txt.clean",
+            "size": 41572,
+            "sha256": "e68a60a0ed9bfc093a6ad27b0e7abae73bdd5b99e3cd24c4eb0afcf60b67be7f"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set3_a4.txt.clean",
+            "size": 28540,
+            "sha256": "16077183922b6c7c606a8b8681c7ea7418490eff3e15c3b5ccafe1c997e74b62"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set3_a5.txt.clean",
+            "size": 31256,
+            "sha256": "ca2718fdd885afeec8f7fbf6f43ed2891d80c824233bbc2080f9836471f81114"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set3_a6.txt.clean",
+            "size": 33158,
+            "sha256": "2abbb41c0cea376bba58a529d6f1e375cc2f4b210cbc486c8e1516fa20cd1f0b"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set3_a7.txt.clean",
+            "size": 44844,
+            "sha256": "83ead50297af81833b96722719d481a3189433e8d0aad9b5f06c69514c52386c"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set3_a8.txt.clean",
+            "size": 52550,
+            "sha256": "7838dbe6f128733004f34c2248fb61487278925cd32aa6c0ac02a1fa4571a4b8"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set3_a9.txt.clean",
+            "size": 38587,
+            "sha256": "77cc57c2ccd5e15c6fbb73fd92d43cc75fa45a771d918afd7cc2493b9dfd167e"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set3_topics.txt",
+            "size": 101,
+            "sha256": "0e626511336fc7d2d3c12e079871302c5b19d73fbf9f83822b56d6f3dee59e7f"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set4_a1.txt.clean",
+            "size": 53175,
+            "sha256": "a6d9aa388791c2fe24ec8580c255cb06d7bc66d58dd361c5a933881377541f4a"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set4_a10.txt.clean",
+            "size": 6280,
+            "sha256": "3e7ef78d60bea24d9ee326f0967b3210d9bca17e20e1babb9b7029b51bff5f6b"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set4_a2.txt.clean",
+            "size": 14564,
+            "sha256": "4d22fe3f6c8c011c27ebb41b02ece8c7a9335e2665e88fd53d866882f5ac45c4"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set4_a3.txt.clean",
+            "size": 64067,
+            "sha256": "74e11acef83ced4e4dfdf07dd03bcccd762b8eedc3eaf218b6e4a80a8eb446a6"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set4_a4.txt.clean",
+            "size": 34769,
+            "sha256": "0dce5cfdc96adb20f63ac1945ae037717a34b0208ae247b1042df033b1754694"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set4_a5.txt.clean",
+            "size": 5901,
+            "sha256": "2b27ee50f5bfed802d5b51bc957c1e56753ebaf5688acdbd81d282225fe50bba"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set4_a6.txt.clean",
+            "size": 6310,
+            "sha256": "36fe86f7ea7a770f7cc89fde5e5e23183f4446d33053051c40a73874416eae6f"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set4_a7.txt.clean",
+            "size": 27800,
+            "sha256": "0555fcd4e0611a07bde923476e8b2ff0d21bbca717ff5d2881143cb1f189a318"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set4_a8.txt.clean",
+            "size": 7452,
+            "sha256": "05af023f40c84c9842a6937bbf55878b098237c3b163bbe58085dad76fe43489"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set4_a9.txt.clean",
+            "size": 3551,
+            "sha256": "1dcca28b9fdfc24b62b6366a076eccf4a003dec98221f12795c1d041db858de8"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set4_topics.txt",
+            "size": 159,
+            "sha256": "31fb7647cc53a80241924337c3a71dae509ff4e7d4f6fb46727094e2b0c2528c"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set5_a1.txt.clean",
+            "size": 36911,
+            "sha256": "4731d35a2eea80d7104f6ce5972e371c6834204c65c4238f92f54a79d98118f0"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set5_a10.txt.clean",
+            "size": 34433,
+            "sha256": "5eaa52c5c1506df36fd66f879f78e54f3188ad0b11829caffa9da14e7815d713"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set5_a2.txt.clean",
+            "size": 18189,
+            "sha256": "6ee48ccb1f94d66713468ad77e17eaf2ce1c9a36d74b2c5104b98adbda3b20fa"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set5_a3.txt.clean",
+            "size": 32822,
+            "sha256": "3418a11776c1360edb763cce433159ad1b10a5e72866bbf7edc52b2000aea2f5"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set5_a4.txt.clean",
+            "size": 31750,
+            "sha256": "c23bcf3e9d90e9d632859b4e4c8bd33c52a71c03fa9fe1fc420938b80db38cdb"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set5_a5.txt.clean",
+            "size": 46454,
+            "sha256": "1ed62511111ef8419314b777bb4337ebec011bb7d6f15be2b9405cbb449b0812"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set5_a6.txt.clean",
+            "size": 26515,
+            "sha256": "fb1ecc34dcab0a8c8342c15edaee64fa840837d547eeb84f9f6c89d4b07097df"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set5_a7.txt.clean",
+            "size": 43033,
+            "sha256": "1cba52cafd87a9dd3939b68de7f30079269f7f8ca556aa4dde1fa6b4aadfba9f"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set5_a8.txt.clean",
+            "size": 32457,
+            "sha256": "cbc4ec88f9f2c36db6f1c87397fb1d98b0e610c1e40db3179909dd1cd8a48acf"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set5_a9.txt.clean",
+            "size": 42816,
+            "sha256": "bb5f0c374c98c646862af4ade12b647fbad16082276240fa59876c6d618ba749"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set5_topics.txt",
+            "size": 172,
+            "sha256": "de12c93d1314d5168c6f17ee912b16bcf8121c73165f281ea02462ae87f3e155"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set6_a1.txt.clean",
+            "size": 30062,
+            "sha256": "b2f0afc7d3b8586dd4fb10809859c4baefc185c53e5f22ebfc753e00da8f6ba3"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set6_a10.txt.clean",
+            "size": 16609,
+            "sha256": "3180fe5fab14cf1224fa9b8c40fdac2c0f25d51e13a855c727bf645ac023f577"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set6_a2.txt.clean",
+            "size": 28806,
+            "sha256": "fa18ec5d07f13c3d5844b1ac5697b7222bce5732057dd30dabf89a9ca63d3e46"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set6_a3.txt.clean",
+            "size": 48439,
+            "sha256": "e16fe97163543a60abed91b18b17e85d58023da2181d05e2648dc6918d7ef434"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set6_a4.txt.clean",
+            "size": 15313,
+            "sha256": "cea8664aa3ff9d51e656e4553dc8a331c1f67653b1295a96beba9dcb8d27868b"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set6_a5.txt.clean",
+            "size": 14670,
+            "sha256": "9f5e83e6f6e25e2a6a6420d4c9f82199a264c382f01bdee1eb2bea6d44bb2967"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set6_a6.txt.clean",
+            "size": 24619,
+            "sha256": "06f2784fb1e931014898f6fcd8d404777d255460c02e76f73e7b763074d13820"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set6_a7.txt.clean",
+            "size": 55974,
+            "sha256": "7035d88559295bc76a2f56162cb2b58c9d41ae01f74b1d70b7a7176c4a568969"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set6_a8.txt.clean",
+            "size": 36972,
+            "sha256": "e4817431e62d35269fcf918210d028c56f4506cbef2190bc5e7f95b508bb174e"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set6_a9.txt.clean",
+            "size": 18125,
+            "sha256": "afea15f353c67182e2ed11ee6dee48dfca437b554ea7de75038b7a6f68696af4"
+          },
+          {
+            "path": "raw_data/text_data/text_data/S10_set6_topics.txt",
+            "size": 152,
+            "sha256": "47319df6a865fdf20a772e287b6ffb170b56daea7e23846618f58e4f15043542"
+          },
+          {
+            "path": "requirements.txt",
+            "size": 289,
+            "sha256": "735e5ab65719304b4f5a3a3c1ef586944f0039897e370f4a4b97e8f825102125"
+          }
+        ]
+      }
+    },
+    "index": {
+      "kind": "dir",
+      "format": null,
+      "fingerprint": "manifest"
+    },
+    "answers": {
+      "kind": "file",
+      "format": "json",
+      "fingerprint": "canonical_json"
+    }
+  },
+  "nodes": {
+    "index_original": {
+      "run": "rag_probe.index:main",
+      "summary": "",
+      "template": "pytorch_inference",
+      "profile": {
+        "level": "original",
+        "name": "reproflow/original",
+        "frameworks": [
+          "numpy",
+          "sklearn",
+          "torch",
+          "transformers"
+        ],
+        "env": {
+          "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+          "RF_RUNTIME_LEVEL": "original",
+          "RF_RUNTIME_PROFILE": "reproflow/original"
+        }
+      },
+      "seed": {
+        "arg": "--seed"
+      },
+      "options": {
+        "env": [
+          "CUDA_VISIBLE_DEVICES"
+        ]
+      },
+      "inputs": [
+        "embedder",
+        "wiki"
+      ],
+      "outputs": [
+        "index"
+      ],
+      "bindings": {
+        "index": {
+          "arg": "--index-dir"
+        }
+      },
+      "env": {
+        "HF_DATASETS_OFFLINE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+        "RF_RUNTIME_LEVEL": "original",
+        "RF_RUNTIME_PROFILE": "reproflow/original",
+        "RF_SEED_SOURCE": "arg:--seed",
+        "TRANSFORMERS_OFFLINE": "1"
+      },
+      "host_requirements": [
+        "nvidia-driver"
+      ],
+      "nvidia_driver": {
+        "cuda": "12.6",
+        "min_version": "525.60.13",
+        "recommended_version": "560.28.03"
+      }
+    },
+    "answer_original": {
+      "run": "rag_probe.answer:main",
+      "summary": "",
+      "template": "pytorch_inference",
+      "profile": {
+        "level": "original",
+        "name": "reproflow/original",
+        "frameworks": [
+          "numpy",
+          "sklearn",
+          "torch",
+          "transformers"
+        ],
+        "env": {
+          "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+          "RF_RUNTIME_LEVEL": "original",
+          "RF_RUNTIME_PROFILE": "reproflow/original"
+        }
+      },
+      "seed": {
+        "arg": "--seed"
+      },
+      "options": {
+        "env": [
+          "CUDA_VISIBLE_DEVICES"
+        ]
+      },
+      "inputs": [
+        "embedder",
+        "llm",
+        "wiki",
+        "index"
+      ],
+      "outputs": [
+        "answers"
+      ],
+      "bindings": {
+        "answers": {
+          "arg": "--output-dir",
+          "file": "answers.json"
+        },
+        "index": {
+          "arg": "--index-dir"
+        }
+      },
+      "env": {
+        "HF_DATASETS_OFFLINE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+        "RF_RUNTIME_LEVEL": "original",
+        "RF_RUNTIME_PROFILE": "reproflow/original",
+        "RF_SEED_SOURCE": "arg:--seed",
+        "TRANSFORMERS_OFFLINE": "1"
+      },
+      "host_requirements": [
+        "nvidia-driver"
+      ],
+      "nvidia_driver": {
+        "cuda": "12.6",
+        "min_version": "525.60.13",
+        "recommended_version": "560.28.03"
+      }
+    },
+    "index_exact": {
+      "run": "rag_probe.index:main",
+      "summary": "",
+      "template": "pytorch_inference",
+      "profile": {
+        "level": "exact",
+        "name": "reproflow/exact",
+        "frameworks": [
+          "numpy",
+          "sklearn",
+          "torch",
+          "transformers"
+        ],
+        "env": {
+          "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+          "RF_RUNTIME_LEVEL": "exact",
+          "RF_RUNTIME_PROFILE": "reproflow/exact"
+        }
+      },
+      "seed": {
+        "arg": "--seed"
+      },
+      "options": {
+        "env": [
+          "CUDA_VISIBLE_DEVICES"
+        ]
+      },
+      "inputs": [
+        "embedder",
+        "wiki"
+      ],
+      "outputs": [
+        "index"
+      ],
+      "bindings": {
+        "index": {
+          "arg": "--index-dir"
+        }
+      },
+      "env": {
+        "HF_DATASETS_OFFLINE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+        "RF_RUNTIME_LEVEL": "exact",
+        "RF_RUNTIME_PROFILE": "reproflow/exact",
+        "RF_SEED_SOURCE": "arg:--seed",
+        "TRANSFORMERS_OFFLINE": "1"
+      },
+      "host_requirements": [
+        "nvidia-driver"
+      ],
+      "nvidia_driver": {
+        "cuda": "12.6",
+        "min_version": "525.60.13",
+        "recommended_version": "560.28.03"
+      }
+    },
+    "answer_exact": {
+      "run": "rag_probe.answer:main",
+      "summary": "",
+      "template": "pytorch_inference",
+      "profile": {
+        "level": "exact",
+        "name": "reproflow/exact",
+        "frameworks": [
+          "numpy",
+          "sklearn",
+          "torch",
+          "transformers"
+        ],
+        "env": {
+          "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+          "RF_RUNTIME_LEVEL": "exact",
+          "RF_RUNTIME_PROFILE": "reproflow/exact"
+        }
+      },
+      "seed": {
+        "arg": "--seed"
+      },
+      "options": {
+        "env": [
+          "CUDA_VISIBLE_DEVICES"
+        ]
+      },
+      "inputs": [
+        "embedder",
+        "llm",
+        "wiki",
+        "index"
+      ],
+      "outputs": [
+        "answers"
+      ],
+      "bindings": {
+        "answers": {
+          "arg": "--output-dir",
+          "file": "answers.json"
+        },
+        "index": {
+          "arg": "--index-dir"
+        }
+      },
+      "env": {
+        "HF_DATASETS_OFFLINE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+        "RF_RUNTIME_LEVEL": "exact",
+        "RF_RUNTIME_PROFILE": "reproflow/exact",
+        "RF_SEED_SOURCE": "arg:--seed",
+        "TRANSFORMERS_OFFLINE": "1"
+      },
+      "host_requirements": [
+        "nvidia-driver"
+      ],
+      "nvidia_driver": {
+        "cuda": "12.6",
+        "min_version": "525.60.13",
+        "recommended_version": "560.28.03"
+      }
+    },
+    "index_solid": {
+      "run": "rag_probe.index:main",
+      "summary": "",
+      "template": "pytorch_inference",
+      "profile": {
+        "level": "solid",
+        "name": "reproflow/solid",
+        "frameworks": [
+          "numpy",
+          "sklearn",
+          "torch",
+          "transformers"
+        ],
+        "env": {
+          "BLIS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+          "RF_RUNTIME_LEVEL": "solid",
+          "RF_RUNTIME_PROFILE": "reproflow/solid",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "seed": {
+        "arg": "--seed"
+      },
+      "options": {
+        "env": [
+          "CUDA_VISIBLE_DEVICES"
+        ]
+      },
+      "inputs": [
+        "embedder",
+        "wiki"
+      ],
+      "outputs": [
+        "index"
+      ],
+      "bindings": {
+        "index": {
+          "arg": "--index-dir"
+        }
+      },
+      "env": {
+        "BLIS_NUM_THREADS": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+        "RF_RUNTIME_LEVEL": "solid",
+        "RF_RUNTIME_PROFILE": "reproflow/solid",
+        "RF_SEED_SOURCE": "arg:--seed",
+        "TRANSFORMERS_OFFLINE": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "host_requirements": [
+        "nvidia-driver"
+      ],
+      "nvidia_driver": {
+        "cuda": "12.6",
+        "min_version": "525.60.13",
+        "recommended_version": "560.28.03"
+      }
+    },
+    "answer_solid": {
+      "run": "rag_probe.answer:main",
+      "summary": "",
+      "template": "pytorch_inference",
+      "profile": {
+        "level": "solid",
+        "name": "reproflow/solid",
+        "frameworks": [
+          "numpy",
+          "sklearn",
+          "torch",
+          "transformers"
+        ],
+        "env": {
+          "BLIS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+          "RF_RUNTIME_LEVEL": "solid",
+          "RF_RUNTIME_PROFILE": "reproflow/solid",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "seed": {
+        "arg": "--seed"
+      },
+      "options": {
+        "env": [
+          "CUDA_VISIBLE_DEVICES"
+        ]
+      },
+      "inputs": [
+        "embedder",
+        "llm",
+        "wiki",
+        "index"
+      ],
+      "outputs": [
+        "answers"
+      ],
+      "bindings": {
+        "answers": {
+          "arg": "--output-dir",
+          "file": "answers.json"
+        },
+        "index": {
+          "arg": "--index-dir"
+        }
+      },
+      "env": {
+        "BLIS_NUM_THREADS": "1",
+        "HF_DATASETS_OFFLINE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+        "RF_RUNTIME_LEVEL": "solid",
+        "RF_RUNTIME_PROFILE": "reproflow/solid",
+        "RF_SEED_SOURCE": "arg:--seed",
+        "TRANSFORMERS_OFFLINE": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "host_requirements": [
+        "nvidia-driver"
+      ],
+      "nvidia_driver": {
+        "cuda": "12.6",
+        "min_version": "525.60.13",
+        "recommended_version": "560.28.03"
+      }
+    },
+    "index_strong": {
+      "run": "rag_probe.index:main",
+      "summary": "",
+      "template": "pytorch_inference",
+      "profile": {
+        "level": "strong",
+        "name": "reproflow/strong",
+        "frameworks": [
+          "numpy",
+          "sklearn",
+          "torch",
+          "transformers"
+        ],
+        "env": {
+          "BLIS_NUM_THREADS": "1",
+          "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONHASHSEED": "0",
+          "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+          "RF_RUNTIME_LEVEL": "strong",
+          "RF_RUNTIME_PROFILE": "reproflow/strong",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "seed": {
+        "arg": "--seed"
+      },
+      "options": {
+        "env": [
+          "CUDA_VISIBLE_DEVICES"
+        ]
+      },
+      "inputs": [
+        "embedder",
+        "wiki"
+      ],
+      "outputs": [
+        "index"
+      ],
+      "bindings": {
+        "index": {
+          "arg": "--index-dir"
+        }
+      },
+      "env": {
+        "BLIS_NUM_THREADS": "1",
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "HF_DATASETS_OFFLINE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0",
+        "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+        "RF_RUNTIME_LEVEL": "strong",
+        "RF_RUNTIME_PROFILE": "reproflow/strong",
+        "RF_SEED_SOURCE": "arg:--seed",
+        "TRANSFORMERS_OFFLINE": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "host_requirements": [
+        "nvidia-driver"
+      ],
+      "nvidia_driver": {
+        "cuda": "12.6",
+        "min_version": "525.60.13",
+        "recommended_version": "560.28.03"
+      }
+    },
+    "answer_strong": {
+      "run": "rag_probe.answer:main",
+      "summary": "",
+      "template": "pytorch_inference",
+      "profile": {
+        "level": "strong",
+        "name": "reproflow/strong",
+        "frameworks": [
+          "numpy",
+          "sklearn",
+          "torch",
+          "transformers"
+        ],
+        "env": {
+          "BLIS_NUM_THREADS": "1",
+          "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONHASHSEED": "0",
+          "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+          "RF_RUNTIME_LEVEL": "strong",
+          "RF_RUNTIME_PROFILE": "reproflow/strong",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "seed": {
+        "arg": "--seed"
+      },
+      "options": {
+        "env": [
+          "CUDA_VISIBLE_DEVICES"
+        ]
+      },
+      "inputs": [
+        "embedder",
+        "llm",
+        "wiki",
+        "index"
+      ],
+      "outputs": [
+        "answers"
+      ],
+      "bindings": {
+        "answers": {
+          "arg": "--output-dir",
+          "file": "answers.json"
+        },
+        "index": {
+          "arg": "--index-dir"
+        }
+      },
+      "env": {
+        "BLIS_NUM_THREADS": "1",
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "HF_DATASETS_OFFLINE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "0",
+        "RF_RUNTIME_FRAMEWORKS": "numpy,sklearn,torch,transformers",
+        "RF_RUNTIME_LEVEL": "strong",
+        "RF_RUNTIME_PROFILE": "reproflow/strong",
+        "RF_SEED_SOURCE": "arg:--seed",
+        "TRANSFORMERS_OFFLINE": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "host_requirements": [
+        "nvidia-driver"
+      ],
+      "nvidia_driver": {
+        "cuda": "12.6",
+        "min_version": "525.60.13",
+        "recommended_version": "560.28.03"
+      }
+    }
+  },
+  "default_node": "index_original",
+  "addons": {
+    "reproflow/runtime": {
+      "version": 0,
+      "path": null,
+      "sha256": null,
+      "package": "rf-py-sdk 0.2.0"
+    },
+    "reproflow/decorators": {
+      "version": 0,
+      "path": null,
+      "sha256": null,
+      "package": "rf-py-sdk 0.2.0"
+    }
+  },
+  "origins": {
+    "/addons/reproflow/decorators": "uv.lock (rf-py-sdk dependency)",
+    "/addons/reproflow/runtime": "uv.lock (rf-py-sdk dependency)",
+    "/artifacts/answers": "pyproject.toml [tool.reproflow.artifacts.answers]",
+    "/artifacts/embedder": "pyproject.toml [tool.reproflow.artifacts.embedder]",
+    "/artifacts/embedder/source": "reproflow.lock.json (rfpy lock)",
+    "/artifacts/index": "pyproject.toml [tool.reproflow.artifacts.index]",
+    "/artifacts/llm": "pyproject.toml [tool.reproflow.artifacts.llm]",
+    "/artifacts/llm/source": "reproflow.lock.json (rfpy lock)",
+    "/artifacts/wiki": "pyproject.toml [tool.reproflow.artifacts.wiki]",
+    "/artifacts/wiki/source": "reproflow.lock.json (rfpy lock)",
+    "/container/image": "derived: name:version-<digest of the rest of the spec>",
+    "/default_node": "default (first node)",
+    "/environment/cuda_archs": "default (V100 (7.0) to H100 (9.0))",
+    "/environment/dependencies": "pyproject.toml [project].dependencies",
+    "/environment/lock/manager": "inferred: uv.lock exists",
+    "/environment/lock/packages": "uv.lock (resolved by uv)",
+    "/environment/lock/sha256": "uv.lock (resolved by uv)",
+    "/environment/nixpkgs": "pyproject.toml [tool.reproflow].nixpkgs",
+    "/environment/python": "pyproject.toml [tool.reproflow].python",
+    "/environment/scaffold": "pyproject.toml [tool.reproflow].scaffold",
+    "/environment/torch_extensions": "rf-py's known torch extensions",
+    "/environment/wrapper_cwd": "default (relative paths resolve against the caller's cwd)",
+    "/nodes/answer_exact/bindings/answers": "pyproject.toml [tool.reproflow.nodes.answer_exact].outputs.answers",
+    "/nodes/answer_exact/bindings/index": "pyproject.toml [tool.reproflow.nodes.answer_exact].inputs.index",
+    "/nodes/answer_exact/env": "derived: profile env + seed binding (baked into the node's wrapper) + Hugging Face offline (the node reads pinned remote artifacts)",
+    "/nodes/answer_exact/host_requirements": "derived from scaffold 'uv-torch-cuda-wheel' and CUDA 12.6 in the lock",
+    "/nodes/answer_exact/nvidia_driver": "CUDA 12.6: torch 2.9.1+cu126 in uv.lock",
+    "/nodes/answer_exact/options": "pyproject.toml [tool.reproflow.nodes.answer_exact].options",
+    "/nodes/answer_exact/profile/env": "rf-py profiles: level 'exact' over numpy, sklearn, torch, transformers",
+    "/nodes/answer_exact/profile/frameworks": "detected in uv.lock",
+    "/nodes/answer_exact/profile/level": "pyproject.toml [tool.reproflow.nodes.answer_exact].profile",
+    "/nodes/answer_exact/run": "pyproject.toml [tool.reproflow.nodes.answer_exact].run",
+    "/nodes/answer_exact/seed": "pyproject.toml [tool.reproflow.nodes.answer_exact].seed",
+    "/nodes/answer_exact/summary": "default",
+    "/nodes/answer_exact/template": "pyproject.toml [tool.reproflow.nodes.answer_exact].template",
+    "/nodes/answer_original/bindings/answers": "pyproject.toml [tool.reproflow.nodes.answer_original].outputs.answers",
+    "/nodes/answer_original/bindings/index": "pyproject.toml [tool.reproflow.nodes.answer_original].inputs.index",
+    "/nodes/answer_original/env": "derived: profile env + seed binding (baked into the node's wrapper) + Hugging Face offline (the node reads pinned remote artifacts)",
+    "/nodes/answer_original/host_requirements": "derived from scaffold 'uv-torch-cuda-wheel' and CUDA 12.6 in the lock",
+    "/nodes/answer_original/nvidia_driver": "CUDA 12.6: torch 2.9.1+cu126 in uv.lock",
+    "/nodes/answer_original/options": "pyproject.toml [tool.reproflow.nodes.answer_original].options",
+    "/nodes/answer_original/profile/env": "rf-py profiles: level 'original' over numpy, sklearn, torch, transformers",
+    "/nodes/answer_original/profile/frameworks": "detected in uv.lock",
+    "/nodes/answer_original/profile/level": "pyproject.toml [tool.reproflow.nodes.answer_original].profile",
+    "/nodes/answer_original/run": "pyproject.toml [tool.reproflow.nodes.answer_original].run",
+    "/nodes/answer_original/seed": "pyproject.toml [tool.reproflow.nodes.answer_original].seed",
+    "/nodes/answer_original/summary": "default",
+    "/nodes/answer_original/template": "pyproject.toml [tool.reproflow.nodes.answer_original].template",
+    "/nodes/answer_solid/bindings/answers": "pyproject.toml [tool.reproflow.nodes.answer_solid].outputs.answers",
+    "/nodes/answer_solid/bindings/index": "pyproject.toml [tool.reproflow.nodes.answer_solid].inputs.index",
+    "/nodes/answer_solid/env": "derived: profile env + seed binding (baked into the node's wrapper) + Hugging Face offline (the node reads pinned remote artifacts)",
+    "/nodes/answer_solid/host_requirements": "derived from scaffold 'uv-torch-cuda-wheel' and CUDA 12.6 in the lock",
+    "/nodes/answer_solid/nvidia_driver": "CUDA 12.6: torch 2.9.1+cu126 in uv.lock",
+    "/nodes/answer_solid/options": "pyproject.toml [tool.reproflow.nodes.answer_solid].options",
+    "/nodes/answer_solid/profile/env": "rf-py profiles: level 'solid' over numpy, sklearn, torch, transformers; numpy: OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, VECLIB_MAXIMUM_THREADS, NUMEXPR_NUM_THREADS, BLIS_NUM_THREADS",
+    "/nodes/answer_solid/profile/frameworks": "detected in uv.lock",
+    "/nodes/answer_solid/profile/level": "pyproject.toml [tool.reproflow.nodes.answer_solid].profile",
+    "/nodes/answer_solid/run": "pyproject.toml [tool.reproflow.nodes.answer_solid].run",
+    "/nodes/answer_solid/seed": "pyproject.toml [tool.reproflow.nodes.answer_solid].seed",
+    "/nodes/answer_solid/summary": "default",
+    "/nodes/answer_solid/template": "pyproject.toml [tool.reproflow.nodes.answer_solid].template",
+    "/nodes/answer_strong/bindings/answers": "pyproject.toml [tool.reproflow.nodes.answer_strong].outputs.answers",
+    "/nodes/answer_strong/bindings/index": "pyproject.toml [tool.reproflow.nodes.answer_strong].inputs.index",
+    "/nodes/answer_strong/env": "derived: profile env + seed binding (baked into the node's wrapper) + Hugging Face offline (the node reads pinned remote artifacts)",
+    "/nodes/answer_strong/host_requirements": "derived from scaffold 'uv-torch-cuda-wheel' and CUDA 12.6 in the lock",
+    "/nodes/answer_strong/nvidia_driver": "CUDA 12.6: torch 2.9.1+cu126 in uv.lock",
+    "/nodes/answer_strong/options": "pyproject.toml [tool.reproflow.nodes.answer_strong].options",
+    "/nodes/answer_strong/profile/env": "rf-py profiles: level 'strong' over numpy, sklearn, torch, transformers; python: PYTHONHASHSEED; numpy: OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, VECLIB_MAXIMUM_THREADS, NUMEXPR_NUM_THREADS, BLIS_NUM_THREADS; torch: CUBLAS_WORKSPACE_CONFIG",
+    "/nodes/answer_strong/profile/frameworks": "detected in uv.lock",
+    "/nodes/answer_strong/profile/level": "pyproject.toml [tool.reproflow.nodes.answer_strong].profile",
+    "/nodes/answer_strong/run": "pyproject.toml [tool.reproflow.nodes.answer_strong].run",
+    "/nodes/answer_strong/seed": "pyproject.toml [tool.reproflow.nodes.answer_strong].seed",
+    "/nodes/answer_strong/summary": "default",
+    "/nodes/answer_strong/template": "pyproject.toml [tool.reproflow.nodes.answer_strong].template",
+    "/nodes/index_exact/bindings/index": "pyproject.toml [tool.reproflow.nodes.index_exact].outputs.index",
+    "/nodes/index_exact/env": "derived: profile env + seed binding (baked into the node's wrapper) + Hugging Face offline (the node reads pinned remote artifacts)",
+    "/nodes/index_exact/host_requirements": "derived from scaffold 'uv-torch-cuda-wheel' and CUDA 12.6 in the lock",
+    "/nodes/index_exact/nvidia_driver": "CUDA 12.6: torch 2.9.1+cu126 in uv.lock",
+    "/nodes/index_exact/options": "pyproject.toml [tool.reproflow.nodes.index_exact].options",
+    "/nodes/index_exact/profile/env": "rf-py profiles: level 'exact' over numpy, sklearn, torch, transformers",
+    "/nodes/index_exact/profile/frameworks": "detected in uv.lock",
+    "/nodes/index_exact/profile/level": "pyproject.toml [tool.reproflow.nodes.index_exact].profile",
+    "/nodes/index_exact/run": "pyproject.toml [tool.reproflow.nodes.index_exact].run",
+    "/nodes/index_exact/seed": "pyproject.toml [tool.reproflow.nodes.index_exact].seed",
+    "/nodes/index_exact/summary": "default",
+    "/nodes/index_exact/template": "pyproject.toml [tool.reproflow.nodes.index_exact].template",
+    "/nodes/index_original/bindings/index": "pyproject.toml [tool.reproflow.nodes.index_original].outputs.index",
+    "/nodes/index_original/env": "derived: profile env + seed binding (baked into the node's wrapper) + Hugging Face offline (the node reads pinned remote artifacts)",
+    "/nodes/index_original/host_requirements": "derived from scaffold 'uv-torch-cuda-wheel' and CUDA 12.6 in the lock",
+    "/nodes/index_original/nvidia_driver": "CUDA 12.6: torch 2.9.1+cu126 in uv.lock",
+    "/nodes/index_original/options": "pyproject.toml [tool.reproflow.nodes.index_original].options",
+    "/nodes/index_original/profile/env": "rf-py profiles: level 'original' over numpy, sklearn, torch, transformers",
+    "/nodes/index_original/profile/frameworks": "detected in uv.lock",
+    "/nodes/index_original/profile/level": "pyproject.toml [tool.reproflow.nodes.index_original].profile",
+    "/nodes/index_original/run": "pyproject.toml [tool.reproflow.nodes.index_original].run",
+    "/nodes/index_original/seed": "pyproject.toml [tool.reproflow.nodes.index_original].seed",
+    "/nodes/index_original/summary": "default",
+    "/nodes/index_original/template": "pyproject.toml [tool.reproflow.nodes.index_original].template",
+    "/nodes/index_solid/bindings/index": "pyproject.toml [tool.reproflow.nodes.index_solid].outputs.index",
+    "/nodes/index_solid/env": "derived: profile env + seed binding (baked into the node's wrapper) + Hugging Face offline (the node reads pinned remote artifacts)",
+    "/nodes/index_solid/host_requirements": "derived from scaffold 'uv-torch-cuda-wheel' and CUDA 12.6 in the lock",
+    "/nodes/index_solid/nvidia_driver": "CUDA 12.6: torch 2.9.1+cu126 in uv.lock",
+    "/nodes/index_solid/options": "pyproject.toml [tool.reproflow.nodes.index_solid].options",
+    "/nodes/index_solid/profile/env": "rf-py profiles: level 'solid' over numpy, sklearn, torch, transformers; numpy: OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, VECLIB_MAXIMUM_THREADS, NUMEXPR_NUM_THREADS, BLIS_NUM_THREADS",
+    "/nodes/index_solid/profile/frameworks": "detected in uv.lock",
+    "/nodes/index_solid/profile/level": "pyproject.toml [tool.reproflow.nodes.index_solid].profile",
+    "/nodes/index_solid/run": "pyproject.toml [tool.reproflow.nodes.index_solid].run",
+    "/nodes/index_solid/seed": "pyproject.toml [tool.reproflow.nodes.index_solid].seed",
+    "/nodes/index_solid/summary": "default",
+    "/nodes/index_solid/template": "pyproject.toml [tool.reproflow.nodes.index_solid].template",
+    "/nodes/index_strong/bindings/index": "pyproject.toml [tool.reproflow.nodes.index_strong].outputs.index",
+    "/nodes/index_strong/env": "derived: profile env + seed binding (baked into the node's wrapper) + Hugging Face offline (the node reads pinned remote artifacts)",
+    "/nodes/index_strong/host_requirements": "derived from scaffold 'uv-torch-cuda-wheel' and CUDA 12.6 in the lock",
+    "/nodes/index_strong/nvidia_driver": "CUDA 12.6: torch 2.9.1+cu126 in uv.lock",
+    "/nodes/index_strong/options": "pyproject.toml [tool.reproflow.nodes.index_strong].options",
+    "/nodes/index_strong/profile/env": "rf-py profiles: level 'strong' over numpy, sklearn, torch, transformers; python: PYTHONHASHSEED; numpy: OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, VECLIB_MAXIMUM_THREADS, NUMEXPR_NUM_THREADS, BLIS_NUM_THREADS; torch: CUBLAS_WORKSPACE_CONFIG",
+    "/nodes/index_strong/profile/frameworks": "detected in uv.lock",
+    "/nodes/index_strong/profile/level": "pyproject.toml [tool.reproflow.nodes.index_strong].profile",
+    "/nodes/index_strong/run": "pyproject.toml [tool.reproflow.nodes.index_strong].run",
+    "/nodes/index_strong/seed": "pyproject.toml [tool.reproflow.nodes.index_strong].seed",
+    "/nodes/index_strong/summary": "default",
+    "/nodes/index_strong/template": "pyproject.toml [tool.reproflow.nodes.index_strong].template",
+    "/project/description": "pyproject.toml [project].description",
+    "/project/name": "pyproject.toml [project].name",
+    "/project/version": "pyproject.toml [project].version",
+    "/source/boundary_files": "source roots + pyproject.toml + uv.lock",
+    "/source/digest": "sha256 over (path, sha256) of boundary files",
+    "/source/roots": "inferred from [tool.hatch.build.targets.wheel].packages"
+  },
+  "container": {
+    "image": "rag-probe:0.1.0-395689f80227",
+    "workdir": "/work",
+    "entrypoints": {
+      "index_original": "/bin/index_original",
+      "answer_original": "/bin/answer_original",
+      "index_exact": "/bin/index_exact",
+      "answer_exact": "/bin/answer_exact",
+      "index_solid": "/bin/index_solid",
+      "answer_solid": "/bin/answer_solid",
+      "index_strong": "/bin/index_strong",
+      "answer_strong": "/bin/answer_strong"
+    }
+  },
+  "spec_digest": "3721da499b7a175fedcda3883e3b2459f9fbb8aa5a2549c46f71812af33c8494"
+}

@@ -1,0 +1,13 @@
+[project]
+name = "statetoy"
+version = "0.1.0"
+description = "A node that extends its own SQLite database every run (state)"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+ingest = "statetoy.ingest:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

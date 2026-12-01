@@ -1,0 +1,395 @@
+{
+  "schema_version": "reproflow.spec/0.1",
+  "generated": "DERIVED FILE - do not edit. Regenerate with `reproflow compile`.",
+  "plugin": {
+    "name": "rf-py",
+    "language": "python",
+    "version": "0.0.5"
+  },
+  "inputs": {
+    "pyproject.toml": "cc159050408623cfd7d6c9d5532b11d9a79ac69499a79463b2c7324b5a1bdfc3",
+    "uv.lock": "cd4014d33f1aa9bdc43a5c58cb2a97392321a92883779d6ffb37360de9192a8e",
+    "reproflow.lock.json": "e130299f9eb88d71c011aa601f3eee066e6c7f94301369869c67a27c47ad0639"
+  },
+  "project": {
+    "name": "ragserved",
+    "version": "0.1.0",
+    "description": "Retrieval-augmented answers from a served LLM (llama.cpp service node + client node)"
+  },
+  "environment": {
+    "python": "python312",
+    "nixpkgs": "nixos-unstable",
+    "scaffold": "uv",
+    "wrapper_cwd": "caller",
+    "dependencies": [],
+    "lock": {
+      "manager": "uv",
+      "file": "uv.lock",
+      "sha256": "cd4014d33f1aa9bdc43a5c58cb2a97392321a92883779d6ffb37360de9192a8e",
+      "packages": {}
+    },
+    "tools": {
+      "packages": [
+        "llama-cpp"
+      ],
+      "cuda": true,
+      "cuda_packages": "cudaPackages_12"
+    },
+    "cuda_archs": "7.0"
+  },
+  "source": {
+    "layout": "roots",
+    "roots": [
+      "src"
+    ],
+    "boundary_files": [
+      "src/ragserved/__init__.py",
+      "src/ragserved/answer.py",
+      "src/ragserved/corpus.py",
+      "src/ragserved/llm.py",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "digest": "de4ae3b4ba688a95faffd90677d1cf40f8f2c3f0f86acfc48bd47eeb7f9e861f"
+  },
+  "artifacts": {
+    "model": {
+      "kind": "dir",
+      "format": null,
+      "fingerprint": "source",
+      "source": {
+        "type": "hf",
+        "repo_type": "model",
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "revision": "main",
+        "store": false,
+        "env": "RF_ARTIFACT_MODEL",
+        "commit": "9217f5db79a29953eb74d5343926648285ec7e67",
+        "ref": "hf:Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5d",
+        "digest": "sha256:97c0ecf75775afe3f58b689d5be27741be9f84d056c787f5acad63e35866cfa0",
+        "files": [
+          {
+            "path": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+            "size": 491400032,
+            "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+          }
+        ]
+      }
+    },
+    "answers": {
+      "kind": "file",
+      "format": "json",
+      "fingerprint": "canonical_json"
+    }
+  },
+  "nodes": {
+    "llm": {
+      "run": "ragserved.llm:serve",
+      "summary": "",
+      "template": null,
+      "profile": {
+        "level": "serial",
+        "threads": 1,
+        "name": "reproflow/serial",
+        "frameworks": [
+          "llama-cpp"
+        ],
+        "env": {
+          "LLAMA_ARG_BATCH": "2048",
+          "LLAMA_ARG_CACHE_PROMPT": "false",
+          "LLAMA_ARG_CACHE_RAM": "0",
+          "LLAMA_ARG_KV_UNIFIED": "1",
+          "LLAMA_ARG_N_PARALLEL": "1",
+          "LLAMA_ARG_UBATCH": "512",
+          "PYTHONHASHSEED": "0",
+          "RF_RUNTIME_FRAMEWORKS": "llama-cpp",
+          "RF_RUNTIME_LEVEL": "serial",
+          "RF_RUNTIME_PROFILE": "reproflow/serial",
+          "RF_RUNTIME_THREADS": "1"
+        },
+        "in_process_report": false
+      },
+      "seed": {
+        "env": "RF_SEED",
+        "default": 0
+      },
+      "options": {
+        "env": [
+          "CUDA_VISIBLE_DEVICES"
+        ]
+      },
+      "service": {
+        "port": {
+          "env": "RF_SERVICE_PORT"
+        },
+        "ready": {
+          "http": "/health"
+        },
+        "start_timeout_s": 900,
+        "protocol": "openai-chat",
+        "volatile_fields": [
+          "created",
+          "id",
+          "timings"
+        ],
+        "determinism": "identical answers to identical requests, also under concurrent traffic (one slot, no prompt-cache reuse); measured on CPU and on a V100"
+      },
+      "inputs": [
+        "model"
+      ],
+      "outputs": [],
+      "bindings": {},
+      "env": {
+        "HF_DATASETS_OFFLINE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "LLAMA_ARG_BATCH": "2048",
+        "LLAMA_ARG_CACHE_PROMPT": "false",
+        "LLAMA_ARG_CACHE_RAM": "0",
+        "LLAMA_ARG_KV_UNIFIED": "1",
+        "LLAMA_ARG_N_PARALLEL": "1",
+        "LLAMA_ARG_UBATCH": "512",
+        "PYTHONHASHSEED": "0",
+        "RF_RUNTIME_FRAMEWORKS": "llama-cpp",
+        "RF_RUNTIME_LEVEL": "serial",
+        "RF_RUNTIME_PROFILE": "reproflow/serial",
+        "RF_RUNTIME_THREADS": "1",
+        "RF_SEED_DEFAULT": "0",
+        "RF_SEED_SOURCE": "env:RF_SEED",
+        "TRANSFORMERS_OFFLINE": "1"
+      },
+      "host_requirements": [
+        {
+          "name": "nvidia-driver",
+          "library": "libcuda.so.1",
+          "device": "gpu",
+          "version_sources": [
+            {
+              "file": "/proc/driver/nvidia/version",
+              "pattern": "NVRM version:.*?\\s([0-9]{3,}\\.[0-9]+(?:\\.[0-9]+)?)\\s"
+            },
+            {
+              "command": [
+                "nvidia-smi",
+                "--query-gpu=driver_version",
+                "--format=csv,noheader"
+              ],
+              "pattern": "^\\s*([0-9]+(?:\\.[0-9]+)+)"
+            }
+          ],
+          "needed_by": "CUDA 12",
+          "min_version": "525.60.13",
+          "hints": {
+            "missing": "nothing to check here; check on the GPU host",
+            "too_old": "CUDA calls fail here (frameworks fall back to the CPU). Update the driver or lock a build for an older CUDA",
+            "below_recommended": "runs through CUDA minor version compatibility; JIT-compiling PTX for GPUs the binaries weren't built for needs the recommended version"
+          }
+        }
+      ]
+    },
+    "llm_none": {
+      "run": "ragserved.llm:serve",
+      "summary": "",
+      "template": null,
+      "profile": {
+        "level": "none",
+        "threads": "host",
+        "name": "reproflow/none",
+        "frameworks": [
+          "llama-cpp"
+        ],
+        "env": {
+          "RF_RUNTIME_FRAMEWORKS": "llama-cpp",
+          "RF_RUNTIME_LEVEL": "none",
+          "RF_RUNTIME_PROFILE": "reproflow/none"
+        },
+        "in_process_report": false
+      },
+      "seed": null,
+      "options": {
+        "env": [
+          "CUDA_VISIBLE_DEVICES"
+        ]
+      },
+      "service": {
+        "port": {
+          "env": "RF_SERVICE_PORT"
+        },
+        "ready": {
+          "http": "/health"
+        },
+        "start_timeout_s": 900,
+        "protocol": "openai-chat",
+        "volatile_fields": [
+          "created",
+          "id",
+          "timings"
+        ]
+      },
+      "inputs": [
+        "model"
+      ],
+      "outputs": [],
+      "bindings": {},
+      "env": {
+        "HF_DATASETS_OFFLINE": "1",
+        "HF_HUB_OFFLINE": "1",
+        "RF_RUNTIME_FRAMEWORKS": "llama-cpp",
+        "RF_RUNTIME_LEVEL": "none",
+        "RF_RUNTIME_PROFILE": "reproflow/none",
+        "TRANSFORMERS_OFFLINE": "1"
+      },
+      "host_requirements": [
+        {
+          "name": "nvidia-driver",
+          "library": "libcuda.so.1",
+          "device": "gpu",
+          "version_sources": [
+            {
+              "file": "/proc/driver/nvidia/version",
+              "pattern": "NVRM version:.*?\\s([0-9]{3,}\\.[0-9]+(?:\\.[0-9]+)?)\\s"
+            },
+            {
+              "command": [
+                "nvidia-smi",
+                "--query-gpu=driver_version",
+                "--format=csv,noheader"
+              ],
+              "pattern": "^\\s*([0-9]+(?:\\.[0-9]+)+)"
+            }
+          ],
+          "needed_by": "CUDA 12",
+          "min_version": "525.60.13",
+          "hints": {
+            "missing": "nothing to check here; check on the GPU host",
+            "too_old": "CUDA calls fail here (frameworks fall back to the CPU). Update the driver or lock a build for an older CUDA",
+            "below_recommended": "runs through CUDA minor version compatibility; JIT-compiling PTX for GPUs the binaries weren't built for needs the recommended version"
+          }
+        }
+      ]
+    },
+    "answer": {
+      "run": "ragserved.answer:main",
+      "summary": "",
+      "template": null,
+      "profile": null,
+      "seed": null,
+      "options": null,
+      "uses": {
+        "llm": {
+          "env": "LLM_BASE_URL",
+          "node": "llm",
+          "path": "/v1"
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        "answers"
+      ],
+      "bindings": {
+        "answers": {
+          "arg": "--output-dir",
+          "file": "answers.json",
+          "default": "out"
+        }
+      },
+      "env": {},
+      "host_requirements": [
+        {
+          "name": "nvidia-driver",
+          "library": "libcuda.so.1",
+          "device": "gpu",
+          "version_sources": [
+            {
+              "file": "/proc/driver/nvidia/version",
+              "pattern": "NVRM version:.*?\\s([0-9]{3,}\\.[0-9]+(?:\\.[0-9]+)?)\\s"
+            },
+            {
+              "command": [
+                "nvidia-smi",
+                "--query-gpu=driver_version",
+                "--format=csv,noheader"
+              ],
+              "pattern": "^\\s*([0-9]+(?:\\.[0-9]+)+)"
+            }
+          ],
+          "needed_by": "CUDA 12",
+          "min_version": "525.60.13",
+          "hints": {
+            "missing": "nothing to check here; check on the GPU host",
+            "too_old": "CUDA calls fail here (frameworks fall back to the CPU). Update the driver or lock a build for an older CUDA",
+            "below_recommended": "runs through CUDA minor version compatibility; JIT-compiling PTX for GPUs the binaries weren't built for needs the recommended version"
+          }
+        }
+      ]
+    }
+  },
+  "default_node": "llm",
+  "addons": {},
+  "origins": {
+    "/artifacts/answers": "pyproject.toml [tool.reproflow.artifacts.answers]",
+    "/artifacts/model": "pyproject.toml [tool.reproflow.artifacts.model]",
+    "/artifacts/model/source": "reproflow.lock.json (rfpy lock)",
+    "/container/image": "derived: name:version-<digest of the rest of the spec>",
+    "/default_node": "default (first node)",
+    "/environment/cuda_archs": "pyproject.toml [tool.reproflow].cuda_archs",
+    "/environment/dependencies": "pyproject.toml [project].dependencies",
+    "/environment/lock/manager": "inferred: uv.lock exists",
+    "/environment/lock/packages": "uv.lock (resolved by uv)",
+    "/environment/lock/sha256": "uv.lock (resolved by uv)",
+    "/environment/nixpkgs": "pyproject.toml [tool.reproflow].nixpkgs",
+    "/environment/python": "pyproject.toml [tool.reproflow].python",
+    "/environment/scaffold": "default (uv.lock present)",
+    "/environment/tools": "pyproject.toml [tool.reproflow.tools]",
+    "/environment/tools/cuda_packages": "derived: cuda_archs include 7.0, which CUDA 13 doesn't build for (it starts at 7.5)",
+    "/environment/wrapper_cwd": "default (relative paths resolve against the caller's cwd)",
+    "/nodes/answer/bindings/answers": "pyproject.toml [tool.reproflow.nodes.answer].outputs.answers; default from add_argument('--output-dir') in src/ragserved/answer.py:41",
+    "/nodes/answer/env": "derived: profile env + seed binding (baked into the node's wrapper)",
+    "/nodes/answer/host_requirements": "derived from scaffold 'uv' and CUDA tools ([tool.reproflow.tools].cuda)",
+    "/nodes/answer/options": "default (none)",
+    "/nodes/answer/run": "pyproject.toml [tool.reproflow.nodes.answer].run",
+    "/nodes/answer/seed": "none (no seeding profile; declare `seed = \u2026` to add one)",
+    "/nodes/answer/summary": "default",
+    "/nodes/answer/template": "default (generic)",
+    "/nodes/answer/uses": "pyproject.toml [tool.reproflow.nodes.answer].uses",
+    "/nodes/llm/env": "derived: profile env + seed binding (baked into the node's wrapper) + Hugging Face offline (the node reads pinned remote artifacts)",
+    "/nodes/llm/host_requirements": "derived from scaffold 'uv' and CUDA tools ([tool.reproflow.tools].cuda)",
+    "/nodes/llm/options": "pyproject.toml [tool.reproflow.nodes.llm].options",
+    "/nodes/llm/profile/env": "rf-py profiles: level 'serial' over llama-cpp; python: PYTHONHASHSEED; llama-cpp: LLAMA_ARG_N_PARALLEL, LLAMA_ARG_KV_UNIFIED, LLAMA_ARG_CACHE_PROMPT, LLAMA_ARG_CACHE_RAM, LLAMA_ARG_BATCH, LLAMA_ARG_UBATCH",
+    "/nodes/llm/profile/frameworks": "detected in uv.lock and [tool.reproflow.tools]",
+    "/nodes/llm/profile/in_process_report": "derived: level 'serial' has in-process actions; runtime addon not registered",
+    "/nodes/llm/profile/level": "pyproject.toml [tool.reproflow.nodes.llm].profile",
+    "/nodes/llm/run": "pyproject.toml [tool.reproflow.nodes.llm].run",
+    "/nodes/llm/seed": "default for profile 'serial' (env RF_SEED, default 0)",
+    "/nodes/llm/service": "pyproject.toml [tool.reproflow.nodes.llm].service; volatile fields and determinism: rf-py protocol and engine tables",
+    "/nodes/llm/summary": "default",
+    "/nodes/llm/template": "default (generic)",
+    "/nodes/llm_none/env": "derived: profile env + seed binding (baked into the node's wrapper) + Hugging Face offline (the node reads pinned remote artifacts)",
+    "/nodes/llm_none/host_requirements": "derived from scaffold 'uv' and CUDA tools ([tool.reproflow.tools].cuda)",
+    "/nodes/llm_none/options": "pyproject.toml [tool.reproflow.nodes.llm_none].options",
+    "/nodes/llm_none/profile/env": "rf-py profiles: level 'none' over llama-cpp",
+    "/nodes/llm_none/profile/frameworks": "detected in uv.lock and [tool.reproflow.tools]",
+    "/nodes/llm_none/profile/in_process_report": "derived: level 'none' has no in-process actions; runtime addon not registered",
+    "/nodes/llm_none/profile/level": "pyproject.toml [tool.reproflow.nodes.llm_none].profile",
+    "/nodes/llm_none/run": "pyproject.toml [tool.reproflow.nodes.llm_none].run",
+    "/nodes/llm_none/seed": "none (no seeding profile; declare `seed = \u2026` to add one)",
+    "/nodes/llm_none/service": "pyproject.toml [tool.reproflow.nodes.llm_none].service; volatile fields and determinism: rf-py protocol and engine tables",
+    "/nodes/llm_none/summary": "default",
+    "/nodes/llm_none/template": "default (generic)",
+    "/project/description": "pyproject.toml [project].description",
+    "/project/name": "pyproject.toml [project].name",
+    "/project/version": "pyproject.toml [project].version",
+    "/source/boundary_files": "source roots + pyproject.toml + uv.lock",
+    "/source/digest": "sha256 over (path, sha256) of boundary files",
+    "/source/roots": "inferred: ./src exists"
+  },
+  "container": {
+    "image": "ragserved:0.1.0-4f14000b75e5",
+    "workdir": "/work",
+    "entrypoints": {
+      "llm": "/bin/llm",
+      "llm_none": "/bin/llm_none",
+      "answer": "/bin/answer"
+    }
+  },
+  "spec_digest": "2a954f9fdbb5a0583289830723c11bd20965087344c0d4f53181a95f01c82b00"
+}

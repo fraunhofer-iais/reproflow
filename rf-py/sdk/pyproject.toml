@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rf-py-sdk"
+version = "0.4.0"
+description = "What a reproflow node's code calls: profiles (seeds, determinism), the runtime report, node declarations"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.entry-points."mlflow.run_context_provider"]
+reproflow = "reproflow.mlflow_context:ReproflowRunContext"

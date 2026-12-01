@@ -1,0 +1,2 @@
+# The documentation site (mkdocs.yml); CI installs exactly this.
+mkdocs-material==9.8.1

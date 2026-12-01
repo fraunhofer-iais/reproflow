@@ -1,0 +1,10 @@
+[project]
+name = "servedllm"
+version = "0.1.0"
+description = "A local LLM served by llama.cpp (service node) and a client node that asks it questions"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

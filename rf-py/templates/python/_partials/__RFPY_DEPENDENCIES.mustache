@@ -1,0 +1,187 @@
+{{^__RFPY_DEPS_ADAPTER}}
+uvWorkspaceSrc = pkgs.runCommand "${nodeName}-uv-workspace-src" { } ''
+  cp -r ${projectSrc}/. "$out"
+  chmod -R u+w "$out"
+  cp ${projectSrc}/pyproject.toml "$out/pyproject.toml"
+  cp ${projectSrc}/uv.lock "$out/uv.lock"
+'';
+
+workspace = uv2nix.lib.workspace.loadWorkspace {
+    workspaceRoot = uvWorkspaceSrc;
+};
+
+reproflowLockPackages = (lib.importTOML "${projectSrc}/uv.lock").package;
+{{/__RFPY_DEPS_ADAPTER}}
+{{#__RFPY_DEPS_ADAPTER}}
+# Dependencies come from {{__RFPY_DEPS_LOCK}} through a reproflow lock adapter
+# (inlined below). Nothing is resolved and there is no uv.lock: uv2nix builds
+# from the packages, versions, files and hashes in {{__RFPY_DEPS_LOCK}}.
+{{#__RFPY_DEPS_POETRY}}
+reproflowLockAdapter = (
+{{> __RFPY_POETRY_ADAPTER}}
+);
+
+reproflowUvLock = reproflowLockAdapter { inherit lib pyproject-nix; } {
+  pyproject = lib.importTOML "${projectSrc}/pyproject.toml";
+  poetryLock = lib.importTOML "${projectSrc}/poetry.lock";
+};
+{{/__RFPY_DEPS_POETRY}}
+{{#__RFPY_DEPS_PYLOCK}}
+reproflowLockAdapter = (
+{{> __RFPY_PYLOCK_ADAPTER}}
+);
+
+reproflowUvLock = reproflowLockAdapter { inherit lib pyproject-nix; } {
+  projectName = "{{__RFPY_PROJECT_PACKAGE_NAME}}";
+  pylockText = builtins.readFile "${projectSrc}/pylock.toml";
+};
+{{/__RFPY_DEPS_PYLOCK}}
+
+workspace =
+  assert lib.assertMsg ((builtins.functionArgs uv2nix.lib.workspace.loadWorkspace) ? uvLock)
+    "uv2nix in flake.lock is too old for the lock adapter (loadWorkspace takes no uvLock): run `reproflow relock`";
+  uv2nix.lib.workspace.loadWorkspace {
+    workspaceRoot = projectSrc;
+    uvLock = reproflowUvLock;
+  };
+
+reproflowLockPackages = reproflowUvLock.package;
+{{/__RFPY_DEPS_ADAPTER}}
+
+{{#__RFPY_CUDA_WHEELS}}
+# A wheel's bundled shared libraries (site-packages/<subdir>/lib), also under $out/lib.
+exposeWheelLibs = package: subdir:
+  package.overrideAttrs (old: {
+    postInstall = (old.postInstall or "") + ''
+      mkdir -p "$out/lib"
+      for d in "$out"/lib/python*/site-packages/nvidia/${subdir}/lib; do
+        if [ -d "$d" ]; then
+          ln -sf "$d"/* "$out/lib/" || true
+        fi
+      done
+    '';
+  });
+
+# NVIDIA's CUDA libraries as wheels (nvidia-*-cu12; torch, jax, tensorflow, cupy pull them in):
+# each package's library dir exposed, its links to the other NVIDIA libraries resolved, system
+# libraries added. Only for the packages in the lock (names come from the lock, not the set).
+reproflowNvidiaWheelSpecs = {
+  "nvidia-cublas-cu12" = { dir = "cublas"; };
+  "nvidia-cuda-cupti-cu12" = { dir = "cuda_cupti"; };
+  "nvidia-cuda-nvcc-cu12" = { dir = "cuda_nvcc"; };
+  "nvidia-cuda-nvrtc-cu12" = { dir = "cuda_nvrtc"; };
+  "nvidia-cuda-runtime-cu12" = { dir = "cuda_runtime"; };
+  "nvidia-cudnn-cu12" = { dir = "cudnn"; deps = [ "nvidia-cublas-cu12" ]; };
+  "nvidia-cufft-cu12" = { dir = "cufft"; deps = [ "nvidia-nvjitlink-cu12" ]; };
+  "nvidia-curand-cu12" = { dir = "curand"; };
+  "nvidia-cusolver-cu12" = { dir = "cusolver"; deps = [ "nvidia-cublas-cu12" "nvidia-cusparse-cu12" "nvidia-nvjitlink-cu12" ]; };
+  "nvidia-cusparse-cu12" = { dir = "cusparse"; deps = [ "nvidia-nvjitlink-cu12" ]; };
+  "nvidia-cusparselt-cu12" = { dir = "cusparselt"; };
+  "nvidia-nccl-cu12" = { dir = "nccl"; };
+  "nvidia-nvjitlink-cu12" = { dir = "nvjitlink"; };
+  "nvidia-nvtx-cu12" = { dir = "nvtx"; };
+  # GPUDirect Storage (torch >= 2.8); its RDMA plugin links rdma-core
+  "nvidia-cufile-cu12" = { dir = "cufile"; inputs = [ pkgs.rdma-core ]; };
+  # NVSHMEM (torch >= 2.8). Its multi-node bootstrap/transport plugins (MPI, OpenSHMEM, PMIx,
+  # UCX, libfabric) load only when configured for them and stay unresolved: single node only.
+  "nvidia-nvshmem-cu12" = { dir = "nvshmem"; inputs = [ pkgs.rdma-core ];
+    ignoreMissing = [ "libmpi.so.40" "liboshmem.so.40" "libpmix.so.2" "libucp.so.0" "libucs.so.0" "libfabric.so.1" ]; };
+};
+
+reproflowNvidiaInLock = builtins.filter (n: lib.elem n (map (p: p.name) reproflowLockPackages))
+  (builtins.attrNames reproflowNvidiaWheelSpecs);
+
+# Packages that link the CUDA libraries directly (not by dlopen): every NVIDIA wheel in the
+# lock as an input. CuPy's cuTENSOR module is optional (not in its `ctk` extra): left unresolved.
+reproflowCudaConsumers = {
+  "cupy-cuda12x" = { ignoreMissing = [ "libcutensor.so.2" "libcutensorMg.so.2" ]; };
+};
+
+reproflowNvidiaWheels = final: prev:
+  let
+    inLock = reproflowNvidiaInLock;
+    lockNames = map (p: p.name) reproflowLockPackages;
+  in
+  lib.mapAttrs (n: s: (exposeWheelLibs prev.${n} s.dir).overrideAttrs (old: {
+    buildInputs = (old.buildInputs or [ ])
+      ++ map (d: final.${d}) (builtins.filter (d: lib.elem d inLock) (s.deps or [ ]))
+      ++ (s.inputs or [ ]);
+    autoPatchelfIgnoreMissingDeps = (old.autoPatchelfIgnoreMissingDeps or [ ]) ++ (s.ignoreMissing or [ ]);
+  })) (lib.filterAttrs (n: _: lib.elem n inLock) reproflowNvidiaWheelSpecs)
+  // lib.mapAttrs (n: s: prev.${n}.overrideAttrs (old: {
+    buildInputs = (old.buildInputs or [ ]) ++ map (d: final.${d}) inLock;
+    autoPatchelfIgnoreMissingDeps = (old.autoPatchelfIgnoreMissingDeps or [ ]) ++ (s.ignoreMissing or [ ]);
+  })) (lib.filterAttrs (n: _: lib.elem n lockNames) reproflowCudaConsumers);
+
+{{/__RFPY_CUDA_WHEELS}}
+{{^__RFPY_CUDA_WHEELS}}
+# no NVIDIA driver requirement: no CUDA wheels to wire
+reproflowNvidiaWheels = final: prev: { };
+
+{{/__RFPY_CUDA_WHEELS}}
+{{#__RFPY_EXTRA_BUILD_DEPS}}
+# [tool.uv.extra-build-dependencies]: build-time requirements uv2nix cannot see (an sdist's
+# setup_requires, e.g. setuptools-scm); read from pyproject.toml, applied to those packages
+reproflowExtraBuildDeps =
+  let
+    extra = (((lib.importTOML "${projectSrc}/pyproject.toml").tool or { }).uv or { })."extra-build-dependencies" or { };
+    reqName = r: lib.toLower (builtins.replaceStrings [ "_" "." ] [ "-" "-" ]
+      (builtins.head (builtins.match "[[:space:]]*([A-Za-z0-9_.-]+).*" (if builtins.isString r then r else r.requirement))));
+  in
+  final: prev: lib.mapAttrs (n: reqs: prev.${n}.overrideAttrs (old: {
+    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem (lib.genAttrs (map reqName reqs) (_: [ ]));
+  })) (lib.filterAttrs (n: _: prev ? ${n}) extra);
+
+{{/__RFPY_EXTRA_BUILD_DEPS}}
+{{^__RFPY_EXTRA_BUILD_DEPS}}
+reproflowExtraBuildDeps = final: prev: { };
+
+{{/__RFPY_EXTRA_BUILD_DEPS}}
+# Fixes for build-system packages from pyproject-build-systems (built from sdists).
+# Names are fixed, only the values depend on the Python version.
+#  - vcs-versioning (setuptools-scm's backend, e.g. for pluggy, which hatchling needs) imports
+#    typing_extensions and tomli on Python < 3.11 without declaring them.
+#  - tensorflow-io-gcs-filesystem (TF <= 2.19) links libtensorflow_framework.so.2, which TF has
+#    already loaded when it loads the plugin: left unresolved here.
+reproflowBuildSystemFixes = final: prev: lib.optionalAttrs (lib.elem "tensorflow-io-gcs-filesystem" (map (p: p.name) reproflowLockPackages)) {
+  tensorflow-io-gcs-filesystem = prev.tensorflow-io-gcs-filesystem.overrideAttrs (old: {
+    autoPatchelfIgnoreMissingDeps = (old.autoPatchelfIgnoreMissingDeps or [ ]) ++ [ "libtensorflow_framework.so.2" ];
+  });
+} // {
+  # wheel with every setuptools: setuptools < 70.1 (a project may lock an old one, which then
+  # builds the build systems too) builds wheels only with it
+  setuptools = prev.setuptools.overrideAttrs (old: {
+    passthru = (old.passthru or { }) // {
+      dependencies = (old.passthru.dependencies or { }) // { wheel = [ ]; };
+    };
+  });
+  # packaging: setuptools < 71 (a project may lock an old one, which then builds the build
+  # systems too) does not vendor it
+  vcs-versioning = prev.vcs-versioning.overrideAttrs (old: {
+    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { packaging = [ ]; wheel = [ ]; };
+  } // lib.optionalAttrs (lib.versionOlder python.pythonVersion "3.11") {
+      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { packaging = [ ]; wheel = [ ]; typing-extensions = [ ]; tomli = [ ]; };
+      passthru = (old.passthru or { }) // {
+        dependencies = (old.passthru.dependencies or { }) // { typing-extensions = [ ]; tomli = [ ]; };
+      };
+    });
+};
+
+# uv2nix doesn't read the build backend an sdist declares in its own
+# pyproject.toml (it isn't in the lock), so a package built from source (sdist
+# or git) would have none. Every such package gets setuptools: the PEP 517
+# default for projects that declare no backend, and the most common declared
+# one. Wheels are untouched; other backends or build-time dependencies still
+# need [tool.uv.extra-build-dependencies] or an override. Which packages it
+# touches comes from the lock alone (an overlay's names must not depend on the
+# package set); wheel or source is decided per package.
+reproflowSetuptoolsFallback = final: prev:
+  let
+    fromIndexOrGit = map (p: p.name) (builtins.filter (p: p.source ? registry || p.source ? git) reproflowLockPackages);
+  in
+  lib.genAttrs (builtins.filter (n: prev ? ${n} && !(lib.elem n [ "setuptools" "wheel" ])) fromIndexOrGit) (n:
+    if lib.hasSuffix ".whl" (prev.${n}.src.name or "") then prev.${n}
+    else prev.${n}.overrideAttrs (old: {
+      # wheel: setuptools < 70.1 (a project may lock an old one) builds wheels only with it
+      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ final.resolveBuildSystem { setuptools = [ ]; wheel = [ ]; };
+    }));

@@ -1,0 +1,23 @@
+{
+  "tfidf_conf": {
+    "lowercase": true,
+    "ngram_range": [1, 1],
+    "max_features": 5000,
+    "min_df": 5,
+    "max_df": 0.9,
+    "sublinear_tf": false
+  },
+  "logreg_conf": {
+    "penalty": "l2",
+    "C": 1.0,
+    "solver": "liblinear",
+    "max_iter": 50,
+    "tol": 0.01,
+    "n_jobs": -1
+  },
+  "split_config": {
+    "train_size": 0.5
+    // "seed": omitted on purpose
+  }
+  // "seed": omitted on purpose
+}
