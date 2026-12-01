@@ -1,7 +1,8 @@
 name: docs
 
 # Builds the documentation site (mkdocs.yml, docs/) and deploys it to GitHub Pages.
-# Repository settings: Pages -> Source: GitHub Actions.
+# Repository settings: Pages -> Source: GitHub Actions. Deploys only from a public repository;
+# a private one only builds (strict), so broken links still fail.
 on:
   push:
     branches: [main]
@@ -29,14 +30,15 @@ jobs:
       - name: "build (strict: broken links and warnings fail)"
         run: uv run --no-project --with-requirements docs/requirements.txt mkdocs build --strict -d site
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b  # v5.0.0
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && !github.event.repository.private
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b  # v4.0.0 (pins upload-artifact by SHA)
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && !github.event.repository.private
         with:
           path: site
 
   deploy:
-    if: github.event_name != 'pull_request'
+    # GitHub Pages needs a public repository (on the free plan): skipped while it is private
+    if: github.event_name != 'pull_request' && !github.event.repository.private
     needs: build
     runs-on: ubuntu-latest
     permissions:

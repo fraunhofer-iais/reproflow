@@ -102,6 +102,8 @@ def main() -> int:
     p.add_argument("--rfpy", default=os.environ.get("RFPY", "rfpy"))
     p.add_argument("--update", action="store_true")
     a = p.parse_args()
+    if os.sep in a.rfpy and not os.path.isabs(a.rfpy):
+        a.rfpy = os.path.abspath(a.rfpy)  # each example runs in its own copy, not in the current directory
     names = a.names or sorted(d.name for d in EXAMPLES.iterdir() if (d / "README.md").exists() and "## Set up" in (d / "README.md").read_text())
     with local_index():
         results = [run(n, a.rfpy, a.update) for n in names]
