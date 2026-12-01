@@ -248,6 +248,9 @@ def main() -> int:
             print(f"e2e: {tool} not on PATH", file=sys.stderr)
             return 2
     env = {**os.environ}
+    # a fresh machine (CI) has no git identity; the set-up commits (synthetic identity, temp repos only)
+    env.update({k: env.get(k) or val for k, val in (("GIT_AUTHOR_NAME", "reproflow-ci"), ("GIT_AUTHOR_EMAIL", "ci@example.com"),
+                                                   ("GIT_COMMITTER_NAME", "reproflow-ci"), ("GIT_COMMITTER_EMAIL", "ci@example.com"))})
     # the plugin `reproflow compile` calls must be the rfpy on PATH (RF_PLUGINS would override it)
     env["RF_PLUGINS"] = shutil.which("rfpy")
     print(f"reproflow: {shutil.which('reproflow')}\nrfpy:      {env['RF_PLUGINS']}\n", flush=True)
@@ -259,6 +262,9 @@ def main() -> int:
             ok, what = scenario(name, sets, env, gpu, args.keep)
             results.append(ok)
             print(f"{'PASS' if ok else 'FAIL'}  {name:12s} {time.time() - t0:6.0f}s  {what}", flush=True)
+            log = Path(tempfile.gettempdir()) / f"e2e-{name}.log"
+            if not ok and os.environ.get("CI") and log.exists():  # CI: the reason in the job output
+                print("".join(log.read_text(errors="replace").splitlines(keepends=True)[-40:]), flush=True)
     print(f"\n{sum(results)}/{len(results)} scenarios passed")
     return 0 if all(results) else 1
 

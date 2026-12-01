@@ -93,6 +93,6 @@ jobs:
       - name: project shapes (layouts, CLIs, Python versions, run-time behaviour)
         if: ${{ (github.event.inputs.e2e_set || 'core') == 'core' }}
         run: python3 ci/shapes.py
-      - name: logs of failed scenarios
+      - name: logs of failed scenarios and shapes
         if: failure()
-        run: tail -n 80 "${TMPDIR:-/tmp}"/e2e-*.log
+        run: find "${TMPDIR:-/tmp}" "${RUNNER_TEMP:-/tmp}" -maxdepth 1 \( -name 'e2e-*.log' -o -name 'shape-*.log' \) | sort -u | xargs -r tail -n 80

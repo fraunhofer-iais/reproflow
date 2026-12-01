@@ -323,6 +323,9 @@ def main() -> int:
             return 2
     shapes = [s for s in SHAPES if not args.names or s["name"] in args.names]
     base = dict(os.environ)
+    # a fresh machine (CI) has no git identity; the set-up commits (synthetic identity, temp repos only)
+    base.update({k: base.get(k) or val for k, val in (("GIT_AUTHOR_NAME", "reproflow-ci"), ("GIT_AUTHOR_EMAIL", "ci@example.com"),
+                                                   ("GIT_COMMITTER_NAME", "reproflow-ci"), ("GIT_COMMITTER_EMAIL", "ci@example.com"))})
     # the plugin `reproflow compile` calls must be the rfpy on PATH (RF_PLUGINS would override it)
     base["RF_PLUGINS"] = shutil.which("rfpy")
     print(f"reproflow: {shutil.which('reproflow')}\nrfpy:      {base['RF_PLUGINS']}\n", flush=True)
@@ -332,6 +335,9 @@ def main() -> int:
         ok, what = run_shape(s, base, args.keep)
         results.append(ok)
         print(f"{'PASS' if ok else 'FAIL'}  {s['name']:26s} {time.time() - t0:5.0f}s  {what}", flush=True)
+        log = Path(tempfile.gettempdir()) / f"shape-{s['name'].replace(' ', '_')}.log"
+        if not ok and os.environ.get("CI") and log.exists():  # CI: the reason in the job output
+            print("".join(log.read_text(errors="replace").splitlines(keepends=True)[-40:]), flush=True)
     print(f"\n{sum(results)}/{len(results)} shapes passed")
     return 0 if all(results) else 1
 
