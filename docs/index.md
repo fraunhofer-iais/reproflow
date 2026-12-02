@@ -12,11 +12,13 @@ process with profiles, and records what can't be pinned, so every run can be rep
 compared, on the same machine, on another one, or in a container.
 
 ```bash
-rfpy init                                          # a Python project becomes a reproflow project
-rfpy node add train --seed-arg seed --reads config=--config --writes model=--out-dir/model.npy
+cp -r rf-py/examples/hello /tmp/hello && cd /tmp/hello      # a plain Python project
+git init -q && git add -A && git commit -qm "plain python project"
+rfpy init                                          # it becomes a reproflow project
+rfpy node add hello --run hello.main:main --arg name=world --commit
 reproflow compile --commit                         # reproflow.spec.json + a Nix flake, locked
-reproflow run .#train --seed 3 -- --config configs/train.json --out-dir out/t3
-reproflow run "$(reproflow runs --node train --last)" --outputs-to out/replay   # model … identical
+reproflow run .#hello -- --name you                # built with Nix, run hermetically, recorded
+reproflow run "$(reproflow runs --last)"           # replayed from its runlog
 ```
 
 [Get started](getting-started.md){ .md-button .md-button--primary }

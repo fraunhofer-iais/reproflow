@@ -10,7 +10,9 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 from . import gpu, snippets as sr
@@ -175,8 +177,16 @@ def render_template(scaffold: str, data: dict, out: Path) -> None:
     template_root = os.environ.get("RFPY_TEMPLATE_DIR")
     if not template_root:
         raise SystemExit("rfpy: RFPY_TEMPLATE_DIR is not set (the scaffold templates)")
-    p = subprocess.run([os.environ.get("RF_RENDER_BIN", "rf-render"), str(Path(template_root).resolve() / scaffold), str(out)],
-                       input=json.dumps(data), capture_output=True, text=True)
+    # mustache finds partials only next to the template: a scaffold's own files over the shared
+    # _partials, joined in a temporary directory (no symlinks in the repository, which don't
+    # survive every way of getting it, e.g. a ZIP download)
+    root = Path(template_root).resolve()
+    with tempfile.TemporaryDirectory(prefix="rfpy-templates-") as tmp:
+        for d in (root / "_partials", root / scaffold):
+            for f in d.glob("*.mustache"):
+                shutil.copyfile(f, Path(tmp) / f.name)
+        p = subprocess.run([os.environ.get("RF_RENDER_BIN", "rf-render"), tmp, str(out)],
+                           input=json.dumps(data), capture_output=True, text=True)
     if p.returncode != 0:
         raise SystemExit(f"rfpy: rf-render failed ({p.returncode}):\n{p.stderr}")
 

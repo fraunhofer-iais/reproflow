@@ -45,6 +45,8 @@ First public release.
 - Every node runs with a PATH of bash and coreutils (plus its tools), and images contain `/bin/sh`:
   code that starts processes (`subprocess(shell=True)`, Ray's workers) works in containers, and a
   node no longer falls back to the host's `/bin`.
+- The scaffold templates share `_partials` without symlinks, so a copy of the repository that lost
+  them (a ZIP download, some unzip tools) still generates working flakes.
 
 **rf-py-sdk**
 - `rf.apply_profile()` with adapters per framework, the in-process runtime report, node decorators.

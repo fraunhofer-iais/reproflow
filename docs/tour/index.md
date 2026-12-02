@@ -40,7 +40,7 @@ run, a service, a stateful pipeline).
 
 ## Set up once
 
-You need Linux on x86_64, [Nix](https://nixos.org/download) with flakes, git, Python 3.11 or newer
+You need Linux on x86_64, [Nix](../getting-started.md#nix) with flakes, git, Python 3.11 or newer
 and [uv](https://docs.astral.sh/uv/); Docker for the container steps, an NVIDIA GPU for part 4.
 [Getting started](../getting-started.md) builds the two tools and starts the package index
 rf-py-sdk is served from until it is on PyPI. In the shell you use for the tour:
