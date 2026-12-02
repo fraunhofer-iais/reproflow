@@ -16,9 +16,6 @@ exclude_docs: |
   *.py
   requirements.txt
   __pycache__/
-  # internal documents, not part of the public repository (gitignored)
-  cluster_gpu_benchmark_checklist.md
-  object_detection_condition_matrix.md
 
 hooks:
   - docs/mkdocs_hooks.py

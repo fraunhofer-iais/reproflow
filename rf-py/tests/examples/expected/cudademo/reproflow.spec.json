@@ -7,7 +7,7 @@
     "version": "0.0.5"
   },
   "inputs": {
-    "pyproject.toml": "547ee0ddfcfa950f7460df92ca61004e9d44142cd8ad887e81116a4e3d057937",
+    "pyproject.toml": "166e59b7f01a6d2095283a5cf88320bd5a1f7d3c8ef7b360b2778fa38198457c",
     "uv.lock": "5c3a20d23954eac8127af2ec2b8700afe5fc8857fc30071d16e4c24f73a907a7"
   },
   "project": {
@@ -93,7 +93,7 @@
       "pyproject.toml",
       "uv.lock"
     ],
-    "digest": "8ce8918237ecdde7e8e8fe93ba99a850a543f303a5bfdeb366541e4319b0adc9"
+    "digest": "827b79ea2c8ea1c5505d46c9ef0b71e0d61a5f4c961d1b6028b651ca24c05839"
   },
   "artifacts": {
     "model": {
@@ -302,7 +302,7 @@
     "/source/roots": "inferred from [tool.hatch.build.targets.wheel].packages"
   },
   "container": {
-    "image": "cudademo:0.1.0-7fc1327ab0ef",
+    "image": "cudademo:0.1.0-ac5f2b0a8433",
     "workdir": "/work",
     "entrypoints": {
       "train": "/bin/train"
@@ -311,5 +311,5 @@
       "train": "1g"
     }
   },
-  "spec_digest": "04d0ee6ee95e3da9346232ffc42413185b1cc15f40ac1675ae2839c7c0377a93"
+  "spec_digest": "af2f2789ad6746d28c814160b5dc96e571cc8672e00eeb2687acdcc3a05e5343"
 }

@@ -26,9 +26,8 @@ Makefile
 reprobench/examples/object_detection_*
 reprobench/examples/lm_eval_*
 reprobench/scripts/smoke_test_cluster_*
+reprobench/scripts/smoke_test_spec_backend.sh
 reprobench/subjects/repos/lm-eval-node/
-docs/cluster_gpu_benchmark_checklist.md
-docs/object_detection_condition_matrix.md
 # working notes and agent state
 .tmp/
 .agents/
